@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [v1-dataset-hardening]
-    paths: ['scripts/structured_acquire.py','scripts/reconcile_structured.py','scripts/test_structured_hardening.py','scripts/import_licensed_collection.py','scripts/test_licensed_collection.py','schema/**','sources/structured-sources.json','.github/workflows/structured-hardening.yml']
+    paths: ['scripts/structured_acquire.py','scripts/reconcile_structured.py','scripts/test_structured_hardening.py','scripts/import_licensed_collection.py','scripts/test_licensed_collection.py','schema/**','scripts/populate_microthemes.py','scripts/test_population.py','taxonomy/**','sources/structured-sources.json','.github/workflows/structured-hardening.yml']
 permissions:
   contents: read
 jobs:
@@ -14,16 +14,19 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s scripts -p 'test_structured_hardening.py'
       - run: python3 -m unittest discover -s scripts -p 'test_licensed_collection.py'
+      - run: python3 -m unittest discover -s scripts -p 'test_population.py'
       - run: python3 scripts/structured_acquire.py
         env:
           GH_TOKEN: ${{ github.token }}
       - run: python3 scripts/reconcile_structured.py
+      - run: python3 scripts/populate_microthemes.py
       - uses: actions/upload-artifact@v4
         with:
           name: structured-audit-aggregate
           path: |
             hardening-review/source-inventory.json
             hardening-review/reconciliation-summary.json
+            hardening-review/population-summary.json
           retention-days: 14
       - name: Avoid publishing uncleared source text
         run: echo 'Detailed text evidence stays in runner workspace; run locally in an authorized environment to inspect it.'

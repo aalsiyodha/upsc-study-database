@@ -29,3 +29,5 @@ At every milestone update PROJECT_STATE.md and this checklist; record architectu
 - [ ] Inspect actual acquisition and reconciliation output; correct adapter coverage and add fuzzy retrieval with strict acceptance.
 - [ ] Acquire missing full exports with permission; verify official original booklet/answer keys and review actual question additions/corrections.
 - [ ] Complete Mains/CAPF mapping validation and publish rights-cleared, versioned consumer release.
+
+- Prioritize B003 microtheme population and actual distinct unmatched coverage. No public release or official key expansion required at this stage; inspect candidate quality, especially missing CSAT and optional-specific taxonomy.

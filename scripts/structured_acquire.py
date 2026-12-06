@@ -27,8 +27,8 @@ def answer(x):
     return m.group(1).upper() if m else None
 def paper_for(p,id=''):
     s=clean(p).lower().replace('_',' ').replace('-',' ')
-    if 'capf' in id.lower() or s in ('gai','capf paper1'):return 'capf-paper1'
     if 'cds' in id.lower() or 'nda' in id.lower():return None
+    if 'capf' in id.lower() or s in ('gai','capf paper1'):return 'capf-paper1'
     if s in ('gs paper 1','gs paper i','gs1','gs 1','gs','prelims gs1','paper 1','paper i'):return 'prelims-gs1'
     if s in ('gs paper 2','gs paper ii','csat','gs2','gs 2','prelims csat','paper 2','paper ii'):return 'prelims-csat'
     return None

@@ -24,3 +24,6 @@ Original project data and documentation: CC BY 4.0, subject to ownership and thi
 
 ## Structured hardening branch checkpoint (2026-12-06)
 Branch v1-dataset-hardening: 11 pinned sources, structured-only adapters, exact context-aware reconciliation, year annotation review (no auto-edits), source coverage and duplicate/conflict reports. Public CI artifacts contain aggregates only. Test-series permission-gated local importer and extended tagging schemas added. No main dataset changes. Inspect structured-hardening workflow for actual counts. Missing full Search UPSC/PYQuestionSearch export, official key alignment, taxonomy validation and candidate publication remain unresolved.
+
+## B002 verified / B003 population
+Run 47672238673 succeeded: 25,202 acquired rows, 19,346 baseline, 4,423 unmatched rows, 3,435 source tag hints, 58 year annotations (6 corroborated candidates), 7 exact duplicate groups. Exact matches include primary-source self-matches. No new verified questions yet. Added B003 conservative variant triage, canonical alias/ existing mapper population and format/source facet assignments. Outputs remain local candidate data; aggregate report in workflow. Official key validation and public release deprioritized per maintainer. No key edits.
