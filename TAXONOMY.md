@@ -12,3 +12,5 @@ Applications can attach explanations or learning resources using a stable questi
 
 ## Versions
 Pin the data build and preserve test snapshots. Treat taxonomy changes as versioned updates; do not silently repurpose concept IDs. Consult generated coverage and review exports instead of fixed statistics.
+
+B004 integrated candidate workflow: reacquire structured literature, gate and stage 22 subjects into temporary data/mains files, preserve IDs, map source-heading topics, reconstruct candidate paper/group/context hierarchy, export union coverage and SKOS JSON-LD, CASE-inspired profile and DCAT vocabulary metadata. No public publication or official validation implied. Optional group/choice rules inferred; review missing parts and marks. Full semantic optional benchmark, independent gold annotation, formal CASE/DCAT/SHACL validation, durable literature snapshot and taxonomy synonym curation remain pending. No OCR; Kashmiri and Hindi-medium acquisition deferred.

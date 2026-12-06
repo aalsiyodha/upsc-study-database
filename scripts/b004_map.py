@@ -2,7 +2,7 @@
 import argparse, collections, hashlib, json, math, pathlib, re, unicodedata
 from functools import lru_cache
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-VERSION='b004.2'
+VERSION='b004.4'
 def read(p): return json.loads(p.read_text())
 def rows(p): return [json.loads(l) for l in p.open()] if p.exists() else []
 def write(p,x): p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
@@ -67,6 +67,20 @@ def registry():
             add(topic,label,root,'topic',scopes)
             for term in terms.split(';'):
                 add(topic+'.'+slug(term),term,topic,'microtopic',scopes,[term])
+    # Literature source headings are topic evidence, not verified official syllabus nodes.
+    for lang in ('assamese','bengali','bodo','dogri','english','gujarati','hindi','kannada','konkani','maithili','malayalam','manipuri','marathi','nepali','odia','punjabi','sanskrit','santhali','sindhi','tamil','telugu','urdu'):
+        s='opt.literature-'+lang;root='b004.'+s
+        add(root,lang.title()+' Literature',None,'subject',[s])
+        for p in (1,2):
+            add(root+'.p'+str(p),'Paper '+str(p),root,'syllabus_region',[s],paper=p)
+        path=ROOT/'data/mains'/('cse-literature-'+lang+'.json')
+        if path.exists():
+            for q in read(path):
+                label=q.get('source_topic_candidate','').strip()
+                p=q['paper_number']
+                if not label or len(label)>250:continue
+                id=root+'.p'+str(p)+'.'+hashlib.sha256(label.encode()).hexdigest()[:16]
+                if id not in nodes:add(id,label,root+'.p'+str(p),'microtopic',[s],[label],p,'source_heading_candidate')
     # Preserve all original IDs; scope existing GS concepts conservatively by the legacy pipeline only.
     for n in nodes.values():
         assert n['parent_id'] is None or n['parent_id'] in nodes
@@ -141,7 +155,13 @@ def run(out, external=None, capf=None):
         links=[];review=[];tags=[];counts=collections.defaultdict(collections.Counter);freq=collections.defaultdict(lambda:collections.Counter());pairs=collections.Counter()
         for q in qs:
             s=scope(q);c=counts[s];c['total']+=1
-            ranked=rank(q,prepared.get(s,[])); selected=select(q,ranked);links.extend(selected)
+            ranked=rank(q,prepared.get(s,[])); selected=select(q,ranked)
+            if s.startswith('opt.literature-') and q.get('source_topic_candidate'):
+                label=q['source_topic_candidate'].strip()
+                cid='b004.'+s+'.p'+str(q['paper_number'])+'.'+hashlib.sha256(label.encode()).hexdigest()[:16]
+                if cid in nodes:
+                    selected=[dict(question_id=q['id'],concept_id=cid,method='b004_source_heading',evidence=label,status='candidate',taxonomy_version=VERSION,role='primary_candidate')]
+            links.extend(selected)
             c['selected']+=bool(selected);c['ranked']+=bool(ranked)
             c['multi_label']+=len(selected)>1
             c['primary_candidate']+=any(l['role']=='primary_candidate' for l in selected)

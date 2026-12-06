@@ -5,7 +5,7 @@ class B004(unittest.TestCase):
     def setUpClass(cls):
         cls.base,cls.nodes,cls.groups=registry()
     def test_subjects(self):
-        self.assertEqual(25,len([s for s in self.groups if s.startswith('opt.')]))
+        self.assertEqual(25,len([s for s in self.groups if s.startswith('opt.') and not s.startswith('opt.literature-')]))
         self.assertTrue(all(n['id'] in self.nodes for n in self.base['nodes']))
     def test_scope(self):
         q=dict(id='cse-2026-sociology-1-1a',paper='mains-optional',paper_number=1,text='Discuss historical materialism and social mobility.')

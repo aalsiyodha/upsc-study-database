@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - 'scripts/b004*'
+      - 'scripts/test_b004*'
       - 'scripts/build_release.py'
       - '.github/workflows/build-release.yml'
       - 'data/**'
@@ -27,6 +29,10 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m pip install beautifulsoup4==4.13.4
+      - run: python3 -m unittest discover -s scripts -p 'test_b004*.py'
+      - run: python3 scripts/b004_literature_structured.py
+      - run: python3 scripts/b004_integrate.py
       - run: python3 scripts/build_release.py
       - run: python3 scripts/map_concepts.py
       - run: python3 scripts/compare_objective_reference.py
@@ -49,7 +55,13 @@ jobs:
       - run: python3 scripts/validate_relationships.py
       - run: mv release/capf-candidate.jsonl capf-review/
       - run: python3 scripts/b004_map.py --capf capf-review/capf-candidate.jsonl
+      - run: python3 scripts/b004_hierarchy.py
+      - run: python3 scripts/b004_interop.py
       - run: python3 scripts/package_assets.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: literature-integration-review
+          path: literature-review/
       - uses: actions/upload-artifact@v4
         with:
           name: capf-relationship-review
