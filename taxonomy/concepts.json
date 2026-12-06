@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "status": "seed_not_exhaustive",
+  "version": "0.2.0",
+  "status": "expanded_candidate",
   "nodes": [
     {
       "id": "pol",
@@ -286,6 +286,1748 @@
       "label": "Article 110 — Definition of Money Bills",
       "parent_id": "pol",
       "aliases": []
+    },
+    {
+      "id": "syllabus.his.anc",
+      "label": "Ancient India",
+      "parent_id": "hist",
+      "aliases": [],
+      "syllabus": "Prelims: History of India. GS-I: Indian culture - salient aspects of Art Forms, literature and Architecture from ancient to modern times."
+    },
+    {
+      "id": "syllabus.his.anc.1",
+      "label": "Prehistory & Harappan civilisation",
+      "parent_id": "syllabus.his.anc",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.anc.2",
+      "label": "Vedic age & society",
+      "parent_id": "syllabus.his.anc",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.anc.3",
+      "label": "Mahajanapadas, Mauryas & Ashoka",
+      "parent_id": "syllabus.his.anc",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.anc.4",
+      "label": "Buddhism, Jainism & other sects",
+      "parent_id": "syllabus.his.anc",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.anc.5",
+      "label": "Post-Mauryan & Gupta age",
+      "parent_id": "syllabus.his.anc",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.anc.6",
+      "label": "Sangam age & South Indian dynasties (Pallava, Chola, Chalukya)",
+      "parent_id": "syllabus.his.anc",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.med",
+      "label": "Medieval India",
+      "parent_id": "hist",
+      "aliases": [],
+      "syllabus": "Prelims: History of India. GS-I: Indian culture from ancient to modern times."
+    },
+    {
+      "id": "syllabus.his.med.1",
+      "label": "Delhi Sultanate",
+      "parent_id": "syllabus.his.med",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.med.2",
+      "label": "Mughal empire & administration",
+      "parent_id": "syllabus.his.med",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.med.3",
+      "label": "Vijayanagara, Deccan & regional kingdoms",
+      "parent_id": "syllabus.his.med",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.med.4",
+      "label": "Bhakti & Sufi movements",
+      "parent_id": "syllabus.his.med",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.med.5",
+      "label": "Marathas & later regional powers",
+      "parent_id": "syllabus.his.med",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.med.6",
+      "label": "Medieval economy, trade & travellers' accounts",
+      "parent_id": "syllabus.his.med",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.cul",
+      "label": "Art & Culture",
+      "parent_id": "hist",
+      "aliases": [],
+      "syllabus": "Indian culture will cover the salient aspects of Art Forms, literature and Architecture from ancient to modern times."
+    },
+    {
+      "id": "syllabus.his.cul.1",
+      "label": "Temple & rock-cut architecture",
+      "parent_id": "syllabus.his.cul",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.cul.2",
+      "label": "Indo-Islamic & colonial architecture",
+      "parent_id": "syllabus.his.cul",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.cul.3",
+      "label": "Sculpture & painting traditions",
+      "parent_id": "syllabus.his.cul",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.cul.4",
+      "label": "Music, dance & theatre",
+      "parent_id": "syllabus.his.cul",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.cul.5",
+      "label": "Literature, languages & philosophy schools",
+      "parent_id": "syllabus.his.cul",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.cul.6",
+      "label": "Heritage, crafts, festivals & UNESCO/GI",
+      "parent_id": "syllabus.his.cul",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.mod",
+      "label": "Modern India (from mid-18th c.)",
+      "parent_id": "hist",
+      "aliases": [],
+      "syllabus": "Modern Indian history from about the middle of the eighteenth century until the present- significant events, personalities, issues."
+    },
+    {
+      "id": "syllabus.his.mod.1",
+      "label": "British expansion & colonial administration",
+      "parent_id": "syllabus.his.mod",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.mod.2",
+      "label": "Economic impact of colonialism (drain, de-industrialisation)",
+      "parent_id": "syllabus.his.mod",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.mod.3",
+      "label": "Socio-religious reform movements",
+      "parent_id": "syllabus.his.mod",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.mod.4",
+      "label": "1857 revolt, peasant & tribal uprisings",
+      "parent_id": "syllabus.his.mod",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.mod.5",
+      "label": "Education, press & modern institutions",
+      "parent_id": "syllabus.his.mod",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.fs",
+      "label": "Freedom Struggle",
+      "parent_id": "hist",
+      "aliases": [],
+      "syllabus": "The Freedom Struggle - its various stages and important contributors/contributions from different parts of the country."
+    },
+    {
+      "id": "syllabus.his.fs.1",
+      "label": "Early nationalism: Moderates, Extremists, Swadeshi",
+      "parent_id": "syllabus.his.fs",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.fs.2",
+      "label": "Gandhian mass movements (NCM, CDM, QIM)",
+      "parent_id": "syllabus.his.fs",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.fs.3",
+      "label": "Revolutionaries, INA & Subhas Bose",
+      "parent_id": "syllabus.his.fs",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.fs.4",
+      "label": "Constitutional development, Acts & Partition",
+      "parent_id": "syllabus.his.fs",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.fs.5",
+      "label": "Regional contributors, women & marginal groups in the struggle",
+      "parent_id": "syllabus.his.fs",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.post",
+      "label": "Post-Independence India",
+      "parent_id": "hist",
+      "aliases": [],
+      "syllabus": "Post-independence consolidation and reorganization within the country."
+    },
+    {
+      "id": "syllabus.his.post.1",
+      "label": "Integration of princely states & linguistic reorganisation",
+      "parent_id": "syllabus.his.post",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.post.2",
+      "label": "Nation-building: planning, language, foreign policy, land reform",
+      "parent_id": "syllabus.his.post",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.world",
+      "label": "World History",
+      "parent_id": "hist",
+      "aliases": [],
+      "syllabus": "History of the world will include events from 18th century such as industrial revolution, world wars, redrawal of national boundaries, colonization, decolonization, political philosophies like communism, capitalism, socialism etc.- their forms and effect on the society."
+    },
+    {
+      "id": "syllabus.his.world.1",
+      "label": "Industrial revolution",
+      "parent_id": "syllabus.his.world",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.world.2",
+      "label": "American, French & Russian revolutions",
+      "parent_id": "syllabus.his.world",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.world.3",
+      "label": "World Wars & inter-war period",
+      "parent_id": "syllabus.his.world",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.world.4",
+      "label": "Colonisation & decolonisation",
+      "parent_id": "syllabus.his.world",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.world.5",
+      "label": "Political philosophies: communism, capitalism, socialism",
+      "parent_id": "syllabus.his.world",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.his.world.6",
+      "label": "Nationalism, redrawal of boundaries & Cold War",
+      "parent_id": "syllabus.his.world",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.phys",
+      "label": "World Physical Geography",
+      "parent_id": "geo",
+      "aliases": [],
+      "syllabus": "Salient features of world's physical geography."
+    },
+    {
+      "id": "syllabus.geo.phys.1",
+      "label": "Earth's interior, plate tectonics & landforms",
+      "parent_id": "syllabus.geo.phys",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.phys.2",
+      "label": "Atmosphere, winds, jet streams & climate",
+      "parent_id": "syllabus.geo.phys",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.phys.3",
+      "label": "Oceans: currents, SST, salinity, coral reefs",
+      "parent_id": "syllabus.geo.phys",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.phys.4",
+      "label": "Soils, biomes & natural vegetation",
+      "parent_id": "syllabus.geo.phys",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.phys.5",
+      "label": "Solar system, earth motions & astronomy basics",
+      "parent_id": "syllabus.geo.phys",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.haz",
+      "label": "Geophysical Phenomena",
+      "parent_id": "geo",
+      "aliases": [],
+      "syllabus": "Important Geophysical phenomena such as earthquakes, Tsunami, Volcanic activity, cyclone etc., geographical features and their location-changes in critical geographical features (including water-bodies and ice-caps) and in flora and fauna and the effects of such changes."
+    },
+    {
+      "id": "syllabus.geo.haz.1",
+      "label": "Earthquakes & tsunamis",
+      "parent_id": "syllabus.geo.haz",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.haz.2",
+      "label": "Volcanism",
+      "parent_id": "syllabus.geo.haz",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.haz.3",
+      "label": "Cyclones, cloudbursts, tornadoes & extreme weather",
+      "parent_id": "syllabus.geo.haz",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.haz.4",
+      "label": "Glaciers, ice caps, water bodies - critical changes",
+      "parent_id": "syllabus.geo.haz",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.haz.5",
+      "label": "El Nino, La Nina, IOD & ocean-atmosphere links",
+      "parent_id": "syllabus.geo.haz",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.ind",
+      "label": "Geography of India",
+      "parent_id": "geo",
+      "aliases": [],
+      "syllabus": "Prelims: Indian and World Geography - Physical, Social, Economic Geography of India and the World."
+    },
+    {
+      "id": "syllabus.geo.ind.1",
+      "label": "Physiography: Himalaya, plateau, coasts, islands",
+      "parent_id": "syllabus.geo.ind",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.ind.2",
+      "label": "Rivers, drainage & lakes",
+      "parent_id": "syllabus.geo.ind",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.ind.3",
+      "label": "Indian monsoon & climate",
+      "parent_id": "syllabus.geo.ind",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.ind.4",
+      "label": "Places, passes, straits & map-based location",
+      "parent_id": "syllabus.geo.ind",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.res",
+      "label": "Resources & Location of Industries",
+      "parent_id": "geo",
+      "aliases": [],
+      "syllabus": "Distribution of key natural resources across the world (including South Asia and the Indian sub-continent); factors responsible for the location of primary, secondary, and tertiary sector industries in various parts of the world (including India)."
+    },
+    {
+      "id": "syllabus.geo.res.1",
+      "label": "Mineral & energy resources distribution",
+      "parent_id": "syllabus.geo.res",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.res.2",
+      "label": "Water resources & inter-linking",
+      "parent_id": "syllabus.geo.res",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.res.3",
+      "label": "Location of industries (primary/secondary/tertiary)",
+      "parent_id": "syllabus.geo.res",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.geo.res.4",
+      "label": "Human & economic geography: population, settlements, transport",
+      "parent_id": "syllabus.geo.res",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc",
+      "label": "Indian Society",
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc.div",
+      "label": "Salient Features & Diversity",
+      "parent_id": "syllabus.soc",
+      "aliases": [],
+      "syllabus": "Salient features of Indian Society, Diversity of India."
+    },
+    {
+      "id": "syllabus.soc.div.1",
+      "label": "Caste system & its changes",
+      "parent_id": "syllabus.soc.div",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc.div.2",
+      "label": "Tribes & tribal society",
+      "parent_id": "syllabus.soc.div",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc.div.3",
+      "label": "Family, marriage & kinship",
+      "parent_id": "syllabus.soc.div",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc.div.4",
+      "label": "Unity in diversity, language & culture",
+      "parent_id": "syllabus.soc.div",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc.women",
+      "label": "Women & Gender",
+      "parent_id": "syllabus.soc",
+      "aliases": [],
+      "syllabus": "Role of women and women's organization."
+    },
+    {
+      "id": "syllabus.soc.women.1",
+      "label": "Role of women & women's organisations",
+      "parent_id": "syllabus.soc.women",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc.women.2",
+      "label": "Gender equality, empowerment & violence",
+      "parent_id": "syllabus.soc.women",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc.pop",
+      "label": "Population, Poverty & Urbanisation",
+      "parent_id": "syllabus.soc",
+      "aliases": [],
+      "syllabus": "Population and associated issues, poverty and developmental issues, urbanization, their problems and their remedies."
+    },
+    {
+      "id": "syllabus.soc.pop.1",
+      "label": "Population, demography & ageing",
+      "parent_id": "syllabus.soc.pop",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc.pop.2",
+      "label": "Poverty & developmental issues",
+      "parent_id": "syllabus.soc.pop",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc.pop.3",
+      "label": "Urbanisation, migration & smart cities",
+      "parent_id": "syllabus.soc.pop",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc.glob",
+      "label": "Globalisation & Society",
+      "parent_id": "syllabus.soc",
+      "aliases": [],
+      "syllabus": "Effects of globalization on Indian society."
+    },
+    {
+      "id": "syllabus.soc.glob.1",
+      "label": "Effects of globalisation on society & culture",
+      "parent_id": "syllabus.soc.glob",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc.glob.2",
+      "label": "Technology, social media & changing values",
+      "parent_id": "syllabus.soc.glob",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc.emp",
+      "label": "Empowerment, Communalism, Regionalism, Secularism",
+      "parent_id": "syllabus.soc",
+      "aliases": [],
+      "syllabus": "Social empowerment, communalism, regionalism & secularism."
+    },
+    {
+      "id": "syllabus.soc.emp.1",
+      "label": "Social empowerment of marginalised groups",
+      "parent_id": "syllabus.soc.emp",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc.emp.2",
+      "label": "Communalism",
+      "parent_id": "syllabus.soc.emp",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc.emp.3",
+      "label": "Regionalism",
+      "parent_id": "syllabus.soc.emp",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.soc.emp.4",
+      "label": "Secularism",
+      "parent_id": "syllabus.soc.emp",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.const",
+      "label": "Constitution: Evolution & Features",
+      "parent_id": "pol",
+      "aliases": [],
+      "syllabus": "Indian Constitution - historical underpinnings, evolution, features, amendments, significant provisions and basic structure."
+    },
+    {
+      "id": "syllabus.pol.const.1",
+      "label": "Historical underpinnings & making of the Constitution",
+      "parent_id": "syllabus.pol.const",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.const.2",
+      "label": "Preamble, features & basic structure",
+      "parent_id": "syllabus.pol.const",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.const.3",
+      "label": "Fundamental Rights",
+      "parent_id": "syllabus.pol.const",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.const.4",
+      "label": "DPSP & Fundamental Duties",
+      "parent_id": "syllabus.pol.const",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.const.5",
+      "label": "Amendments & significant provisions (schedules, emergency)",
+      "parent_id": "syllabus.pol.const",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.fed",
+      "label": "Federalism & Local Government",
+      "parent_id": "pol",
+      "aliases": [],
+      "syllabus": "Functions and responsibilities of the Union and the States, issues and challenges pertaining to the federal structure, devolution of powers and finances up to local levels and challenges therein."
+    },
+    {
+      "id": "syllabus.pol.fed.1",
+      "label": "Centre-State relations & federal tensions",
+      "parent_id": "syllabus.pol.fed",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.fed.2",
+      "label": "Fiscal federalism: Finance Commission, GST Council",
+      "parent_id": "syllabus.pol.fed",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.fed.3",
+      "label": "Governor & emergency provisions",
+      "parent_id": "syllabus.pol.fed",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.fed.4",
+      "label": "Panchayati Raj & urban local bodies",
+      "parent_id": "syllabus.pol.fed",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.sep",
+      "label": "Separation of Powers & Dispute Redressal",
+      "parent_id": "pol",
+      "aliases": [],
+      "syllabus": "Separation of powers between various organs dispute redressal mechanisms and institutions."
+    },
+    {
+      "id": "syllabus.pol.sep.1",
+      "label": "Separation of powers & checks and balances",
+      "parent_id": "syllabus.pol.sep",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.sep.2",
+      "label": "Tribunals, ADR & dispute redressal",
+      "parent_id": "syllabus.pol.sep",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.comp",
+      "label": "Comparative Constitutions",
+      "parent_id": "pol",
+      "aliases": [],
+      "syllabus": "Comparison of the Indian constitutional scheme with that of other countries."
+    },
+    {
+      "id": "syllabus.pol.comp.1",
+      "label": "Comparison with other countries' constitutions",
+      "parent_id": "syllabus.pol.comp",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.parl",
+      "label": "Parliament & State Legislatures",
+      "parent_id": "pol",
+      "aliases": [],
+      "syllabus": "Parliament and State legislatures - structure, functioning, conduct of business, powers & privileges and issues arising out of these."
+    },
+    {
+      "id": "syllabus.pol.parl.1",
+      "label": "Structure & functioning, Speaker, sessions",
+      "parent_id": "syllabus.pol.parl",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.parl.2",
+      "label": "Committees, privileges & law-making",
+      "parent_id": "syllabus.pol.parl",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.parl.3",
+      "label": "Anti-defection & legislative decline",
+      "parent_id": "syllabus.pol.parl",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.exe",
+      "label": "Executive, Judiciary & Pressure Groups",
+      "parent_id": "pol",
+      "aliases": [],
+      "syllabus": "Structure, organization and functioning of the Executive and the Judiciary-Ministries and Departments of the Government; pressure groups and formal/informal associations and their role in the Polity."
+    },
+    {
+      "id": "syllabus.pol.exe.1",
+      "label": "President, PM, Council of Ministers & Governors' office",
+      "parent_id": "syllabus.pol.exe",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.exe.2",
+      "label": "Judiciary: appointments, collegium, independence",
+      "parent_id": "syllabus.pol.exe",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.exe.3",
+      "label": "Judicial review, activism & PIL",
+      "parent_id": "syllabus.pol.exe",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.exe.4",
+      "label": "Pressure groups & associations",
+      "parent_id": "syllabus.pol.exe",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.rpa",
+      "label": "Elections & RPA",
+      "parent_id": "pol",
+      "aliases": [],
+      "syllabus": "Salient features of the Representation of People's Act."
+    },
+    {
+      "id": "syllabus.pol.rpa.1",
+      "label": "RPA, elections & electoral reforms",
+      "parent_id": "syllabus.pol.rpa",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.rpa.2",
+      "label": "Political parties & funding",
+      "parent_id": "syllabus.pol.rpa",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.bodies",
+      "label": "Constitutional & Statutory Bodies",
+      "parent_id": "pol",
+      "aliases": [],
+      "syllabus": "Appointment to various Constitutional posts, powers, functions and responsibilities of various Constitutional Bodies. Statutory, regulatory and various quasi-judicial bodies."
+    },
+    {
+      "id": "syllabus.pol.bodies.1",
+      "label": "ECI, CAG, UPSC, Finance Commission & other constitutional bodies",
+      "parent_id": "syllabus.pol.bodies",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.pol.bodies.2",
+      "label": "Statutory, regulatory & quasi-judicial bodies (NHRC, Lokpal, regulators)",
+      "parent_id": "syllabus.pol.bodies",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov",
+      "label": "Governance & Social Justice",
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov.pol",
+      "label": "Government Policies & Interventions",
+      "parent_id": "syllabus.gov",
+      "aliases": [],
+      "syllabus": "Government policies and interventions for development in various sectors and issues arising out of their design and implementation."
+    },
+    {
+      "id": "syllabus.gov.pol.1",
+      "label": "Sectoral policies & implementation issues",
+      "parent_id": "syllabus.gov.pol",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov.pol.2",
+      "label": "Cooperative federalism in schemes, NITI Aayog",
+      "parent_id": "syllabus.gov.pol",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov.dev",
+      "label": "Development Industry: NGOs, SHGs",
+      "parent_id": "syllabus.gov",
+      "aliases": [],
+      "syllabus": "Development processes and the development industry - the role of NGOs, SHGs, various groups and associations, donors, charities, institutional and other stakeholders."
+    },
+    {
+      "id": "syllabus.gov.dev.1",
+      "label": "NGOs, civil society & donors",
+      "parent_id": "syllabus.gov.dev",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov.dev.2",
+      "label": "SHGs & cooperatives",
+      "parent_id": "syllabus.gov.dev",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov.vul",
+      "label": "Vulnerable Sections",
+      "parent_id": "syllabus.gov",
+      "aliases": [],
+      "syllabus": "Welfare schemes for vulnerable sections of the population by the Centre and States and the performance of these schemes; mechanisms, laws, institutions and Bodies constituted for the protection and betterment of these vulnerable sections."
+    },
+    {
+      "id": "syllabus.gov.vul.1",
+      "label": "SC, ST & OBC welfare and laws",
+      "parent_id": "syllabus.gov.vul",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov.vul.2",
+      "label": "Women & children: schemes and protection",
+      "parent_id": "syllabus.gov.vul",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov.vul.3",
+      "label": "Disabled, elderly, transgender & minorities",
+      "parent_id": "syllabus.gov.vul",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov.soc",
+      "label": "Health, Education & Human Resources",
+      "parent_id": "syllabus.gov",
+      "aliases": [],
+      "syllabus": "Issues relating to development and management of Social Sector/Services relating to Health, Education, Human Resources."
+    },
+    {
+      "id": "syllabus.gov.soc.1",
+      "label": "Health sector",
+      "parent_id": "syllabus.gov.soc",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov.soc.2",
+      "label": "Education sector",
+      "parent_id": "syllabus.gov.soc",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov.soc.3",
+      "label": "Human resources, skilling & employment",
+      "parent_id": "syllabus.gov.soc",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov.pov",
+      "label": "Poverty & Hunger",
+      "parent_id": "syllabus.gov",
+      "aliases": [],
+      "syllabus": "Issues relating to poverty and hunger."
+    },
+    {
+      "id": "syllabus.gov.pov.1",
+      "label": "Poverty, hunger & malnutrition",
+      "parent_id": "syllabus.gov.pov",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov.trans",
+      "label": "Transparency, Accountability & e-Governance",
+      "parent_id": "syllabus.gov",
+      "aliases": [],
+      "syllabus": "Important aspects of governance, transparency and accountability, e-governance- applications, models, successes, limitations, and potential; citizens charters, transparency & accountability and institutional and other measures."
+    },
+    {
+      "id": "syllabus.gov.trans.1",
+      "label": "Transparency, RTI & accountability",
+      "parent_id": "syllabus.gov.trans",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov.trans.2",
+      "label": "e-Governance & digital public infrastructure",
+      "parent_id": "syllabus.gov.trans",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov.trans.3",
+      "label": "Citizen charters & service delivery",
+      "parent_id": "syllabus.gov.trans",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.gov.cs",
+      "label": "Civil Services in Democracy",
+      "parent_id": "syllabus.gov",
+      "aliases": [],
+      "syllabus": "Role of civil services in a democracy."
+    },
+    {
+      "id": "syllabus.gov.cs.1",
+      "label": "Role & reform of civil services",
+      "parent_id": "syllabus.gov.cs",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ir",
+      "label": "International Relations",
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ir.nb",
+      "label": "India & Neighbourhood",
+      "parent_id": "syllabus.ir",
+      "aliases": [],
+      "syllabus": "India and its neighborhood- relations."
+    },
+    {
+      "id": "syllabus.ir.nb.1",
+      "label": "China",
+      "parent_id": "syllabus.ir.nb",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ir.nb.2",
+      "label": "Pakistan & Afghanistan",
+      "parent_id": "syllabus.ir.nb",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ir.nb.3",
+      "label": "Bangladesh, Nepal, Bhutan, Sri Lanka, Maldives, Myanmar",
+      "parent_id": "syllabus.ir.nb",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ir.grp",
+      "label": "Groupings & Agreements",
+      "parent_id": "syllabus.ir",
+      "aliases": [],
+      "syllabus": "Bilateral, regional and global groupings and agreements involving India and/or affecting India's interests."
+    },
+    {
+      "id": "syllabus.ir.grp.1",
+      "label": "Regional groupings: SAARC, BIMSTEC, ASEAN, IOR",
+      "parent_id": "syllabus.ir.grp",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ir.grp.2",
+      "label": "Global groupings: BRICS, SCO, G20, Quad, I2U2",
+      "parent_id": "syllabus.ir.grp",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ir.grp.3",
+      "label": "Bilateral & trade agreements",
+      "parent_id": "syllabus.ir.grp",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ir.pow",
+      "label": "Policies of Other Countries & Diaspora",
+      "parent_id": "syllabus.ir",
+      "aliases": [],
+      "syllabus": "Effect of policies and politics of developed and developing countries on India's interests, Indian diaspora."
+    },
+    {
+      "id": "syllabus.ir.pow.1",
+      "label": "USA, Russia & Europe",
+      "parent_id": "syllabus.ir.pow",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ir.pow.2",
+      "label": "West Asia, Africa, Central Asia & Indo-Pacific",
+      "parent_id": "syllabus.ir.pow",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ir.pow.3",
+      "label": "Indian diaspora",
+      "parent_id": "syllabus.ir.pow",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ir.inst",
+      "label": "International Institutions",
+      "parent_id": "syllabus.ir",
+      "aliases": [],
+      "syllabus": "Important International institutions, agencies and fora- their structure, mandate."
+    },
+    {
+      "id": "syllabus.ir.inst.1",
+      "label": "UN, UNSC reform & agencies",
+      "parent_id": "syllabus.ir.inst",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ir.inst.2",
+      "label": "WTO, IMF, World Bank & other fora",
+      "parent_id": "syllabus.ir.inst",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.grow",
+      "label": "Planning, Growth, Development & Employment",
+      "parent_id": "eco",
+      "aliases": [],
+      "syllabus": "Indian Economy and issues relating to planning, mobilization, of resources, growth, development and employment."
+    },
+    {
+      "id": "syllabus.eco.grow.1",
+      "label": "Growth, GDP & macro concepts",
+      "parent_id": "syllabus.eco.grow",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.grow.2",
+      "label": "Planning & resource mobilisation",
+      "parent_id": "syllabus.eco.grow",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.grow.3",
+      "label": "Employment & labour",
+      "parent_id": "syllabus.eco.grow",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.incl",
+      "label": "Inclusive Growth",
+      "parent_id": "eco",
+      "aliases": [],
+      "syllabus": "Inclusive growth and issues arising from it. Prelims: Economic and Social Development - Sustainable Development, Poverty, Inclusion, Demographics, Social Sector Initiatives."
+    },
+    {
+      "id": "syllabus.eco.incl.1",
+      "label": "Inclusive growth & inequality",
+      "parent_id": "syllabus.eco.incl",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.incl.2",
+      "label": "Financial inclusion & social sector initiatives",
+      "parent_id": "syllabus.eco.incl",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.fisc",
+      "label": "Government Budgeting & Fiscal Policy",
+      "parent_id": "eco",
+      "aliases": [],
+      "syllabus": "Government Budgeting."
+    },
+    {
+      "id": "syllabus.eco.fisc.1",
+      "label": "Budget, fiscal deficit & FRBM",
+      "parent_id": "syllabus.eco.fisc",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.fisc.2",
+      "label": "Taxation & GST",
+      "parent_id": "syllabus.eco.fisc",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.mon",
+      "label": "Money, Banking & Inflation",
+      "parent_id": "eco",
+      "aliases": [],
+      "syllabus": "Prelims: Economic and Social Development (money, banking, inflation, markets)."
+    },
+    {
+      "id": "syllabus.eco.mon.1",
+      "label": "RBI, monetary policy & inflation",
+      "parent_id": "syllabus.eco.mon",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.mon.2",
+      "label": "Banking, NPAs & financial markets",
+      "parent_id": "syllabus.eco.mon",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.ext",
+      "label": "External Sector & Trade",
+      "parent_id": "eco",
+      "aliases": [],
+      "syllabus": "Prelims: Economic and Social Development (external sector)."
+    },
+    {
+      "id": "syllabus.eco.ext.1",
+      "label": "BoP, forex, exchange rate & trade",
+      "parent_id": "syllabus.eco.ext",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.ext.2",
+      "label": "FDI, FPI & capital flows",
+      "parent_id": "syllabus.eco.ext",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.ind",
+      "label": "Liberalisation & Industrial Policy",
+      "parent_id": "eco",
+      "aliases": [],
+      "syllabus": "Effects of liberalization on the economy, changes in industrial policy and their effects on industrial growth."
+    },
+    {
+      "id": "syllabus.eco.ind.1",
+      "label": "Liberalisation (1991) & its effects",
+      "parent_id": "syllabus.eco.ind",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.ind.2",
+      "label": "Industrial policy, manufacturing & MSMEs",
+      "parent_id": "syllabus.eco.ind",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.infra",
+      "label": "Infrastructure",
+      "parent_id": "eco",
+      "aliases": [],
+      "syllabus": "Infrastructure: Energy, Ports, Roads, Airports, Railways etc."
+    },
+    {
+      "id": "syllabus.eco.infra.1",
+      "label": "Energy & renewables",
+      "parent_id": "syllabus.eco.infra",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.infra.2",
+      "label": "Transport: ports, roads, railways, airports",
+      "parent_id": "syllabus.eco.infra",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.inv",
+      "label": "Investment Models",
+      "parent_id": "eco",
+      "aliases": [],
+      "syllabus": "Investment models."
+    },
+    {
+      "id": "syllabus.eco.inv.1",
+      "label": "PPP & investment models",
+      "parent_id": "syllabus.eco.inv",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eco.land",
+      "label": "Land Reforms",
+      "parent_id": "eco",
+      "aliases": [],
+      "syllabus": "Land reforms in India."
+    },
+    {
+      "id": "syllabus.eco.land.1",
+      "label": "Land reforms",
+      "parent_id": "syllabus.eco.land",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.agr",
+      "label": "Agriculture",
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "syllabus.agr.crop",
+      "label": "Crops, Irrigation & Marketing",
+      "parent_id": "syllabus.agr",
+      "aliases": [],
+      "syllabus": "Major crops-cropping patterns in various parts of the country, - different types of irrigation and irrigation systems storage, transport and marketing of agricultural produce and issues and related constraints; e-technology in the aid of farmers."
+    },
+    {
+      "id": "syllabus.agr.crop.1",
+      "label": "Cropping patterns & crops",
+      "parent_id": "syllabus.agr.crop",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.agr.crop.2",
+      "label": "Irrigation systems",
+      "parent_id": "syllabus.agr.crop",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.agr.crop.3",
+      "label": "Storage, marketing & supply chains",
+      "parent_id": "syllabus.agr.crop",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.agr.crop.4",
+      "label": "e-technology & agri-innovation",
+      "parent_id": "syllabus.agr.crop",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.agr.sub",
+      "label": "Subsidies, MSP, PDS & Food Security",
+      "parent_id": "syllabus.agr",
+      "aliases": [],
+      "syllabus": "Issues related to direct and indirect farm subsidies and minimum support prices; Public Distribution System- objectives, functioning, limitations, revamping; issues of buffer stocks and food security; Technology missions; economics of animal-rearing."
+    },
+    {
+      "id": "syllabus.agr.sub.1",
+      "label": "Farm subsidies & MSP",
+      "parent_id": "syllabus.agr.sub",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.agr.sub.2",
+      "label": "PDS, buffer stocks & food security",
+      "parent_id": "syllabus.agr.sub",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.agr.sub.3",
+      "label": "Animal husbandry, fisheries & technology missions",
+      "parent_id": "syllabus.agr.sub",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.agr.fp",
+      "label": "Food Processing",
+      "parent_id": "syllabus.agr",
+      "aliases": [],
+      "syllabus": "Food processing and related industries in India- scope and significance, location, upstream and downstream requirements, supply chain management."
+    },
+    {
+      "id": "syllabus.agr.fp.1",
+      "label": "Food processing industry",
+      "parent_id": "syllabus.agr.fp",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.env.bio",
+      "label": "Ecology & Biodiversity",
+      "parent_id": "env",
+      "aliases": [],
+      "syllabus": "Prelims: General issues on Environmental ecology, Bio-diversity. GS-III: Conservation."
+    },
+    {
+      "id": "syllabus.env.bio.1",
+      "label": "Ecosystems & ecological concepts",
+      "parent_id": "syllabus.env.bio",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.env.bio.2",
+      "label": "Species, IUCN status & wildlife",
+      "parent_id": "syllabus.env.bio",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.env.bio.3",
+      "label": "Protected areas, wetlands & conservation",
+      "parent_id": "syllabus.env.bio",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.env.cc",
+      "label": "Climate Change",
+      "parent_id": "env",
+      "aliases": [],
+      "syllabus": "Prelims: Climate Change - that do not require subject specialization."
+    },
+    {
+      "id": "syllabus.env.cc.1",
+      "label": "Climate science & impacts",
+      "parent_id": "syllabus.env.cc",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.env.cc.2",
+      "label": "Climate agreements, COPs & carbon markets",
+      "parent_id": "syllabus.env.cc",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.env.pol",
+      "label": "Pollution, Degradation & EIA",
+      "parent_id": "env",
+      "aliases": [],
+      "syllabus": "Conservation, environmental pollution and degradation, environmental impact assessment."
+    },
+    {
+      "id": "syllabus.env.pol.1",
+      "label": "Air, water & soil pollution",
+      "parent_id": "syllabus.env.pol",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.env.pol.2",
+      "label": "Waste management & plastics",
+      "parent_id": "syllabus.env.pol",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.env.pol.3",
+      "label": "EIA, environmental laws & bodies",
+      "parent_id": "syllabus.env.pol",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.env.pol.4",
+      "label": "Land degradation, desertification & forests",
+      "parent_id": "syllabus.env.pol",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.env.dm",
+      "label": "Disaster Management",
+      "parent_id": "env",
+      "aliases": [],
+      "syllabus": "Disaster and disaster management."
+    },
+    {
+      "id": "syllabus.env.dm.1",
+      "label": "Disaster management framework & preparedness",
+      "parent_id": "syllabus.env.dm",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.env.dm.2",
+      "label": "Floods, droughts, landslides & specific disasters",
+      "parent_id": "syllabus.env.dm",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.st",
+      "label": "Science & Technology",
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "syllabus.st.gen",
+      "label": "General Science",
+      "parent_id": "syllabus.st",
+      "aliases": [],
+      "syllabus": "Prelims: General Science. GS-III: Science and Technology- developments and their applications and effects in everyday life."
+    },
+    {
+      "id": "syllabus.st.gen.1",
+      "label": "Physics & everyday applications",
+      "parent_id": "syllabus.st.gen",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.st.gen.2",
+      "label": "Chemistry & materials",
+      "parent_id": "syllabus.st.gen",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.st.gen.3",
+      "label": "Biology, human body & diseases",
+      "parent_id": "syllabus.st.gen",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.st.dev",
+      "label": "Indian Achievements & Indigenisation",
+      "parent_id": "syllabus.st",
+      "aliases": [],
+      "syllabus": "Achievements of Indians in science & technology; indigenization of technology and developing new technology."
+    },
+    {
+      "id": "syllabus.st.dev.1",
+      "label": "Indian S&T achievements & R&D ecosystem",
+      "parent_id": "syllabus.st.dev",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.st.dev.2",
+      "label": "Defence tech & nuclear technology",
+      "parent_id": "syllabus.st.dev",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.st.adv",
+      "label": "IT, Space, Robotics, Nano, Biotech & IPR",
+      "parent_id": "syllabus.st",
+      "aliases": [],
+      "syllabus": "Awareness in the fields of IT, Space, Computers, robotics, nano-technology, bio-technology and issues relating to intellectual property rights."
+    },
+    {
+      "id": "syllabus.st.adv.1",
+      "label": "Space technology",
+      "parent_id": "syllabus.st.adv",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.st.adv.2",
+      "label": "IT, computers, AI & quantum",
+      "parent_id": "syllabus.st.adv",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.st.adv.3",
+      "label": "Robotics & nanotechnology",
+      "parent_id": "syllabus.st.adv",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.st.adv.4",
+      "label": "Biotechnology, genetics & health tech",
+      "parent_id": "syllabus.st.adv",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.st.adv.5",
+      "label": "Intellectual property rights",
+      "parent_id": "syllabus.st.adv",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.sec",
+      "label": "Internal Security",
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "syllabus.sec.ext",
+      "label": "Development & Extremism",
+      "parent_id": "syllabus.sec",
+      "aliases": [],
+      "syllabus": "Linkages between development and spread of extremism."
+    },
+    {
+      "id": "syllabus.sec.ext.1",
+      "label": "Left-wing extremism & development",
+      "parent_id": "syllabus.sec.ext",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.sec.act",
+      "label": "State & Non-State Actors",
+      "parent_id": "syllabus.sec",
+      "aliases": [],
+      "syllabus": "Role of external state and non-state actors in creating challenges to internal security."
+    },
+    {
+      "id": "syllabus.sec.act.1",
+      "label": "Terrorism & cross-border actors",
+      "parent_id": "syllabus.sec.act",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.sec.act.2",
+      "label": "Insurgency in North-East & J&K",
+      "parent_id": "syllabus.sec.act",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.sec.cyb",
+      "label": "Communication, Media & Cyber Security",
+      "parent_id": "syllabus.sec",
+      "aliases": [],
+      "syllabus": "Challenges to internal security through communication networks, role of media and social networking sites in internal security challenges, basics of cyber security; money-laundering and its prevention."
+    },
+    {
+      "id": "syllabus.sec.cyb.1",
+      "label": "Cyber security & communication networks",
+      "parent_id": "syllabus.sec.cyb",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.sec.cyb.2",
+      "label": "Social media & internal security",
+      "parent_id": "syllabus.sec.cyb",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.sec.cyb.3",
+      "label": "Money laundering & terror financing",
+      "parent_id": "syllabus.sec.cyb",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.sec.bor",
+      "label": "Border Areas & Organised Crime",
+      "parent_id": "syllabus.sec",
+      "aliases": [],
+      "syllabus": "Security challenges and their management in border areas - linkages of organized crime with terrorism."
+    },
+    {
+      "id": "syllabus.sec.bor.1",
+      "label": "Border management",
+      "parent_id": "syllabus.sec.bor",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.sec.bor.2",
+      "label": "Organised crime, drugs & terror linkages",
+      "parent_id": "syllabus.sec.bor",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.sec.frc",
+      "label": "Security Forces & Agencies",
+      "parent_id": "syllabus.sec",
+      "aliases": [],
+      "syllabus": "Various Security forces and agencies and their mandate."
+    },
+    {
+      "id": "syllabus.sec.frc.1",
+      "label": "Security forces, agencies & their mandate",
+      "parent_id": "syllabus.sec.frc",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eth",
+      "label": "Ethics, Integrity & Aptitude",
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eth.hi",
+      "label": "Ethics & Human Interface",
+      "parent_id": "syllabus.eth",
+      "aliases": [],
+      "syllabus": "Ethics and Human Interface: Essence, determinants and consequences of Ethics in human actions; dimensions of ethics; ethics - in private and public relationships. Human Values - lessons from the lives and teachings of great leaders, reformers and administrators; role of family society and educational institutions in inculcating values."
+    },
+    {
+      "id": "syllabus.eth.hi.1",
+      "label": "Essence, determinants & dimensions of ethics",
+      "parent_id": "syllabus.eth.hi",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eth.hi.2",
+      "label": "Human values & lessons from great leaders",
+      "parent_id": "syllabus.eth.hi",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eth.hi.3",
+      "label": "Family, society & education in inculcating values",
+      "parent_id": "syllabus.eth.hi",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eth.att",
+      "label": "Attitude",
+      "parent_id": "syllabus.eth",
+      "aliases": [],
+      "syllabus": "Attitude: content, structure, function; its influence and relation with thought and behaviour; moral and political attitudes; social influence and persuasion."
+    },
+    {
+      "id": "syllabus.eth.att.1",
+      "label": "Attitude, persuasion & social influence",
+      "parent_id": "syllabus.eth.att",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eth.apt",
+      "label": "Foundational Values of Civil Service",
+      "parent_id": "syllabus.eth",
+      "aliases": [],
+      "syllabus": "Aptitude and foundational values for Civil Service, integrity, impartiality and non-partisanship, objectivity, dedication to public service, empathy, tolerance and compassion towards the weaker-sections."
+    },
+    {
+      "id": "syllabus.eth.apt.1",
+      "label": "Integrity, impartiality, objectivity & dedication",
+      "parent_id": "syllabus.eth.apt",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eth.apt.2",
+      "label": "Empathy, tolerance & compassion",
+      "parent_id": "syllabus.eth.apt",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eth.ei",
+      "label": "Emotional Intelligence",
+      "parent_id": "syllabus.eth",
+      "aliases": [],
+      "syllabus": "Emotional intelligence-concepts, and their utilities and application in administration and governance."
+    },
+    {
+      "id": "syllabus.eth.ei.1",
+      "label": "Emotional intelligence",
+      "parent_id": "syllabus.eth.ei",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eth.thk",
+      "label": "Moral Thinkers",
+      "parent_id": "syllabus.eth",
+      "aliases": [],
+      "syllabus": "Contributions of moral thinkers and philosophers from India and world."
+    },
+    {
+      "id": "syllabus.eth.thk.1",
+      "label": "Quotes & thinkers: interpretation",
+      "parent_id": "syllabus.eth.thk",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eth.pa",
+      "label": "Ethics in Public Administration",
+      "parent_id": "syllabus.eth",
+      "aliases": [],
+      "syllabus": "Public/Civil service values and Ethics in Public administration: Status and problems; ethical concerns and dilemmas in government and private institutions; laws, rules, regulations and conscience as sources of ethical guidance; accountability and ethical governance; strengthening of ethical and moral values in governance; ethical issues in international relations and funding; corporate governance."
+    },
+    {
+      "id": "syllabus.eth.pa.1",
+      "label": "Ethical dilemmas, conscience & sources of guidance",
+      "parent_id": "syllabus.eth.pa",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eth.pa.2",
+      "label": "Accountability & ethical governance",
+      "parent_id": "syllabus.eth.pa",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eth.pa.3",
+      "label": "Corporate governance & ethics in international relations/funding",
+      "parent_id": "syllabus.eth.pa",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eth.prob",
+      "label": "Probity in Governance",
+      "parent_id": "syllabus.eth",
+      "aliases": [],
+      "syllabus": "Probity in Governance: Concept of public service; Philosophical basis of governance and probity; Information sharing and transparency in government, Right to Information, Codes of Ethics, Codes of Conduct, Citizen's Charters, Work culture, Quality of service delivery, Utilization of public funds, challenges of corruption."
+    },
+    {
+      "id": "syllabus.eth.prob.1",
+      "label": "Probity, codes of ethics & conduct",
+      "parent_id": "syllabus.eth.prob",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eth.prob.2",
+      "label": "Corruption & utilisation of public funds",
+      "parent_id": "syllabus.eth.prob",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.eth.prob.3",
+      "label": "Work culture, service delivery & RTI",
+      "parent_id": "syllabus.eth.prob",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.case",
+      "label": "Ethics Case Studies",
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "syllabus.case.all",
+      "label": "Case Studies",
+      "parent_id": "syllabus.case",
+      "aliases": [],
+      "syllabus": "Case Studies on above issues."
+    },
+    {
+      "id": "syllabus.case.1",
+      "label": "Administrative dilemma & political pressure",
+      "parent_id": "syllabus.case.all",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.case.2",
+      "label": "Corruption & whistle-blowing",
+      "parent_id": "syllabus.case.all",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.case.3",
+      "label": "Corporate / private sector ethics",
+      "parent_id": "syllabus.case.all",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.case.4",
+      "label": "Humanitarian, disaster & social conflict",
+      "parent_id": "syllabus.case.all",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.case.5",
+      "label": "Personal integrity vs. loyalty / family",
+      "parent_id": "syllabus.case.all",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ess",
+      "label": "Essay",
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ess.all",
+      "label": "Essay Themes",
+      "parent_id": "syllabus.ess",
+      "aliases": [],
+      "syllabus": "Candidates may be required to write essays on multiple topics. They will be expected to keep closely to the subject of the essay to arrange their ideas in orderly fashion, and to write concisely."
+    },
+    {
+      "id": "syllabus.ess.1a",
+      "label": "Self, happiness & the inner life",
+      "parent_id": "syllabus.ess.all",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ess.1b",
+      "label": "Truth, thought & knowledge",
+      "parent_id": "syllabus.ess.all",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ess.1c",
+      "label": "Action, courage & character",
+      "parent_id": "syllabus.ess.all",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ess.1d",
+      "label": "Time, change & experience",
+      "parent_id": "syllabus.ess.all",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ess.2",
+      "label": "Society, gender & values",
+      "parent_id": "syllabus.ess.all",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ess.3",
+      "label": "Polity, governance & democracy",
+      "parent_id": "syllabus.ess.all",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ess.4",
+      "label": "Economy, development & technology",
+      "parent_id": "syllabus.ess.all",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ess.5",
+      "label": "Environment & nature",
+      "parent_id": "syllabus.ess.all",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ess.6",
+      "label": "Education, knowledge & history",
+      "parent_id": "syllabus.ess.all",
+      "aliases": []
+    },
+    {
+      "id": "syllabus.ess.7",
+      "label": "India & the world",
+      "parent_id": "syllabus.ess.all",
+      "aliases": []
     }
   ],
   "edges": [
@@ -349,5 +2091,6 @@
       "target": "pol.parliament.money",
       "type": "related_to"
     }
-  ]
+  ],
+  "source_revision": "8189dd8bce8295111110570d738bb72965b681ba"
 }
