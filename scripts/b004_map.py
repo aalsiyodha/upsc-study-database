@@ -1,7 +1,8 @@
 """B004: conservative multi-label microtheme extension; no network or OCR."""
 import argparse, collections, hashlib, json, math, pathlib, re, unicodedata
+from functools import lru_cache
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-VERSION='b004.1'
+VERSION='b004.2'
 def read(p): return json.loads(p.read_text())
 def rows(p): return [json.loads(l) for l in p.open()] if p.exists() else []
 def write(p,x): p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
@@ -79,10 +80,15 @@ def prepare(nodes):
         aliases={norm(x) for x in n['aliases'] if norm(x)}
         pats=[(a,re.compile(r'(?<!\w)'+re.escape(a)+r'(?!\w)')) for a in aliases]
         out.append((n,pats,words(n['label'])))
-    return out
+    df=collections.Counter(t for _,_,label in out for t in label)
+    return (out,df)
 def rank(q,prepared):
     text=norm(q['text']+' '+(q.get('shared_stem') or ''))
     w=words(text); result=[]
+    if not prepared:return []
+    prepared,df=prepared
+    tf=collections.Counter(text.split())
+    tags=norm(' '.join(q.get('topics') or []))
     for n,pats,label in prepared:
         if n['paper_number'] and str(q.get('paper_number'))!=str(n['paper_number']):continue
         if scope(q)=='csat' and q.get('passage') and '.comprehension.' not in n['id']:continue
@@ -91,15 +97,24 @@ def rank(q,prepared):
         overlap=len(w&label)
         score=(max((2+min(4,len(a.split())) for a in exact),default=0)+overlap/max(1,len(label)))
         lexical=(overlap/max(1,len(label))) if len(label)>=2 else 0
-        if exact or lexical>=.5:result.append((n,score,exact,lexical))
+        bm25=sum(math.log(1+(len(prepared)-df[t]+.5)/(df[t]+.5))*(tf[t]*2.2)/(tf[t]+1.2*(.25+.75*len(label)/2)) for t in w&label)
+        tag_match=bool(tags and any(a==tags or a in tags.split('  ') for a,_ in pats))
+        if exact or lexical>=.5 or tag_match:
+            result.append((n,score+min(bm25,8)/4+2*tag_match,exact,lexical))
     return sorted(result,key=lambda x:(-x[1],x[0]['id']))
 def select(q,ranked):
     # Single common words are review candidates only. Never infer primary from ties.
-    accepted=[x for x in ranked if any(len(a.split())>=2 for a in x[2])]
+    generic=set('work state power development society change system theory method model process structure form function role value law class order nature social public economic political national general different principle group study effect control time interest rate question right knowledge information culture education'.split())
+    occurrences=collections.Counter(a for _,_,exact,_ in ranked for a in exact)
+    accepted=[x for x in ranked if any(len(a.split())>=2 or (len(a)>=5 and a not in generic and occurrences[a]<=2) for a in x[2])]
+    # Collapse identical normalized labels within this scope without changing permanent IDs.
+    unique={}
+    for x in accepted:unique.setdefault(norm(x[0]['label']),x)
+    accepted=list(unique.values())
     if scope(q)=='csat' and q.get('passage'):
         accepted=[x for x in accepted if '.comprehension.' in x[0]['id']]
     primary=accepted[0][0]['id'] if accepted and (len(accepted)==1 or accepted[0][1]>accepted[1][1]) else None
-    return [dict(question_id=q['id'],concept_id=n['id'],method='b004_exact_phrase',evidence='; '.join(sorted(exact)),status='candidate',taxonomy_version=VERSION,role='primary_candidate' if n['id']==primary else 'supporting_candidate',heuristic_score=score) for n,score,exact,_ in accepted[:8]]
+    return [dict(question_id=q['id'],concept_id=n['id'],method='b004_lexical_hybrid',evidence='; '.join(sorted(exact)),status='candidate',taxonomy_version=VERSION,role='primary_candidate' if n['id']==primary else 'supporting_candidate',heuristic_score=score) for n,score,exact,_ in accepted[:8]]
 def validate(qs,nodes,links):
     by={q['id']:q for q in qs}
     assert len(by)==len(qs)
@@ -109,7 +124,7 @@ def validate(qs,nodes,links):
         assert key not in seen and key[0] in by and key[1] in nodes
         seen.add(key)
         n=nodes[key[1]]
-        if l['method']=='b004_exact_phrase':
+        if l['method'].startswith('b004_'):
             q=by[key[0]]
             assert scope(q) in n['scopes']
             assert not n['paper_number'] or str(q.get('paper_number'))==str(n['paper_number'])
@@ -149,7 +164,7 @@ def run(out, external=None, capf=None):
     for n in nodes.values():
         if n.get('level')=='microtopic' and len(norm(n['label']).split())>=2:same[norm(n['label'])].append(n)
     write(out/'b004-crosswalk.json',[dict(source=a['id'],target=b['id'],method='normalized_label',status='candidate') for ns in same.values() for i,a in enumerate(ns) for b in ns[i+1:] if set(a.get('scopes',[]))!=set(b.get('scopes',[]))])
-    report=dict(version=VERSION,status='unreviewed_candidate',registry_nodes=len(nodes),new_nodes=sum(k.startswith('b004.') for k in nodes),by_scope={k:dict(v) for k,v in sorted(counts.items())},legacy_links=len(legacy),merged_links=len(merged),limitations=['Seed taxonomy is not complete official syllabus coverage','Phrase heuristics are not calibrated accuracy','Single word evidence remains review-only','Technical notation preserved, not semantically parsed'])
+    report=dict(version=VERSION,status='unreviewed_candidate',registry_nodes=len(nodes),new_nodes=sum(k.startswith('b004.') for k in nodes),by_scope={k:dict(v) for k,v in sorted(counts.items())},legacy_links=len(legacy),merged_links=len(merged),limitations=['Seed taxonomy is not complete official syllabus coverage','Phrase heuristics are not calibrated accuracy','Distinctive single-word evidence admitted as unreviewed candidate','Technical notation preserved, not semantically parsed'])
     if capf and capf.exists():
         cqs=rows(capf);cl,cr,ct,cc,cf,cp=process(cqs);validate(cqs,nodes,cl)
         private=out.parent/'capf-review';private.mkdir(exist_ok=True)

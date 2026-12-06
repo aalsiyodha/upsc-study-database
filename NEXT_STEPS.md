@@ -24,3 +24,5 @@ At every milestone update PROJECT_STATE.md and this checklist; record architectu
 
 ## B004 checkpoint — 2026-12-06
 Separate v0.0.4-b004 branch: candidate microtheme overlay for all 25 imported optionals plus GS/essay/CSAT/CAPF; pinned licensed syllabus source and independent seeds. See docs/B004.md. Offline audit and full release integration added; actual coverage and test outcomes must be checked in Actions. Official syllabus audit, independent gold validation and semantic/BM25 benchmarking remain pending. No main merge or public release.
+
+B004.2/B004.3: lexical ranking expansion and literature official URL catalog workflow added on development branch. Check Actions; no independent accuracy or literature transcription claims.

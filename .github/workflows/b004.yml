@@ -27,6 +27,11 @@ jobs:
           print('RAW_UNIQUE_IDS',len(rows))
           PY
       - run: python3 scripts/b004_map.py
+      - run: python3 scripts/b004_literature.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: literature-catalog-review
+          path: literature-review/
       - uses: actions/upload-artifact@v4
         with:
           name: b004-candidate-audit
