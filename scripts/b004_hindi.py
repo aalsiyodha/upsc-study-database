@@ -3,6 +3,7 @@ import csv,io,re,json,hashlib,collections,unicodedata
 from build_release import ROOT,OUT,get,norm
 from bs4 import BeautifulSoup
 from urllib.parse import quote
+from b004_hindi_html import source_pairs,enkey
 PIN='2b4d9efbc28784abd2399c86e45f408ad2af0c73'
 CSV='https://raw.githubusercontent.com/Oppenhymen/upsc-PYQ-Analysis/'+PIN+'/public/upscpyqs.csv'
 def has_hi(s):return bool(re.search(r'[\u0900-\u097f]',str(s)))
@@ -56,16 +57,16 @@ def objects(s):
         except ValueError:pass
 def align(q,p):
     if q['year']!=p['year'] or q['paper']!='prelims-gs1' or q.get('passage') or q.get('shared_stem') or q.get('image_reference') or q.get('layout_review_required'):return None
-    if norm(q['text'])!=norm(p['en']):return None
-    a=list(map(norm,q.get('options',[])));b=list(map(norm,p['eo']))
+    if enkey(q['text'])!=enkey(p['en']):return None
+    a=list(map(enkey,q.get('options',[])));b=list(map(enkey,p['eo']))
     if len(a)!=4 or len(set(a))!=4 or set(a)!=set(b):return None
     perm=[b.index(x) for x in a]
-    return {'question_id':q['id'],'language':'hi','text':p['hi'],'options':[p['ho'][i] for i in perm],'source_url':p['url'],'source_option_indices':perm,'alignment':'exact_normalized_english_stem_and_options','status':'candidate_translation_review_required','english_text_sha256':hashlib.sha256(q['text'].encode()).hexdigest()}
+    return {'question_id':q['id'],'language':'hi','text':p['hi'],'options':[p['ho'][i] for i in perm],'source_url':p['url'],'english_source_url':p.get('english_url',p['url']),'source_number':p.get('source_number'),'source_series':p.get('series'),'source_option_indices':perm,'alignment':'exact_typographic_normalized_english_stem_and_options','status':'candidate_translation_review_required','english_text_sha256':hashlib.sha256(q['text'].encode()).hexdigest()}
 def main():
     qs=[json.loads(l) for l in (OUT/'questions.jsonl').open()]
     idx=collections.defaultdict(list)
     for q in qs:
-        if q['paper']=='prelims-gs1':idx[(q['year'],norm(q['text']))].append(q)
+        if q['paper']=='prelims-gs1':idx[(q['year'],enkey(q['text']))].append(q)
     pairs=[];stats={};review=[]
     try:
         raw=get(CSV);rs=list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))))
@@ -81,9 +82,15 @@ def main():
             pairs.extend(found);stats[url]={'pairs':len(found),'sha256':hashlib.sha256(raw).hexdigest()}
         except Exception as e:stats[url]={'error':str(e)}
         print('HINDI_SOURCE',url,stats[url],flush=True)
+    for y in range(2011,2027):
+        url=f'https://www.minimalistias.com/pyqs/hindi/prelims/{y}'
+        try:
+            found,info=source_pairs(y);pairs.extend(found);stats[url]=dict(info,pairs=len(found))
+        except Exception as ex:stats[url]={'error':str(ex)}
+        print('HINDI_HTML_SOURCE',url,stats[url],flush=True)
     grouped=collections.defaultdict(list)
     for p in pairs:
-        hits=[a for q in idx[(p['year'],norm(p['en']))] if (a:=align(q,p))]
+        hits=[a for q in idx[(p['year'],enkey(p['en']))] if (a:=align(q,p))]
         if len(hits)==1:grouped[hits[0]['question_id']].append(hits[0])
         else:review.append({'year':p['year'],'source_url':p['url'],'reason':'no_unique_exact_match','english_text':p['en'],'hindi_text':p['hi'],'english_options':p['eo'],'hindi_options':p['ho']})
     out=[]
@@ -98,4 +105,5 @@ def main():
     report={'source_pairs':len(pairs),'aligned_candidates':len(out),'review_items':len(review),'by_year':dict(collections.Counter(q['year'] for a in out for q in [next(q for q in qs if q['id']==a['question_id'])])),'sources':stats,'ocr_used':False,'canonical_mapping_changed':False}
     (dest/'hindi-summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
     print('HINDI_SUMMARY',json.dumps(report,ensure_ascii=False))
+    if not out:raise SystemExit('No aligned Hindi candidates: acquisition incomplete')
 if __name__=='__main__':main()
