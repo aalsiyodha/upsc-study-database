@@ -8,6 +8,7 @@ on:
       - 'data/**'
       - 'taxonomy/**'
       - 'scripts/map_concepts.py'
+      - 'scripts/semantic_map.py'
       - 'scripts/compare_objective_reference.py'
       - 'scripts/stage_capf.py'
       - 'scripts/check_official_keys.py'
@@ -19,14 +20,24 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/build_release.py
       - run: python3 scripts/map_concepts.py
       - run: python3 scripts/compare_objective_reference.py
       - run: python3 scripts/stage_capf.py
+      - name: Preserve CAPF candidate artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: capf-review-candidate
+          path: release/capf-candidate.jsonl
       - run: rm -f release/capf-candidate.jsonl
+      - name: Install CPU semantic model dependencies
+        run: |
+          python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install sentence-transformers==3.4.1
+      - run: OMP_NUM_THREADS=2 python3 scripts/semantic_map.py
       - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
       - run: python3 scripts/check_official_keys.py
       - run: python3 -m pip install beautifulsoup4
