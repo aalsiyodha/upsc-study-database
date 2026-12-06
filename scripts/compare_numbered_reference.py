@@ -19,7 +19,7 @@ def paper(y,p):
             if len(matches)>1:parent=None;break
             parent=parent.parent
         if parent is None or len(matches)!=1:continue
-        num=int(matches[0]); a=re.search(r'Answer:\s*\(([a-d])\)',txt,re.I)
+        num=int(matches[0]); a=re.search(r'(?:Correct\s+)?Answer\s*:\s*(?:\(([a-d])\)|([a-d])(?:[.)]|\s|$))',txt,re.I)
         opts=[]
         for li in parent.find_all('li'):
             z=li.get_text(' ',strip=True)
@@ -27,9 +27,9 @@ def paper(y,p):
             if z:opts.append(z)
         if len(opts)!=4:
             continue
-        rows.append(dict(number=num,stem=stem,options=opts,answer=a.group(1).upper() if a else None,url=url))
+        rows.append(dict(number=num,stem=stem,options=opts,answer=(a.group(1) or a.group(2)).upper() if a else None,url=url))
     unique={x['number']:x for x in rows}
-    print('CORTEX_PAPER',y,p,len(unique), 'expected',100 if p=='gs1' else 80)
+    print('CORTEX_PAPER',y,p,len(unique), 'answers',sum(bool(x['answer']) for x in unique.values()), 'expected',100 if p=='gs1' else 80)
     return list(unique.values())
 def main():
     local=collections.defaultdict(list)
