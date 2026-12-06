@@ -4,3 +4,6 @@ Imported: 2,839 Prelims (1,645 GS, 1,194 CSAT), 16,507 Mains/optionals, total 19
 
 ## Concept interoperability update
 Committed seed taxonomy `taxonomy/concepts.json`, mapper `scripts/map_concepts.py`, and release workflow integration (835c166e6bc51d6ceb69636c2a4352f4405ba52c). Stable IDs, hierarchy, article relationships and many-to-many candidate links with evidence. Seed is not comprehensive and alias matching is not independent review. Inspect release artifact concept coverage; expand taxonomy and validate precision before claiming full microtopic coverage. Application-specific adaptive logic stays outside the database.
+
+## Expanded taxonomy v0.2.0
+315 nodes including 68 imported syllabus regions and 202 imported topic nodes; 870 reference Mains mappings imported. Existing seed IDs preserved. Mapper reconciles by year, paper, number, marks and text overlap, and labels links candidate. Commits 63d2f87dd2728aca16d46d4193eb3c706b000ce1 and 31b2e82e3dc2849bb0bdc91d433ff69363875c1a. Full optionals taxonomy and independent validation remain pending. Check latest release workflow for actual matched counts.
