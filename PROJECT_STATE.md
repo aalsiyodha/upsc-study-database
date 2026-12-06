@@ -19,3 +19,5 @@ Numbered-reference run 47637506402 fetched 28 paper pages with incomplete option
 
 ## Consumer handoff
 The public-facing README, data dictionary, taxonomy and AI-agent documentation describe the application-independent contract. Current counts belong exclusively to generated inventory and coverage reports. Semantic retrieval merges selected candidates into the canonical link export; ranked suggestions remain separate. The numbered JSON API pipeline replaces the HTML scraper. Use latest successful build artifacts and verify checksums. Do not claim full official verification, complete taxonomy accuracy or unrestricted redistribution. CAPF remains a separate review artifact. Private extensions and external explanations are supported by stable IDs; product design belongs downstream.
+
+Original project data and documentation: CC BY 4.0, subject to ownership and third-party rights; see LICENSE.md. Credit UPSC Study Database by aalsiyodha.
