@@ -9,3 +9,5 @@ Independent structured question corpus and reusable concept graph for educationa
 - [Build workflow](.github/workflows/build-release.yml): generated data artifacts.
 
 Use a successful build artifact and pin its commit. Read generated manifests for coverage and quality; do not hard-code counts. Candidate mappings and source answers are not official verification. Keep personal records, application logic and explanations separate. Observe source rights and notices.
+
+Original project data and documentation: CC BY 4.0, subject to ownership and third-party rights; see LICENSE.md. Credit UPSC Study Database by aalsiyodha.
