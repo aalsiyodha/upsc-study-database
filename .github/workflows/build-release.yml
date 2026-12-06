@@ -8,6 +8,10 @@ on:
       - 'data/**'
       - 'taxonomy/**'
       - 'scripts/map_concepts.py'
+      - 'scripts/compare_objective_reference.py'
+      - 'scripts/stage_capf.py'
+      - 'scripts/check_official_keys.py'
+      - 'sources/official-keys.json'
 permissions:
   contents: read
 jobs:
@@ -18,6 +22,11 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/build_release.py
       - run: python3 scripts/map_concepts.py
+      - run: python3 scripts/compare_objective_reference.py
+      - run: python3 scripts/stage_capf.py
+      - run: rm -f release/capf-candidate.jsonl
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - run: python3 scripts/check_official_keys.py
       - uses: actions/upload-artifact@v4
         with:
           name: study-lab-candidate
