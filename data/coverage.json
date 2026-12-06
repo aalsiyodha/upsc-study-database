@@ -1,40 +1,13 @@
 {
-  "imported_questions": 0,
-  "targets": [
-    {
-      "paper": "prelims-gs1",
-      "from": 2011,
-      "to": 2026
-    },
-    {
-      "paper": "prelims-csat",
-      "from": 2011,
-      "to": 2026
-    },
-    {
-      "paper": "mains-gs1",
-      "from": 2013,
-      "to": 2026
-    },
-    {
-      "paper": "mains-gs2",
-      "from": 2013,
-      "to": 2026
-    },
-    {
-      "paper": "mains-gs3",
-      "from": 2013,
-      "to": 2026
-    },
-    {
-      "paper": "mains-gs4",
-      "from": 2013,
-      "to": 2026
-    },
-    {
-      "paper": "mains-essay",
-      "from": 2013,
-      "to": 2026
-    }
-  ]
+  "imported_questions": 100,
+  "by_paper_year": {
+    "prelims-gs1:2026": 100
+  },
+  "rejected": {
+    "unknown paper": 2759
+  },
+  "official_verified": 0,
+  "source_sha256": "b706613b6b51fd0102a0cc209faa1b614d03acbb8b4dcea69f6b198780701a38",
+  "mains_status": "not imported",
+  "optional_status": "not imported"
 }
