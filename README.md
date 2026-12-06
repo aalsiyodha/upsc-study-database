@@ -104,7 +104,9 @@ The dataset is an integration candidate. Automated classifications and source-re
 
 ## License and attribution
 
-Independent developers may use the project's original contributions in free or paid applications, with attribution and without paying a licensing fee. If you monetize an independent application, we would appreciate a voluntary note about what you are building; prior approval is not required. Standalone commercial resale of the database itself requires separate permission. Coaching institutes, companies and other institutions seeking integration or commercial deployment should contact the maintainer for a separate licensing agreement. Arrangements may include licensing fees, revenue sharing, data-sharing partnerships or a fee waiver. See the [Community and Institutional Use License](LICENSE.md) for full terms, scope and existing rights. Third-party material retains its own terms; CAPF review records are not cleared for redistribution.
+Free, non-commercial independent applications may use the project's original contributions with attribution and no prior approval. Before launching or converting an application to a paid, advertising-supported or otherwise monetized product, obtain written permission from the maintainer. Independent developers are welcome to request a royalty-free arrangement. Coaching institutes, companies and other institutions require a separate written licensing agreement, which may involve fees, revenue sharing, data-sharing partnerships or a fee waiver. Commercial resale of the database also requires written permission.
+
+See the [Community and Institutional Use License](LICENSE.md) for full terms, scope and existing rights. Third-party material retains its own terms; CAPF review records are not cleared for redistribution.
 
 Contact: [GitHub Issues](https://github.com/aalsiyodha/upsc-study-database/issues) (do not post confidential details). A dedicated email will be added later.
 
