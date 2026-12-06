@@ -18,7 +18,7 @@ def run():
         text=(r.get("Question") or "").strip()
         opts=[(r.get("Option "+x) or "").strip() for x in "ABCD"]
         year=(r.get("Year") or "").strip()
-        if not text or not all(opts) or not re.fullmatch(r"\d{4}",year): rejected["incomplete"]+=1; continue
+        if not text or not all(opts) or not re.fullmatch(r"\d{4}",year) or not 1950 <= int(year) <= 2026: rejected["incomplete"]+=1; continue
         passage=(r.get("Passage") or "").strip()
         image=(r.get("Image Url") or "").strip()
         key=hashlib.sha256(json.dumps([p,year,passage,text,opts],ensure_ascii=False).encode()).hexdigest()[:24]
