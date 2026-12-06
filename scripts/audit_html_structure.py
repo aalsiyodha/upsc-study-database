@@ -6,12 +6,31 @@ from structure_geometry import similarity
 def main():
     rows=[json.loads(l) for l in (OUT/'questions.jsonl').open()]
     reports=[]; matches=[]
+    historical=collections.defaultdict(set)
+    seeds=['https://mrunal.org/prelims','https://mrunal.org/answerkeys','https://mrunal.org/category/question-papers']
+    from urllib.parse import urljoin,urlparse
+    for url in seeds:
+        try:
+            soup=BeautifulSoup(get(url),'html.parser')
+            for a in soup.find_all('a',href=True):
+                link=urljoin(url,a['href']).split('#')[0]
+                if urlparse(link).hostname not in ('mrunal.org','www.mrunal.org'):continue
+                if '/comment-page-' in link:continue
+                label=a.get_text(' ',strip=True)+' '+link
+                if not re.search(r'prelim|csat',label,re.I) or not re.search(r'question.paper|answerkey|answer.key|solved',label,re.I):continue
+                year=re.search(r'(?:prelim[s]?|csat)[\s/_-]*(20(?:1[3-9]|2[0-6]))',label,re.I)
+                if year:historical[int(year.group(1))].add(link)
+        except Exception as e:print('ARCHIVE_DISCOVERY_FAILURE',url,str(e))
+    for year,url in [(2017,'https://mrunal.org/2017/06/download-upsc-prelim-2017-question-paper.html'),(2020,'https://mrunal.org/2020/10/upsc-prelims-2020-gs1-question-paper-topic-wise.html'),(2021,'https://mrunal.org/2021/10/download-upsc-prelim-2021-question-paper-topicwise-text.html')]:
+        historical[year].add(url)
+    print('HISTORICAL_DISCOVERY',json.dumps({y:len(v) for y,v in historical.items()}))
     for year in range(2013,2027):
         qs=[q for q in rows if q['year']==year and q['paper']=='prelims-gs1']
-        urls=[f'https://swaadhigam.com/pyq/prelims/{year}'] if year>=2015 else []
+        urls=([f'https://swaadhigam.com/pyq/prelims/{year}'] if year>=2015 else [])+sorted(historical[year])[:12]
+        if not urls:reports.append({'year':year,'status':'no_html_source_discovered'})
         for url in urls:
             try:
-                raw=get(url);soup=BeautifulSoup(raw,'html.parser'); root=soup.find('main') or soup
+                raw=get(url);soup=BeautifulSoup(raw,'html.parser'); root=soup.select_one('.entry-content') or soup.find('article') or soup.find('main') or soup
                 for node in root.select('details,script,style,nav,footer'):node.decompose()
                 tables=root.find_all('table');stat={'year':year,'url':url,'sha256':hashlib.sha256(raw).hexdigest(),'tables':len(tables),'matches':0}
                 for table in tables:
