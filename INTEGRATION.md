@@ -24,3 +24,6 @@ Custom PYQ tests, subject/year filters, printable tests, mistake revision, weak-
 
 ## Rights and limitations
 Final licensing remains pending. Existing upstream licence notices must be retained; the availability of a source does not imply redistribution permission. Literature optionals deferred. No guarantee of full official question or answer coverage.
+
+## Final candidate consumer profiles
+`practice-questions.jsonl` contains source-answer practice questions excluding flagged conflicts and known missing context. It is not an official-key-verified subset; display source-answer status. `scoring-questions.jsonl` remains the conservative corroborated subset. `paper-inventory.json` reports exact counts by paper. Numbered-reference audit and missing-reference files are comparison evidence, not proof that unmatched questions are genuinely absent. Do not assume 2026 keys are final. The database does not prescribe product features, storage backend, licensing of private extensions, or OMR integration.
