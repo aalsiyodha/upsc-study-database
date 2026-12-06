@@ -103,7 +103,12 @@ def main():
             if norm(tags[1])==norm(row['Topics']):s['topic_exact_label_agreement']+=1
             elif similarity(norm(tags[1]),norm(row['Topics']))>=.65:s['topic_similar_label_candidate']+=1
             else:s['topic_different_label']+=1
-        details.append({'question_id':q['id'],'paper':kind,'year':y,'tier':tier,'stem_score':round(st,4),'option_score':round(os,4),'answer_comparison':outcome,'subject_comparison':family})
+        # Exact raw comparison retains mathematical signs, negations and punctuation.
+        from build_release import norm as strict_norm
+        raw_opts=[strict_norm(o) for o in q.get('options',[])]
+        ref_opts=[strict_norm(row.get('Option_'+c,'')) for c in 'ABCD']
+        strict_evidence=(strict_norm(q['text'])==strict_norm(row.get('Question','')) and len(set(raw_opts))==4 and sorted(raw_opts)==sorted(ref_opts) and not passage_dependent and not q.get('shared_stem'))
+        details.append({'strict_raw_evidence':strict_evidence,'reference_revision':BASE.split('/')[-2],'question_id':q['id'],'paper':kind,'year':y,'tier':tier,'stem_score':round(st,4),'option_score':round(os,4),'answer_comparison':outcome,'subject_comparison':family})
     for (kind,y),rows in pools.items():
         stats[f'{kind}:{y}']['reference_unmatched']=len({x[4] for x in rows}-seen_ref[(kind,y)])
     for y in range(2013,2025):
