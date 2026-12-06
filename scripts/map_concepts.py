@@ -45,6 +45,7 @@ def match(q):
     for id in crosswalk:found[id]=('existing_topic_crosswalk',' | '.join(tags))
     if q['paper']=='prelims-csat':
         return [{'question_id':q['id'],'concept_id':id,'method':method,'evidence':evidence,'status':'candidate','taxonomy_version':T['version']} for id,(method,evidence) in sorted(found.items())]
+    if q['paper']=='mains-optional':return []
     preferred=root_of(crosswalk[0]) if crosswalk else None
     for id,pattern,alias in ALIASES:
         if q['paper']=='prelims-gs1' and preferred and root_of(id)!=preferred:continue
@@ -58,6 +59,20 @@ def match(q):
     if row:
         for id in row['concept_ids']:
             if id in N:found[id]=(('reference_summary_text' if q['paper']=='prelims-gs1' else 'reference_number_marks_text'),row['summary'])
+    # Label-based retrieval provides additional independently defined microtopic candidates.
+    # Never use a broad subject label alone to manufacture granular coverage.
+    if q['paper']=='prelims-gs1':
+        stem=tokens(q['text'])-STOP
+        context=tokens(' '.join(tags))-STOP
+        for id,n in N.items():
+            if n.get('level')!='microtopic' or id in found:continue
+            if preferred and root_of(id)!=preferred:continue
+            label=tokens(n['label'])-STOP
+            if len(label)<2:continue
+            common=label&stem
+            if len(common)>=2 and len(common)/len(label)>=.8:
+                found[id]=('concept_label_overlap',' '.join(sorted(common)))
+        # Keep unlinked cases explicitly reviewable; no arbitrary nearest-topic fallback.
     return [{'question_id':q['id'],'concept_id':id,'method':method,'evidence':evidence,'status':'candidate','taxonomy_version':T['version']} for id,(method,evidence) in sorted(found.items())]
 def main():
     out=ROOT/'release';out.mkdir(exist_ok=True)
@@ -65,9 +80,10 @@ def main():
     if not src.exists():raise SystemExit('Run build_release.py first')
     links=[];counts=collections.defaultdict(set); related=collections.defaultdict(set)
     for e in T['edges']:related[e['source']].add(e['target'])
-    paper_by_id={};direct=collections.defaultdict(set);methods=collections.Counter()
+    paper_by_id={};direct=collections.defaultdict(set);methods=collections.Counter();gs_rows=[]
     for line in src.open():
         q=json.loads(line);paper_by_id[q['id']]=q['paper'];links.extend(match(q))
+        if q['paper']=='prelims-gs1':gs_rows.append(q)
     for link in links:
         direct[link['concept_id']].add(link['question_id']);methods[link['method']]+=1
     graph=[]
@@ -84,6 +100,7 @@ def main():
         linked[p].add(qid)
         if n.get('level')=='topic' or n.get('level')=='microtopic':topic[p].add(qid)
         if n.get('level')=='microtopic':micro[p].add(qid)
+    (out/'gs-microtopic-review.jsonl').write_text(''.join(json.dumps({'question_id':q['id'],'year':q['year'],'topics':q.get('topics',[]),'reason':'no_microtopic_candidate'},ensure_ascii=False)+'\n' for q in gs_rows if q['id'] not in micro['prelims-gs1']))
     totals=collections.Counter(paper_by_id.values())
     summary={'methods':dict(methods),'by_paper':{p:{'total':n,'any_link':len(linked[p]),'topic_or_microtopic':len(topic[p]),'microtopic':len(micro[p]),'microtopic_pct':round(100*len(micro[p])/n,2)} for p,n in sorted(totals.items())}}
     (out/'mapping-summary.json').write_text(json.dumps(summary,indent=2)+'\n')
