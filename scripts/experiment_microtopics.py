@@ -9,9 +9,9 @@ def main():
     rows=[q for q in map(json.loads,(OUT/'questions.jsonl').open()) if q['paper']=='prelims-gs1']
     links=collections.defaultdict(set)
     for l in map(json.loads,(OUT/'concept-links.jsonl').open()):
-        if N[l['concept_id']]['level']=='microtopic':links[l['question_id']].add(l['concept_id'])
+        if N[l['concept_id']].get('level')=='microtopic':links[l['question_id']].add(l['concept_id'])
     nodes=list(N.values());ids=[n['id'] for n in nodes];pos={k:i for i,k in enumerate(ids)}
-    leaf=[i for i,n in enumerate(nodes) if n['level']=='microtopic']
+    leaf=[i for i,n in enumerate(nodes) if n.get('level')=='microtopic']
     def label(n):
         path=[n['label']];p=n['parent_id']
         while p:path.append(N[p]['label']);p=N[p]['parent_id']
@@ -70,6 +70,9 @@ def main():
     unresolved=[i for i,q in enumerate(rows) if not links[q['id']]]
     known=[i for i,q in enumerate(rows) if links[q['id']]]
     sample=sorted(set(unresolved+list(rng.choice(known,min(150,len(known)),replace=False))))
+    dest=ROOT/'microtopic-experiment';dest.mkdir(exist_ok=True)
+    (dest/'preflight.json').write_text(json.dumps({'rows':len(rows),'nodes':len(nodes),'microtopics':len(leaf),'sample':len(sample),'unresolved':len(unresolved),'reference_status':ledger_status}))
+    print('NLI_PREFLIGHT',len(sample),flush=True)
     nli=pipeline('zero-shot-classification',model='cross-encoder/nli-deberta-v3-small',device=-1)
     report=[];stats=collections.defaultdict(collections.Counter)
     for i in sample:
@@ -91,7 +94,9 @@ def main():
             if gold:s['existing_proxy_n']+=1;s['existing_proxy_top1']+=int(rank[0] in gold);s['existing_proxy_top5']+=int(bool(gold.intersection(rank[:5])))
             if external:s['external_proxy_n']+=1;s['external_proxy_top1']+=int(rank[0]==external);s['external_proxy_top5']+=int(external in rank[:5])
         report.append({'question_id':q['id'],'ranks':ranks,'nli_score':conf,'nli_margin':margin,'proposed_candidate':chosen,'previously_unmapped':not bool(gold)})
-        if len(report)%50==0:print('PROGRESS',len(report),len(sample),flush=True)
+        if len(report)%25==0:
+            (dest/'checkpoint.jsonl').write_text(''.join(json.dumps(x)+'\n' for x in report))
+            print('PROGRESS',len(report),len(sample),flush=True)
     # Do not export the external source labels or text; aggregate reference agreement only.
     summary={'status':'research_only_not_gold_validated','total':len(rows),'unresolved':len(unresolved),'evaluated':len(report),'proposed_new':sum(x['previously_unmapped'] and bool(x['proposed_candidate']) for x in report),'reference_status':ledger_status,'reference_sha256':source_hash,'metrics':{k:dict(v) for k,v in stats.items()}}
     dest=ROOT/'microtopic-experiment';dest.mkdir(exist_ok=True)
