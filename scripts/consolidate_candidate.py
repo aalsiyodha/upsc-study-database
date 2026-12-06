@@ -7,6 +7,10 @@ def main():
     src=OUT/'questions.jsonl'
     rows=[json.loads(l) for l in src.open()]
     evidence={q['question_id']:q for q in map(json.loads,(OUT/'independent-match-audit.jsonl').open())}
+    numbered=collections.defaultdict(list)
+    path=OUT/'numbered-reference-audit.jsonl'
+    if path.exists():
+        for e in map(json.loads,path.open()):numbered[e['question_id']].append(e)
     counts=collections.Counter();by_paper=collections.defaultdict(collections.Counter)
     for q in rows:
         e=evidence.get(q['id'])
@@ -16,6 +20,15 @@ def main():
                 q['answer_check']='conflict' if e['strict_raw_evidence'] else 'candidate_conflict'
                 q['scoring_eligible']=False
             elif e['answer_comparison']=='agreement' and e['strict_raw_evidence'] and q.get('answer_check') not in ('conflict','official'):
+                q['answer_check']='cross_source_agrees'
+                q['scoring_eligible']=bool(q.get('answer') in ('A','B','C','D') and not q.get('requires_review') and not q.get('image_reference') and not q.get('passage') and not q.get('shared_stem'))
+        refs=numbered.get(q['id'],[])
+        if refs:
+            q['numbered_reference_evidence']=refs
+            if any(e['comparison']=='conflict' for e in refs):
+                q['answer_check']='conflict' if any(e['comparison']=='conflict' and e['strict_raw_evidence'] for e in refs) else 'candidate_conflict'
+                q['scoring_eligible']=False
+            elif len(refs)==1 and refs[0]['strict_raw_evidence'] and refs[0]['comparison']=='agreement' and q.get('answer_check') not in ('conflict','candidate_conflict','official'):
                 q['answer_check']='cross_source_agrees'
                 q['scoring_eligible']=bool(q.get('answer') in ('A','B','C','D') and not q.get('requires_review') and not q.get('image_reference') and not q.get('passage') and not q.get('shared_stem'))
         p=by_paper[q['paper']];p['records']+=1
