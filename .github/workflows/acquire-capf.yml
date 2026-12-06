@@ -1,0 +1,26 @@
+name: Acquire CAPF Paper I
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/acquire_capf.py'
+      - '.github/workflows/acquire-capf.yml'
+permissions:
+  contents: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install beautifulsoup4
+      - run: python scripts/acquire_capf.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/capf
+          if ! git diff --cached --quiet; then
+            git commit -m 'Catalogue official CAPF Paper I PDFs'
+            git pull --rebase origin main
+            git push
+          fi
