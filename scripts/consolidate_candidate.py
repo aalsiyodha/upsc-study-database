@@ -7,7 +7,7 @@ def main():
     src=OUT/'questions.jsonl'
     rows=[json.loads(l) for l in src.open()]
     evidence={q['question_id']:q for q in map(json.loads,(OUT/'independent-match-audit.jsonl').open())}
-    counts=collections.Counter()
+    counts=collections.Counter();by_paper=collections.defaultdict(collections.Counter)
     for q in rows:
         e=evidence.get(q['id'])
         if e:
@@ -18,9 +18,21 @@ def main():
             elif e['answer_comparison']=='agreement' and e['strict_raw_evidence'] and q.get('answer_check') not in ('conflict','official'):
                 q['answer_check']='cross_source_agrees'
                 q['scoring_eligible']=bool(q.get('answer') in ('A','B','C','D') and not q.get('requires_review') and not q.get('image_reference') and not q.get('passage') and not q.get('shared_stem'))
+        p=by_paper[q['paper']];p['records']+=1
+        if q.get('options'):
+            p['answer_present']+=q.get('answer') in ('A','B','C','D')
+            p['answer_missing']+=q.get('answer') not in ('A','B','C','D')
+            p[q.get('answer_check','unverified')]+=1
+            q['practice_eligible']=bool(q.get('answer') in ('A','B','C','D') and q.get('answer_check') not in ('conflict','candidate_conflict') and not q.get('requires_review') and not q.get('image_reference') and not q.get('shared_stem') and not (q['paper']=='prelims-csat' and not q.get('passage') and 'passage' in q['text'].lower()))
+            p['practice_eligible']+=q['practice_eligible']
+        else:q['practice_eligible']=False
+        p['scoring_eligible']+=bool(q.get('scoring_eligible'))
         if q.get('answer_check'):counts[q['answer_check']]+=1
         counts['scoring_eligible']+=bool(q.get('scoring_eligible'))
     write(src,rows)
+    write(OUT/'practice-questions.jsonl',[q for q in rows if q.get('practice_eligible')])
+    (OUT/'paper-inventory.json').write_text(json.dumps(by_paper,indent=2)+'\n')
+    print('PAPER_INVENTORY',json.dumps(by_paper))
     write(OUT/'scoring-questions.jsonl',[q for q in rows if q.get('scoring_eligible')])
     write(OUT/'answer-review.jsonl',[{'question_id':q['id'],'paper':q['paper'],'year':q['year'],'status':q.get('answer_check'),'evidence':q.get('independent_answer_evidence')} for q in rows if q.get('answer_check') in ('conflict','candidate_conflict')])
     manifest=json.loads((OUT/'manifest.json').read_text())
