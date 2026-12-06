@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "year",
+    "paper",
+    "text",
+    "source",
+    "verification"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "year": {
+      "type": "integer"
+    },
+    "paper": {
+      "enum": [
+        "prelims-gs1",
+        "prelims-csat",
+        "mains-gs1",
+        "mains-gs2",
+        "mains-gs3",
+        "mains-gs4",
+        "mains-essay",
+        "mains-optional",
+        "mains-language"
+      ]
+    },
+    "text": {
+      "type": "string"
+    },
+    "number": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "marks": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "answer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "answer_status": {
+      "enum": [
+        "official",
+        "unverified",
+        "unavailable"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        }
+      }
+    },
+    "verification": {
+      "enum": [
+        "unverified",
+        "source_checked",
+        "official_checked"
+      ]
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
