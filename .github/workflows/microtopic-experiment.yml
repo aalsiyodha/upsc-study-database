@@ -1,0 +1,27 @@
+name: Microtopic comparison experiment
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/experiment_microtopics.py'
+      - '.github/workflows/microtopic-experiment.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build_release.py
+      - run: python3 scripts/map_concepts.py
+      - run: |
+          python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install sentence-transformers==3.4.1 'transformers<5' sentencepiece
+      - run: OMP_NUM_THREADS=2 python3 scripts/semantic_map.py
+      - run: OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 scripts/experiment_microtopics.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: microtopic-comparison-review
+          path: microtopic-experiment/
