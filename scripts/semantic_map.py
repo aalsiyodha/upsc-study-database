@@ -60,6 +60,29 @@ def main():
     (OUT/'concept-links.jsonl').write_text(''.join(json.dumps(x)+'\n' for x in existing+new))
     (OUT/'semantic-microtopic-links.jsonl').write_text(''.join(json.dumps(x)+'\n' for x in new))
     (OUT/'gs-semantic-review.jsonl').write_text(''.join(json.dumps(x)+'\n' for x in review))
+    # Refresh coverage from the actual merged consumer link file.
+    all_links=existing+new
+    paper_by_id={q['id']:q['paper'] for q in map(json.loads,(OUT/'questions.jsonl').open())}
+    direct=collections.defaultdict(set);desc=collections.defaultdict(set)
+    by=collections.defaultdict(lambda:collections.defaultdict(set));methods=collections.Counter()
+    for link in all_links:
+        id=link['concept_id'];qid=link['question_id'];p=paper_by_id[qid];methods[link['method']]+=1
+        direct[id].add(qid);by[p]['any_link'].add(qid)
+        if N[id].get('level') in ('topic','microtopic'):by[p]['topic_or_microtopic'].add(qid)
+        if N[id].get('level')=='microtopic':by[p]['microtopic'].add(qid)
+        while id:
+            desc[id].add(qid);id=N[id]['parent_id']
+    totals=collections.Counter(paper_by_id.values())
+    summary={'methods':dict(methods),'by_paper':{p:{'total':count,**{k:len(by[p][k]) for k in ('any_link','topic_or_microtopic','microtopic')},'microtopic_pct':round(100*len(by[p]['microtopic'])/count,2)} for p,count in sorted(totals.items())}}
+    (OUT/'mapping-summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    import csv
+    with (OUT/'concept-coverage.csv').open('w',newline='') as fp:
+        writer=csv.writer(fp);writer.writerow(['concept_id','label','paper','direct_count','including_descendants'])
+        for id in sorted(N):
+            for p in sorted(totals):
+                writer.writerow([id,N[id]['label'],p,sum(paper_by_id[q]==p for q in direct[id]),sum(paper_by_id[q]==p for q in desc[id])])
+    (OUT/'concept-coverage.json').write_text(json.dumps({'status':'candidate','linked_questions':len({l['question_id'] for l in all_links}),'direct_links':len(all_links),'counts_including_descendants':{k:len(desc[k]) for k in sorted(N)}},indent=2)+'\n')
+    (OUT/'gs-microtopic-review.jsonl').write_text(''.join(json.dumps(x)+'\n' for x in review))
     stats['selected_microtopic_coverage']=stats['existing_microtopic']+stats['added_candidate']
     stats['total']=len(rows)
     (OUT/'semantic-mapping-summary.json').write_text(json.dumps({'model':model_name,'status':'unreviewed_candidate_retrieval','counts':dict(stats)},indent=2)+'\n')
