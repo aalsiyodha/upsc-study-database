@@ -1,0 +1,353 @@
+{
+  "version": "0.1.0",
+  "status": "seed_not_exhaustive",
+  "nodes": [
+    {
+      "id": "pol",
+      "label": "Indian Polity",
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "pol.union",
+      "label": "Union Executive",
+      "parent_id": "pol",
+      "aliases": []
+    },
+    {
+      "id": "pol.union.pm",
+      "label": "Prime Minister",
+      "parent_id": "pol.union",
+      "aliases": [
+        "prime minister",
+        "prime minister's"
+      ]
+    },
+    {
+      "id": "pol.union.president",
+      "label": "President of India",
+      "parent_id": "pol.union",
+      "aliases": [
+        "president of india",
+        "the president",
+        "presidential election"
+      ]
+    },
+    {
+      "id": "pol.union.vp",
+      "label": "Vice-President",
+      "parent_id": "pol.union",
+      "aliases": [
+        "vice president",
+        "vice-president"
+      ]
+    },
+    {
+      "id": "pol.union.com",
+      "label": "Council of Ministers",
+      "parent_id": "pol.union",
+      "aliases": [
+        "council of ministers",
+        "union cabinet"
+      ]
+    },
+    {
+      "id": "pol.union.ag",
+      "label": "Attorney General",
+      "parent_id": "pol.union",
+      "aliases": [
+        "attorney general"
+      ]
+    },
+    {
+      "id": "pol.union.pm.appointment",
+      "label": "Prime Minister: appointment and tenure",
+      "parent_id": "pol.union.pm",
+      "aliases": [
+        "appointment of the prime minister",
+        "prime minister is appointed"
+      ]
+    },
+    {
+      "id": "pol.parliament",
+      "label": "Parliament",
+      "parent_id": "pol",
+      "aliases": [
+        "parliament",
+        "lok sabha",
+        "rajya sabha"
+      ]
+    },
+    {
+      "id": "pol.parliament.money",
+      "label": "Money Bills",
+      "parent_id": "pol.parliament",
+      "aliases": [
+        "money bill",
+        "money bills"
+      ]
+    },
+    {
+      "id": "pol.parliament.committees",
+      "label": "Parliamentary committees",
+      "parent_id": "pol.parliament",
+      "aliases": [
+        "parliamentary committee",
+        "public accounts committee",
+        "estimates committee"
+      ]
+    },
+    {
+      "id": "pol.rights",
+      "label": "Fundamental rights",
+      "parent_id": "pol",
+      "aliases": [
+        "fundamental rights"
+      ]
+    },
+    {
+      "id": "pol.judiciary",
+      "label": "Judiciary",
+      "parent_id": "pol",
+      "aliases": [
+        "supreme court",
+        "high court"
+      ]
+    },
+    {
+      "id": "pol.state",
+      "label": "State Executive",
+      "parent_id": "pol",
+      "aliases": []
+    },
+    {
+      "id": "pol.state.cm",
+      "label": "Chief Minister",
+      "parent_id": "pol.state",
+      "aliases": [
+        "chief minister"
+      ]
+    },
+    {
+      "id": "pol.state.governor",
+      "label": "Governor",
+      "parent_id": "pol.state",
+      "aliases": [
+        "governor of a state",
+        "the governor"
+      ]
+    },
+    {
+      "id": "hist",
+      "label": "History",
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "hist.ancient",
+      "label": "Ancient India",
+      "parent_id": "hist",
+      "aliases": []
+    },
+    {
+      "id": "hist.ancient.maurya",
+      "label": "Mauryan Empire",
+      "parent_id": "hist.ancient",
+      "aliases": [
+        "maurya",
+        "mauryan",
+        "ashoka",
+        "chandragupta maurya"
+      ]
+    },
+    {
+      "id": "hist.ancient.harappa",
+      "label": "Harappan civilisation",
+      "parent_id": "hist.ancient",
+      "aliases": [
+        "harappa",
+        "harappan",
+        "indus valley",
+        "mohenjo daro"
+      ]
+    },
+    {
+      "id": "hist.medieval",
+      "label": "Medieval India",
+      "parent_id": "hist",
+      "aliases": []
+    },
+    {
+      "id": "hist.medieval.mughal",
+      "label": "Mughal Empire",
+      "parent_id": "hist.medieval",
+      "aliases": [
+        "mughal",
+        "mughals",
+        "akbar",
+        "aurangzeb",
+        "babur",
+        "jahangir",
+        "shah jahan"
+      ]
+    },
+    {
+      "id": "geo",
+      "label": "Geography",
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "geo.rivers",
+      "label": "Rivers and drainage",
+      "parent_id": "geo",
+      "aliases": [
+        "river",
+        "rivers",
+        "tributary",
+        "tributaries"
+      ]
+    },
+    {
+      "id": "eco",
+      "label": "Economy",
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "eco.inflation",
+      "label": "Inflation",
+      "parent_id": "eco",
+      "aliases": [
+        "inflation",
+        "consumer price index",
+        "wholesale price index"
+      ]
+    },
+    {
+      "id": "env",
+      "label": "Environment",
+      "parent_id": null,
+      "aliases": []
+    },
+    {
+      "id": "env.biodiversity",
+      "label": "Biodiversity",
+      "parent_id": "env",
+      "aliases": [
+        "biodiversity",
+        "endemic species"
+      ]
+    },
+    {
+      "id": "in.const.art.52",
+      "label": "Article 52 — President of India",
+      "parent_id": "pol",
+      "aliases": []
+    },
+    {
+      "id": "in.const.art.54",
+      "label": "Article 54 — Election of President",
+      "parent_id": "pol",
+      "aliases": []
+    },
+    {
+      "id": "in.const.art.63",
+      "label": "Article 63 — Vice-President",
+      "parent_id": "pol",
+      "aliases": []
+    },
+    {
+      "id": "in.const.art.74",
+      "label": "Article 74 — Council of Ministers to aid and advise President",
+      "parent_id": "pol",
+      "aliases": []
+    },
+    {
+      "id": "in.const.art.75",
+      "label": "Article 75 — Other provisions as to Ministers",
+      "parent_id": "pol",
+      "aliases": []
+    },
+    {
+      "id": "in.const.art.76",
+      "label": "Article 76 — Attorney General",
+      "parent_id": "pol",
+      "aliases": []
+    },
+    {
+      "id": "in.const.art.78",
+      "label": "Article 78 — Duties of Prime Minister towards President",
+      "parent_id": "pol",
+      "aliases": []
+    },
+    {
+      "id": "in.const.art.110",
+      "label": "Article 110 — Definition of Money Bills",
+      "parent_id": "pol",
+      "aliases": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "in.const.art.52",
+      "target": "pol.union.president",
+      "type": "related_to"
+    },
+    {
+      "source": "in.const.art.54",
+      "target": "pol.union.president",
+      "type": "related_to"
+    },
+    {
+      "source": "in.const.art.63",
+      "target": "pol.union.vp",
+      "type": "related_to"
+    },
+    {
+      "source": "in.const.art.74",
+      "target": "pol.union.pm",
+      "type": "related_to"
+    },
+    {
+      "source": "in.const.art.74",
+      "target": "pol.union.president",
+      "type": "related_to"
+    },
+    {
+      "source": "in.const.art.74",
+      "target": "pol.union.com",
+      "type": "related_to"
+    },
+    {
+      "source": "in.const.art.75",
+      "target": "pol.union.pm",
+      "type": "related_to"
+    },
+    {
+      "source": "in.const.art.75",
+      "target": "pol.union.com",
+      "type": "related_to"
+    },
+    {
+      "source": "in.const.art.76",
+      "target": "pol.union.ag",
+      "type": "related_to"
+    },
+    {
+      "source": "in.const.art.78",
+      "target": "pol.union.pm",
+      "type": "related_to"
+    },
+    {
+      "source": "in.const.art.78",
+      "target": "pol.union.president",
+      "type": "related_to"
+    },
+    {
+      "source": "in.const.art.110",
+      "target": "pol.parliament.money",
+      "type": "related_to"
+    }
+  ]
+}
