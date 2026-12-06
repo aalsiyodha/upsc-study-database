@@ -16,6 +16,11 @@ def main():
     enc=model.encode([description(n) for n in nodes],normalize_embeddings=True,batch_size=64,show_progress_bar=False)
     hints_file=ROOT/'reference-mapping-hints.tmp.json'
     hints={x['question_id']:x for x in json.loads(hints_file.read_text())} if hints_file.exists() else {}
+    numbered_file=ROOT/'numbered-mapping-hints.tmp.json'
+    if numbered_file.exists():
+        for h in json.loads(numbered_file.read_text()):
+            old=hints.get(h['question_id'],{})
+            hints[h['question_id']]={'topic':old.get('topic','')+'; '+h.get('topic',''),'tags':old.get('tags',''),'subject':old.get('subject','') or h.get('subject','')}
     existing=[json.loads(l) for l in (OUT/'concept-links.jsonl').open()]
     linked=collections.defaultdict(set)
     for l in existing:linked[l['question_id']].add(l['concept_id'])
@@ -52,6 +57,7 @@ def main():
             stats['unresolved']+=1
     # Separate ranked suggestions from selected links. Preserve previous links.
     (OUT/'semantic-microtopic-candidates.jsonl').write_text(''.join(json.dumps(x)+'\n' for x in ranked))
+    (OUT/'concept-links.jsonl').write_text(''.join(json.dumps(x)+'\n' for x in existing+new))
     (OUT/'semantic-microtopic-links.jsonl').write_text(''.join(json.dumps(x)+'\n' for x in new))
     (OUT/'gs-semantic-review.jsonl').write_text(''.join(json.dumps(x)+'\n' for x in review))
     stats['selected_microtopic_coverage']=stats['existing_microtopic']+stats['added_candidate']
