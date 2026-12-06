@@ -12,6 +12,7 @@ on:
       - 'scripts/stage_capf.py'
       - 'scripts/check_official_keys.py'
       - 'scripts/consolidate_candidate.py'
+      - 'scripts/compare_numbered_reference.py'
       - 'sources/official-keys.json'
 permissions:
   contents: read
@@ -28,6 +29,8 @@ jobs:
       - run: rm -f release/capf-candidate.jsonl
       - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
       - run: python3 scripts/check_official_keys.py
+      - run: python3 -m pip install beautifulsoup4
+      - run: python3 scripts/compare_numbered_reference.py
       - run: python3 scripts/consolidate_candidate.py
       - uses: actions/upload-artifact@v4
         with:
