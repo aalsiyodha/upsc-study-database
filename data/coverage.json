@@ -1,0 +1,40 @@
+{
+  "imported_questions": 0,
+  "targets": [
+    {
+      "paper": "prelims-gs1",
+      "from": 2011,
+      "to": 2026
+    },
+    {
+      "paper": "prelims-csat",
+      "from": 2011,
+      "to": 2026
+    },
+    {
+      "paper": "mains-gs1",
+      "from": 2013,
+      "to": 2026
+    },
+    {
+      "paper": "mains-gs2",
+      "from": 2013,
+      "to": 2026
+    },
+    {
+      "paper": "mains-gs3",
+      "from": 2013,
+      "to": 2026
+    },
+    {
+      "paper": "mains-gs4",
+      "from": 2013,
+      "to": 2026
+    },
+    {
+      "paper": "mains-essay",
+      "from": 2013,
+      "to": 2026
+    }
+  ]
+}
