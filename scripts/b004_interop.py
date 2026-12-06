@@ -31,7 +31,7 @@ def main():
         graph.append(a)
     byid={a['@id']:a for a in graph}
     for e in data.get('edges',[]):
-        if e['source'] in nodes and e['target'] in nodes and e['type'] in ('related','exactMatch','closeMatch','broadMatch','narrowMatch'):
+        if e.get('source') in nodes and e.get('target') in nodes and e.get('type') in ('related','exactMatch','closeMatch','broadMatch','narrowMatch'):
             byid[uri(e['source'])].setdefault('skos:'+e['type'],[]).append({'@id':uri(e['target'])})
     write(OUT/'unified-concepts.jsonld',{'@context':{'skos':'http://www.w3.org/2004/02/skos/core#'},'@graph':list(schemes.values())+graph})
     write(OUT/'unified-concepts.json',data);lines(OUT/'unified-concept-links.jsonl',links)
