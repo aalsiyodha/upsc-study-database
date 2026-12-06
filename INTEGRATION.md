@@ -1,0 +1,26 @@
+# Consumer integration
+This is an application-independent candidate dataset. Download the study-lab-candidate artifact from a successful build-release workflow, pin its commit and verify resources.json checksums. Do not assume all records are official or cleared for redistribution.
+
+## Minimum application
+Load questions.jsonl for browsing; use scoring-questions.jsonl for provisional scored practice. Keep question IDs, dataset hash, ordered options, scoring rules and answer snapshots with every attempt. Never score a conflict, missing answer, missing passage or image-dependent question. Clearly label cross-source answers as non-official. Use concept-links.jsonl for candidate topic filters; retain original subject/paper labels and allow correction. Mains questions are descriptive, not automatically scored.
+
+## Extend independently
+Use namespaced IDs (e.g. org.example:question:123 and org.example:concept:abc); preserve upstream IDs and provenance. Add local question-concept links, skos:broader and skos:related relationships without mutating upstream records. Maintain your own licensing and personal data stores. A later database update must not change completed test snapshots. Use concept hierarchy descendants for broad tests and direct microtopic links for targeted practice. Candidate links are not independently validated classifications.
+
+## Data products
+- questions.jsonl: candidate corpus, one record per line.
+- scoring-questions.jsonl: conservative cross-source scoring subset.
+- concepts.json / concepts.jsonld: stable concept IDs and SKOS graph.
+- concept-links.jsonl: candidate many-to-many links.
+- concept-coverage.csv / mapping-summary.json: counts, not accuracy.
+- independent-match-audit.jsonl / answer-review.jsonl: answer evidence and review queue.
+- gs-microtopic-review.jsonl: unmapped GS review queue.
+- capf-coverage.json: staged CAPF inventory only; question export withheld pending review.
+- official-key-audit.json: acquisition audit; no official mapping implied.
+- manifest.json / resources.json: corpus counts and file hashes.
+
+## Possible products
+Custom PYQ tests, subject/year filters, printable tests, mistake revision, weak-topic analysis, Mains practice, longitudinal trends, and independent coaching question banks. None is mandatory. OMR integration is application-specific; no rights to proprietary OMRLabs technology are granted.
+
+## Rights and limitations
+Final licensing remains pending. Existing upstream licence notices must be retained; the availability of a source does not imply redistribution permission. Literature optionals deferred. No guarantee of full official question or answer coverage.
