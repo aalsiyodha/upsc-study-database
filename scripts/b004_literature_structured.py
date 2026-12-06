@@ -4,6 +4,7 @@ Only original questions, never model answers. Review-stage artifacts only.
 import collections,concurrent.futures,hashlib,json,pathlib,re,urllib.request,urllib.parse,time
 from bs4 import BeautifulSoup
 from b004_literature import LANGS
+LANGS=[lang for lang in LANGS if lang != 'kashmiri']
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/'literature-review'
 BASE='https://optionalprovince.com'
@@ -53,7 +54,7 @@ def parse_unit(soup,url,lang,paper):
             sibling=n.find_next_sibling()
             if sibling:img=sibling.find('img') if sibling.name!='img' else sibling
         image=urllib.parse.urljoin(url,img.get('src','')) if img and img.get('src') else None
-        if len(stem)<8 and not image:rejected+=1;continue
+        if len(stem)<8 or image:rejected+=1;continue
         h=n.find_previous(['h2','h3','h4'])
         topic=text(h) if h else ''
         word_limit=next((int(p.strip()[:-1]) for p in parts if re.fullmatch(r'\d+w',p.strip())),None)
@@ -109,7 +110,7 @@ def main():
     clean=[q for q in unique.values() if q['id'] not in bad]
     (OUT/'optionalprovince-candidates.jsonl').write_text(''.join(json.dumps(q,ensure_ascii=False)+'\n' for q in clean),encoding='utf-8')
     (OUT/'conflicts.json').write_text(json.dumps(conflicts,ensure_ascii=False,indent=2))
-    report={'status':'candidate' if clean else 'failed_empty','unique_nonconflicting':len(clean),'conflicting_ids':len(bad),'by_language':by,'ocr_used':False,'nextgenpsc':'adapter pending','unlockias':'adapter pending'}
+    report={'status':'candidate' if clean else 'failed_empty','unique_nonconflicting':len(clean),'conflicting_ids':len(bad),'by_language':by,'ocr_used':False,'excluded_languages':['kashmiri'],'image_only_policy':'skip','nextgenpsc':'adapter pending','unlockias':'adapter pending'}
     (OUT/'structured-summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
     print('LITERATURE_STRUCTURED_SUMMARY',json.dumps(report,ensure_ascii=False))
     if not clean:raise SystemExit('No structured literature questions acquired')
