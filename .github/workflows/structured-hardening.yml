@@ -1,0 +1,28 @@
+name: Structured source acquisition and reconciliation
+on:
+  workflow_dispatch:
+  push:
+    branches: [v1-dataset-hardening]
+    paths: ['scripts/structured_acquire.py','scripts/reconcile_structured.py','scripts/test_structured_hardening.py','sources/structured-sources.json','.github/workflows/structured-hardening.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s scripts -p 'test_structured_hardening.py'
+      - run: python3 scripts/structured_acquire.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python3 scripts/reconcile_structured.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: structured-audit-aggregate
+          path: |
+            hardening-review/source-inventory.json
+            hardening-review/reconciliation-summary.json
+          retention-days: 14
+      - name: Avoid publishing uncleared source text
+        run: echo 'Detailed text evidence stays in runner workspace; run locally in an authorized environment to inspect it.'

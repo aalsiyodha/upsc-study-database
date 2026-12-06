@@ -1,0 +1,146 @@
+[
+  {
+    "id": "microthemes",
+    "repo": "mahavishnu47/upsc-prelims-microthemes",
+    "sha": "fafb8b76fa5c65da890cf5e8ff7c82c572a73337",
+    "files": [
+      "output/all_exams_prelims.csv"
+    ],
+    "adapter": "microthemes",
+    "license": null,
+    "lineage": "examsnet_and_other_unverified",
+    "role": "objective",
+    "redistribution": "pending_rights_review",
+    "independence": "unestablished"
+  },
+  {
+    "id": "exam-website",
+    "repo": "MonitSharma/exam_website",
+    "sha": "496ed2511670d47ce9f77e031a40ae45204b0941",
+    "files": [
+      "generated_questions/unified_dataset.json"
+    ],
+    "adapter": "exam_website",
+    "license": null,
+    "lineage": "unknown",
+    "role": "objective",
+    "redistribution": "pending_rights_review",
+    "independence": "unestablished"
+  },
+  {
+    "id": "mous",
+    "repo": "mous9270/upsc",
+    "sha": "3ae6b120849344bf4d9d6d07f1f9d249e7197c64",
+    "files": [
+      "public/upscpyqs.csv"
+    ],
+    "adapter": "mous",
+    "license": "MIT",
+    "lineage": "existing_primary",
+    "role": "objective",
+    "redistribution": "pending_rights_review",
+    "independence": "unestablished"
+  },
+  {
+    "id": "testbook",
+    "repo": "mailmeatdarshan/UPSC---TestBook",
+    "sha": "cf80154017c58f99eb660beb6d9952198099755c",
+    "glob": "web-app/public/upsc_jsons/*.json",
+    "adapter": "testbook",
+    "license": null,
+    "lineage": "unknown",
+    "role": "objective",
+    "redistribution": "pending_rights_review",
+    "independence": "unestablished"
+  },
+  {
+    "id": "upsc-star",
+    "repo": "amanbh2/UPSC-Star",
+    "sha": "1f5398b6bae46b2c7f2689fd24b9f4f81fc048df",
+    "files": [
+      "UPSC Star Data.json"
+    ],
+    "adapter": "star",
+    "license": null,
+    "lineage": "unknown",
+    "role": "mains",
+    "redistribution": "pending_rights_review",
+    "independence": "unestablished"
+  },
+  {
+    "id": "analysis",
+    "repo": "sanjuwork-tech/UPSCPYQANALYSIS",
+    "sha": "7651b159d52e65f13b1d5febbcc24c329e2a06f5",
+    "glob": "src/data/questions*.ts",
+    "adapter": "analysis",
+    "license": null,
+    "lineage": "unknown",
+    "role": "numbered_hints_only",
+    "redistribution": "pending_rights_review",
+    "independence": "unestablished"
+  },
+  {
+    "id": "dashboard",
+    "repo": "rkjat65/upsc_prelims",
+    "sha": "380934c53a4db19f15651cc603bb4901d01e001b",
+    "files": [
+      "data.js"
+    ],
+    "adapter": "dashboard",
+    "license": null,
+    "lineage": "gyangram",
+    "role": "schema_probe",
+    "redistribution": "pending_rights_review",
+    "independence": "unestablished"
+  },
+  {
+    "id": "searchupsc",
+    "repo": "sravan-kb/searchupsc",
+    "sha": "ac53788aa82be9b79ba7391cb9583619a3fa9527",
+    "files": [],
+    "license": "MIT",
+    "role": "request_export",
+    "blocker": "No full CSV in Git tree",
+    "redistribution": "pending_rights_review",
+    "independence": "unestablished"
+  },
+  {
+    "id": "pyquestionsearch",
+    "repo": "rahuldoneriya/PYQuestionSearch",
+    "sha": "390eb0415131609931247fcf05573cfe05cd8217",
+    "files": [
+      "data/flagged_questions_report.csv"
+    ],
+    "adapter": "flag_report",
+    "license": "NOASSERTION",
+    "role": "quality_hints_only",
+    "blocker": "Full CSV absent; request export, no OCR",
+    "redistribution": "pending_rights_review",
+    "independence": "unestablished"
+  },
+  {
+    "id": "topperscopy",
+    "repo": "hashin/topperscopy",
+    "sha": "b1b244361fef2c93bb68b9fdffaf4ca847404026",
+    "files": [
+      "data/pyq.json"
+    ],
+    "adapter": "topperscopy",
+    "license": "NOASSERTION",
+    "lineage": "existing_primary",
+    "role": "mains",
+    "redistribution": "pending_rights_review",
+    "independence": "unestablished"
+  },
+  {
+    "id": "microtheme-ledger",
+    "repo": "abhinandan45pcs/microtheme_upsc",
+    "sha": "c10a2fd38592c355c2ba81052862f560ea273416",
+    "files": [],
+    "license": null,
+    "role": "request_export",
+    "blocker": "No structured file identified",
+    "redistribution": "pending_rights_review",
+    "independence": "unestablished"
+  }
+]
