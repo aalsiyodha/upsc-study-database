@@ -3,9 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [v0.0.4-b004]
-    paths: ['review-studio/**', '.github/workflows/review-studio.yml']
+    paths: ['review-studio/**', 'scripts/studio_queue.py', '.github/workflows/review-studio.yml']
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -20,6 +21,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node --check review-studio/studio.js
+      - name: Load pinned Prelims review queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/runs/47681050080 | jq -e '.head_sha == "46868d93ff2b0ea8af52370e90a167d0642d522f" and .conclusion == "success"'
+          gh run download 47681050080 -n study-lab-candidate -D "$RUNNER_TEMP/candidate"
+          python3 scripts/studio_queue.py "$RUNNER_TEMP/candidate" review-studio/review-queue.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
