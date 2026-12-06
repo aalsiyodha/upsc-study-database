@@ -1,0 +1,21 @@
+name: Build Study Lab candidate dataset
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/build_release.py'
+      - '.github/workflows/build-release.yml'
+      - 'data/**'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study-lab-candidate
+          path: release/
