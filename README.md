@@ -104,9 +104,9 @@ The dataset is an integration candidate. Automated classifications and source-re
 
 ## License and attribution
 
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) applies to original project data and documentation where the project holds the rights. Commercial and proprietary applications are welcome. Please credit **UPSC Study Database by [aalsiyodha](https://github.com/aalsiyodha)**, link to this repository and the license, and indicate modifications when applicable.
+Independent developers may use the project's original contributions in free or paid applications, with attribution and without paying a licensing fee. Coaching institutes, companies and other institutions seeking integration or commercial deployment should contact the maintainer for a separate licensing agreement. Terms may be free or mutually agreed. See the [Community and Institutional Use License](LICENSE.md) for full terms, scope and existing rights. Third-party material retains its own terms; CAPF review records are not cleared for redistribution.
 
-Third-party content retains its own rights and conditions; CAPF review records are not cleared for redistribution. See [LICENSE.md](LICENSE.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+Contact: [GitHub Issues](https://github.com/aalsiyodha/upsc-study-database/issues) (do not post confidential details). A dedicated email will be added later.
 
 ---
 
