@@ -11,6 +11,7 @@ Structured previous-year questions, answer evidence and an extensible concept gr
 [![Dataset build](https://github.com/aalsiyodha/upsc-study-database/actions/workflows/build-release.yml/badge.svg)](https://github.com/aalsiyodha/upsc-study-database/actions/workflows/build-release.yml)
 ![Format](https://img.shields.io/badge/formats-JSONL%20%7C%20CSV%20%7C%20JSON--LD-475569)
 ![Taxonomy](https://img.shields.io/badge/taxonomy-SKOS-475569)
+[![Original data license](https://img.shields.io/badge/original%20data-CC%20BY%204.0-475569)](LICENSE.md)
 
 </div>
 
@@ -97,11 +98,15 @@ This is an illustrative downstream extension, not a record from the corpus. Priv
 | [LLM-readable overview](llms.txt) | AI coding agents |
 | [Third-party notices](THIRD_PARTY_NOTICES.md) | Source attribution and rights |
 
-## Quality, provenance and reuse
+## Quality and provenance
 
 The dataset is an integration candidate. Automated classifications and source-reported answers are not necessarily independently verified; known disagreements and uncertainty are retained. Descriptive Mains questions do not have MCQ answer keys.
 
-The project is designed for independent downstream integration, including proprietary products. Actual redistribution and commercial-use permissions remain subject to underlying source rights and applicable licences. Final licensing of original contributions is pending. CAPF review records are not cleared for public redistribution.
+## License and attribution
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) applies to original project data and documentation where the project holds the rights. Commercial and proprietary applications are welcome. Please credit **UPSC Study Database by [aalsiyodha](https://github.com/aalsiyodha)**, link to this repository and the license, and indicate modifications when applicable.
+
+Third-party content retains its own rights and conditions; CAPF review records are not cleared for redistribution. See [LICENSE.md](LICENSE.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ---
 
