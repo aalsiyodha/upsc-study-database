@@ -1,0 +1,9 @@
+# Agent handover instructions
+For any contributor or AI assistant working in this repository:
+1. Read PROJECT_STATE.md, ARCHITECTURE.md, EXPERIMENTS.md and NEXT_STEPS.md before substantial work.
+2. Inspect current branch, actual files, coverage and relevant CI; repository evidence overrides stale notes.
+3. Follow user priorities and existing schema; distinguish implemented, planned and independently verified work.
+4. At every material milestone, update all affected handover files in the same commit or a follow-up documentation commit. Record date, evidence links, counts, failures, next action and decisions. Keep notes concise and archive bulky logs.
+5. Never store secrets or private personal data. Preserve upstream attribution and rights; do not fabricate official verification.
+6. Before ending a session, leave a resumable checkpoint, including any pending workflow run IDs and blockers if applicable.
+7. New conversations can resume with: Read AGENTS.md and the four handover files, check live repository state, and continue the highest-priority unfinished task.
