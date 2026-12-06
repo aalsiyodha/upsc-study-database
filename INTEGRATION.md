@@ -20,10 +20,13 @@ Use namespaced IDs (e.g. org.example:question:123 and org.example:concept:abc); 
 - manifest.json / resources.json: corpus counts and file hashes.
 
 ## Possible products
-Custom PYQ tests, subject/year filters, printable tests, mistake revision, weak-topic analysis, Mains practice, longitudinal trends, and independent coaching question banks. None is mandatory. OMR integration is application-specific; no rights to proprietary OMRLabs technology are granted.
+Custom PYQ tests, subject/year filters, printable tests, mistake revision, weak-topic analysis, Mains practice, longitudinal trends, and independent coaching question banks. None is mandatory.
 
 ## Rights and limitations
 Final licensing remains pending. Existing upstream licence notices must be retained; the availability of a source does not imply redistribution permission. Literature optionals deferred. No guarantee of full official question or answer coverage.
 
 ## Final candidate consumer profiles
 `practice-questions.jsonl` contains source-answer practice questions excluding flagged conflicts and known missing context. It is not an official-key-verified subset; display source-answer status. `scoring-questions.jsonl` remains the conservative corroborated subset. `paper-inventory.json` reports exact counts by paper. Numbered-reference audit and missing-reference files are comparison evidence, not proof that unmatched questions are genuinely absent. Do not assume 2026 keys are final. The database does not prescribe product features, storage backend, licensing of private extensions, or OMR integration.
+
+## Related-question index (candidate)
+`question-relationships.json` uses schema_version 1, dataset_revision, corpus_sha256, model and a map of question IDs to up to 20 ordered neighbors. Each edge includes score, semantic similarity and shared concept IDs. Scores are uncalibrated retrieval signals; do not treat them as verified equivalence. CAPF cross-exam research is staged separately, not eligible for public release. Match both dataset revision and corpus hash; reject missing or incompatible assets. Automated artifacts are temporary; permanent release publication requires rights review and explicit approval. `microtopic-extension-summary.json` reports additional candidate mapping coverage after stem-only lexical and semantic agreement.
