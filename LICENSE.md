@@ -1,18 +1,18 @@
-# Licensing and attribution
+# UPSC Study Database — Community and Institutional Use License
 
-Original database structure, taxonomy, mappings, metadata and documentation contributed by the project, to the extent the project holds the relevant rights, are licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+Original contributions owned by the project are available under the following terms.
 
-License: https://creativecommons.org/licenses/by/4.0/
-Full legal terms: https://creativecommons.org/licenses/by/4.0/legalcode
+## Community use
+Individuals and independent developer projects operated on their own behalf may use, copy, modify, integrate and share the licensed material worldwide, royalty-free, including in free or paid applications. Personal study and independent academic research are also permitted. Attribution is required.
 
-## Suggested attribution
+## Institutional and commercial arrangements
+Coaching institutes, companies, educational institutions and other organizations seeking to integrate or deploy the material on their behalf must contact the maintainer for a separate written licensing agreement, except where applicable law or an existing license already permits the use. This includes contractors acting on their behalf. Independent individual developers may charge for their own applications without a separate agreement; ordinary personal use by students or employees is also permitted. Permission for institutional use may be granted without charge or on mutually agreed terms.
 
-> Uses UPSC Study Database by [aalsiyodha](https://github.com/aalsiyodha), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source: https://github.com/aalsiyodha/upsc-study-database
+## Attribution
+Credit UPSC Study Database by [aalsiyodha](https://github.com/aalsiyodha), link to the [repository](https://github.com/aalsiyodha/upsc-study-database) and this license, and indicate material modifications when sharing licensed material. Independent application code need not be open-sourced. Do not imply endorsement. Recipients must comply with the permissions applicable to their own use.
 
-If you modify the licensed material, indicate that it has been modified. Attribution may be given in a reasonable location, such as an application's About, Credits or Data Sources page. Commercial and proprietary applications are welcome; their independent code need not be open-sourced. The license's actual terms govern, including its attribution requirements when sharing licensed material.
+## Scope
+This is a custom community-use license, not a Creative Commons or OSI-approved open-source license. It covers original database structure, taxonomy, mappings, metadata and documentation only to the extent the project holds the necessary rights. Third-party material remains governed by its own rights and licenses; see THIRD_PARTY_NOTICES.md. CAPF review material is not cleared for redistribution. Previously granted rights, including any valid CC BY 4.0 grants, remain unaffected. No additional license to software scripts is granted here. The material is provided as is, without warranty to the extent permitted by law.
 
-## Third-party material and software
-
-UPSC examination material, upstream transcriptions, external answer evidence and other third-party content retain their respective rights and license conditions. No third-party rights are granted by this notice. See THIRD_PARTY_NOTICES.md and record-level provenance. Material lacking confirmed redistribution permission, including CAPF review candidates, is not cleared for redistribution. Preserve applicable upstream notices, including MIT notices where relevant.
-
-This notice licenses original data and documentation, not independent proprietary applications or project software scripts. Software reuse is governed by any separately applicable software license; no additional software license is granted here.
+## Contact
+For separate licensing agreements, contact the maintainer via https://github.com/aalsiyodha/upsc-study-database/issues. Please do not post confidential details publicly. A dedicated email address will be added later.
