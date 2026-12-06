@@ -1,5 +1,5 @@
 {
-  "imported_questions": 2843,
+  "imported_questions": 2839,
   "by_paper_year": {
     "prelims-csat:2011": 80,
     "prelims-csat:2012": 80,
@@ -16,7 +16,6 @@
     "prelims-csat:2023": 80,
     "prelims-csat:2024": 76,
     "prelims-csat:2025": 80,
-    "prelims-gs1:1000": 4,
     "prelims-gs1:1995": 1,
     "prelims-gs1:2004": 1,
     "prelims-gs1:2007": 1,
@@ -40,7 +39,7 @@
     "prelims-gs1:2026": 100
   },
   "rejected": {
-    "incomplete": 5
+    "incomplete": 9
   },
   "official_verified": 0,
   "source_sha256": "b706613b6b51fd0102a0cc209faa1b614d03acbb8b4dcea69f6b198780701a38",
