@@ -42,7 +42,7 @@ def subject_family(s):
     return None
 def main():
     OUT.mkdir(exist_ok=True)
-    stats=collections.defaultdict(collections.Counter); refs=collections.defaultdict(list); pools=collections.defaultdict(list); details=[]; seen_ref=collections.defaultdict(set)
+    stats=collections.defaultdict(collections.Counter); refs=collections.defaultdict(list); pools=collections.defaultdict(list); details=[]; hints=[]; seen_ref=collections.defaultdict(set)
     for kind,folder,years in [('prelims-gs1','gs',range(2011,2027)),('prelims-csat','csat',range(2013,2027))]:
         for y in years:
             try:rows=read(f'PRELIMS/{folder}/UPSC_PYQ_{y}_{"GS" if folder=="gs" else "CSAT"}.csv')
@@ -108,6 +108,8 @@ def main():
         raw_opts=[strict_norm(o) for o in q.get('options',[])]
         ref_opts=[strict_norm(row.get('Option_'+c,'')) for c in 'ABCD']
         strict_evidence=(strict_norm(q['text'])==strict_norm(row.get('Question','')) and len(set(raw_opts))==4 and sorted(raw_opts)==sorted(ref_opts) and not passage_dependent and not q.get('shared_stem'))
+        if kind=='prelims-gs1' and family!='conflict' and st>=.90 and os>=.98:
+            hints.append({'question_id':q['id'],'subject':row.get('Subject',''),'topic':row.get('Topics',''),'tags':row.get('Tags','')})
         details.append({'strict_raw_evidence':strict_evidence,'reference_revision':BASE.split('/')[-2],'question_id':q['id'],'paper':kind,'year':y,'tier':tier,'stem_score':round(st,4),'option_score':round(os,4),'answer_comparison':outcome,'subject_comparison':family})
     for (kind,y),rows in pools.items():
         stats[f'{kind}:{y}']['reference_unmatched']=len({x[4] for x in rows}-seen_ref[(kind,y)])
@@ -129,6 +131,7 @@ def main():
         for k,v in stats.items():
             if k.startswith(p+':'):total.update(v)
         report['totals'][p]=dict(total)
+    (ROOT/'reference-mapping-hints.tmp.json').write_text(json.dumps(hints,ensure_ascii=False))
     (OUT/'independent-match-audit.jsonl').write_text(''.join(json.dumps(x)+'\n' for x in details))
     (OUT/'independent-comparison.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
