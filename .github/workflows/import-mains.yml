@@ -1,0 +1,28 @@
+name: Import Mains and optionals
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/import_mains.py'
+      - '.github/workflows/import-mains.yml'
+permissions:
+  contents: write
+concurrency:
+  group: mains-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/import_mains.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/mains data/mains-coverage.json data/mains-papers.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Import Mains and optional questions'
+            git pull --rebase origin main
+            git push
+          fi
