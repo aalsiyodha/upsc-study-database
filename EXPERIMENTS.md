@@ -14,3 +14,6 @@ Compare official PDF extraction vs structured candidate imports; exact question/
 
 ## Entry format
 ID/date; hypothesis; commit and source revision; command/workflow URL; dataset and denominator; metrics; failures; decision; reproducibility notes. Mark planned, running, failed or verified. Never convert a planned run into a completed result without evidence.
+
+## B004 checkpoint — 2026-12-06
+Separate v0.0.4-b004 branch: candidate microtheme overlay for all 25 imported optionals plus GS/essay/CSAT/CAPF; pinned licensed syllabus source and independent seeds. See docs/B004.md. Offline audit and full release integration added; actual coverage and test outcomes must be checked in Actions. Official syllabus audit, independent gold validation and semantic/BM25 benchmarking remain pending. No main merge or public release.

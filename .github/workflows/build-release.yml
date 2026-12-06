@@ -48,6 +48,7 @@ jobs:
       - run: OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 scripts/build_relationships.py
       - run: python3 scripts/validate_relationships.py
       - run: mv release/capf-candidate.jsonl capf-review/
+      - run: python3 scripts/b004_map.py --capf capf-review/capf-candidate.jsonl
       - run: python3 scripts/package_assets.py
       - uses: actions/upload-artifact@v4
         with:

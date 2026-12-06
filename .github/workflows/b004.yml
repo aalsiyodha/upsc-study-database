@@ -1,0 +1,33 @@
+name: B004 microtheme candidate audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [v0.0.4-b004]
+    paths: ['scripts/b004*', 'scripts/test_b004*', 'taxonomy/b004*', '.github/workflows/b004.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s scripts -p 'test_b004*.py'
+      - name: Prepare offline corpus
+        run: |
+          mkdir -p release
+          python3 - <<'PY'
+          import json,pathlib
+          rows={}
+          for p in sorted(pathlib.Path('data').glob('*/*.json')):
+              if p.parent.name not in ('mains','prelims'): continue
+              for q in json.loads(p.read_text()):
+                  if all(q.get(k) for k in ('id','paper','text','year')): rows.setdefault(q['id'],q)
+          pathlib.Path('release/questions.jsonl').write_text(''.join(json.dumps(q,ensure_ascii=False)+'\n' for q in rows.values()))
+          print('RAW_UNIQUE_IDS',len(rows))
+          PY
+      - run: python3 scripts/b004_map.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b004-candidate-audit
+          path: release/b004-*
