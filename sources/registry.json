@@ -1,0 +1,19 @@
+[
+  {
+    "id": "topperscopy",
+    "repo": "hashin/topperscopy",
+    "path": "data/pyq.json",
+    "origin": "https://upsckata.com/data/mains-pyq/",
+    "status": "schema inspected; data rights pending"
+  },
+  {
+    "id": "examiner-atlas",
+    "repo": "rishabhrising/upsc-examiner-atlas",
+    "status": "candidate; accessibility and rights pending"
+  },
+  {
+    "id": "official",
+    "url": "https://upsc.gov.in/examinations/previous-question-papers",
+    "status": "verification target"
+  }
+]
