@@ -3,7 +3,7 @@ import json,re,pathlib,urllib.request,urllib.parse,html,collections
 from html.parser import HTMLParser
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 LANGS=["assamese","bengali","bodo","dogri","english","gujarati","hindi","kannada","kashmiri","konkani","maithili","malayalam","manipuri","marathi","nepali","odia","punjabi","sanskrit","santhali","sindhi","tamil","telugu","urdu"]
-PAGES=['https://upsc.gov.in/examinations/previous-question-papers','https://upsc.gov.in/examinations/previous-question-papers/archives']
+PAGES=['https://www.upsc.gov.in/exam-documents/question-papers/','https://www.upsc.gov.in/archived-exam-documents/question-papers/']
 class Links(HTMLParser):
     def __init__(self):super().__init__();self.href=None;self.label=[];self.links=[]
     def handle_starttag(self,tag,attrs):

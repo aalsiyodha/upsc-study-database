@@ -1,0 +1,21 @@
+name: B004 literature structured acquisition
+on:
+  workflow_dispatch:
+  push:
+    branches: [v0.0.4-b004]
+    paths: ['scripts/b004_literature_structured.py', 'scripts/b004_literature.py', '.github/workflows/b004-literature.yml']
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install beautifulsoup4==4.13.4
+      - run: python3 scripts/b004_literature_structured.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: literature-structured-review
+          path: literature-review/
