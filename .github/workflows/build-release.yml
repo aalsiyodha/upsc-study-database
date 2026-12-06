@@ -6,6 +6,8 @@ on:
       - 'scripts/build_release.py'
       - '.github/workflows/build-release.yml'
       - 'data/**'
+      - 'taxonomy/**'
+      - 'scripts/map_concepts.py'
 permissions:
   contents: read
 jobs:
@@ -15,6 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/build_release.py
+      - run: python3 scripts/map_concepts.py
       - uses: actions/upload-artifact@v4
         with:
           name: study-lab-candidate
