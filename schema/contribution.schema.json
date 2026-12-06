@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "contributor_id",
+    "attribution",
+    "rights_holder",
+    "access",
+    "permission_status"
+  ],
+  "properties": {
+    "contributor_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attribution": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rights_holder": {
+      "type": "string"
+    },
+    "access": {
+      "enum": [
+        "public",
+        "restricted",
+        "embargoed"
+      ]
+    },
+    "permission_status": {
+      "enum": [
+        "pending",
+        "documented",
+        "rejected"
+      ]
+    },
+    "agreement_id": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "paper_id": {
+      "type": "string"
+    },
+    "logo_permission": {
+      "type": "boolean"
+    }
+  }
+}
