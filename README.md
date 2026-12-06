@@ -1,46 +1,112 @@
+<div align="center">
+
 # UPSC Study Database
 
-An application-independent, structured question bank and concept taxonomy for UPSC preparation. Built for developers, researchers, educational institutions and independent learning applications.
+**A shared foundation for UPSC learning applications.**
 
-## Scope
+Structured previous-year questions, answer evidence and an extensible concept graph — independent of any particular app or learning platform.
 
-- Civil Services Prelims: General Studies and CSAT.
-- Civil Services Mains: General Studies, Essay and non-literature optionals.
-- CAPF Paper I: separate candidate inventory and review export.
-- Question metadata, source references, answers where applicable, and a reusable concept graph.
+[Explore the data](#data-catalog) · [Integration guide](INTEGRATION.md) · [Taxonomy](TAXONOMY.md) · [For AI agents](llms.txt)
 
-Coverage is version-dependent. Literature optionals and language papers are outside the current scope.
+[![Dataset build](https://github.com/aalsiyodha/upsc-study-database/actions/workflows/build-release.yml/badge.svg)](https://github.com/aalsiyodha/upsc-study-database/actions/workflows/build-release.yml)
+![Format](https://img.shields.io/badge/formats-JSONL%20%7C%20CSV%20%7C%20JSON--LD-475569)
+![Taxonomy](https://img.shields.io/badge/taxonomy-SKOS-475569)
 
-## Consume the data
+</div>
 
-Download the **study-lab-candidate** artifact from a successful [build workflow](https://github.com/aalsiyodha/upsc-study-database/actions/workflows/build-release.yml). Pin the build commit and check the resource hashes. CAPF review records are a separate artifact with their own restrictions.
+---
 
-| Resource | Description |
-|---|---|
-| questions.jsonl | Core question records |
-| practice-questions.jsonl | Source-answer practice subset |
-| scoring-questions.jsonl | More conservatively corroborated answers |
-| concepts.json / concepts.jsonld | Concept hierarchy and SKOS-compatible relationships |
-| concept-links.jsonl | Question-to-concept associations, including selected semantic candidates |
-| semantic-microtopic-candidates.jsonl | Ranked suggestions, not validated labels |
-| paper-inventory.json | Generated paper-level counts and answer availability |
-| concept-coverage.csv / mapping-summary.json | Generated mapping coverage |
-| answer-review.jsonl | Answer discrepancies |
-| manifest.json / resources.json | Dataset metadata and integrity checks |
+## One foundation. Many possibilities.
 
-Read the generated reports for current coverage. A successful build does not imply complete official verification.
+UPSC Study Database separates **educational data** from the products built around it. Developers, educators and researchers can use a common question corpus and vocabulary, then design their own learning experiences.
 
-## Build with this database
+```mermaid
+flowchart TD
+    A[Question corpus] --> D[UPSC Study Database]
+    B[Answer evidence] --> D
+    C[Concept taxonomy] --> D
+    D --> E[Practice applications]
+    D --> F[Institutional question banks]
+    D --> G[Research and analytics]
+    D --> H[AI learning tools]
+```
 
-Use it for question discovery, topic-based practice, printable papers, adaptive revision, research, or your own independent educational product. Keep your own questions, explanations, user data and application logic separate. Extend the taxonomy using namespaced identifiers and relationships to upstream concepts.
+| Questions | Knowledge graph | Evidence |
+| :--- | :--- | :--- |
+| Structured stems, options, years, papers and marks | Subjects, topics, microtopics and related concepts | Source references, answer corroboration and review status |
 
-- [Integration guide](INTEGRATION.md)
-- [Data dictionary](DATA_DICTIONARY.md)
-- [Taxonomy and extension guide](TAXONOMY.md)
-- [Question schema](schema/question.schema.json)
-- [LLM-friendly overview](llms.txt)
-- [Third-party notices](THIRD_PARTY_NOTICES.md)
+## Examination coverage
 
-## Quality and rights
+| Examination | Included scope |
+| :--- | :--- |
+| Civil Services Prelims | General Studies and CSAT |
+| Civil Services Mains | General Studies I–IV and Essay |
+| Optional subjects | Non-literature optional papers |
+| CAPF | Paper I, separate review dataset |
 
-Candidate classifications are not verified facts. Answer evidence distinguishes source-reported, corroborated, disputed and official status. Applications decide their own scoring policies and should preserve uncertainty. Original source rights and notices apply; final licensing of original contributions and redistribution clearance remain pending. No rights to external proprietary applications or OMR technology are granted.
+Coverage evolves with each build. Literature optionals and language papers are outside the current scope. Consult the generated inventory for exact coverage.
+
+## Quick start
+
+**1. Get the data.** Open the [latest build workflows](https://github.com/aalsiyodha/upsc-study-database/actions/workflows/build-release.yml), choose a successful run and download the `study-lab-candidate` artifact. CAPF review records are separately available as `capf-review-candidate` where produced.
+
+**2. Verify and pin.** Record the build commit and validate the file hashes in `resources.json`.
+
+**3. Build your own application.** Join questions to concept associations using their IDs. Select an answer policy appropriate to your product. The [integration guide](INTEGRATION.md) describes the consumer contract and safeguards.
+
+## Data catalog
+
+| Resource | What it provides |
+| :--- | :--- |
+| `questions.jsonl` | Core structured question records |
+| `practice-questions.jsonl` | Source-answer practice subset |
+| `scoring-questions.jsonl` | Conservatively corroborated answer subset |
+| `concepts.json` / `concepts.jsonld` | Concept hierarchy and SKOS-compatible relationships |
+| `concept-links.jsonl` | Question-to-concept associations |
+| `semantic-microtopic-candidates.jsonl` | Ranked candidate classifications |
+| `paper-inventory.json` | Paper-level inventory and answer availability |
+| `mapping-summary.json` / `concept-coverage.csv` | Mapping coverage |
+| `answer-review.jsonl` | Answer discrepancies requiring review |
+| `manifest.json` / `resources.json` | Dataset metadata and integrity hashes |
+
+All inventory and quality statistics are generated by the pipeline, not maintained manually in this README.
+
+## A reusable vocabulary
+
+Concepts are addressed by stable identifiers. For example, an application can associate its own question with `pol.union.pm` (Prime Minister) or `in.const.art.74` (Article 74) and connect it to relevant PYQs.
+
+```json
+{
+  "question_id": "example.org:question:001",
+  "concept_id": "pol.union.pm",
+  "method": "institutional_review",
+  "status": "reviewed"
+}
+```
+
+This is an illustrative downstream extension, not a record from the corpus. Private question banks and explanations can remain in their owners' applications. See the [taxonomy and extension guide](TAXONOMY.md).
+
+## Documentation
+
+| Guide | For |
+| :--- | :--- |
+| [Integration](INTEGRATION.md) | Application developers |
+| [Data dictionary](DATA_DICTIONARY.md) | Data engineers and researchers |
+| [Taxonomy](TAXONOMY.md) | Curriculum designers and classification systems |
+| [Question schema](schema/question.schema.json) | Validation and ingestion |
+| [LLM-readable overview](llms.txt) | AI coding agents |
+| [Third-party notices](THIRD_PARTY_NOTICES.md) | Source attribution and rights |
+
+## Quality, provenance and reuse
+
+The dataset is an integration candidate. Automated classifications and source-reported answers are not necessarily independently verified; known disagreements and uncertainty are retained. Descriptive Mains questions do not have MCQ answer keys.
+
+The project is designed for independent downstream integration, including proprietary products. Actual redistribution and commercial-use permissions remain subject to underlying source rights and applicable licences. Final licensing of original contributions is pending. CAPF review records are not cleared for public redistribution.
+
+---
+
+<div align="center">
+
+**Data for learning. Freedom to build.**
+
+</div>
