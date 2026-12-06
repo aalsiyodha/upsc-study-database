@@ -10,15 +10,18 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - run: pip install beautifulsoup4
+      - run: pip install beautifulsoup4 playwright
+      - run: python -m playwright install --with-deps chromium
       - run: python scripts/build_release.py
       - run: python scripts/audit_html_structure.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: html-structure-audit
           path: |
             release/html-structure-audit.json
             release/html-structure-matches.jsonl
+            release/html-structure-coverage.json
