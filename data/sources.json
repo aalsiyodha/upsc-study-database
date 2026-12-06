@@ -1,0 +1,27 @@
+[
+  {
+    "id": "upsc",
+    "url": "https://www.upsc.gov.in/exam-documents/question-papers/",
+    "role": "primary",
+    "status": "catalog_pending"
+  },
+  {
+    "id": "testbook",
+    "url": "https://github.com/mailmeatdarshan/UPSC---TestBook",
+    "role": "candidate_prelims",
+    "status": "rights_review",
+    "notes": "README claims MIT; third-party explanations excluded"
+  },
+  {
+    "id": "atlas",
+    "url": "https://github.com/rishabhrising/upsc-examiner-atlas",
+    "role": "candidate_mains_prelims",
+    "status": "rights_review"
+  },
+  {
+    "id": "searchupsc",
+    "url": "https://github.com/sravan-kb/searchupsc",
+    "role": "reference",
+    "status": "code_only_mit"
+  }
+]
