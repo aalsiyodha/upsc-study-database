@@ -12,9 +12,9 @@ def run():
     result={}; rejected=Counter()
     for r in rows:
         paper=(r.get("Paper") or "").strip().lower()
-        if paper in ("gs paper 1","gs paper i"): p="prelims-gs1"
-        elif paper in ("gs paper 2","gs paper ii","csat"): p="prelims-csat"
-        else: rejected["unknown paper"]+=1; continue
+        if paper in ("gs paper 1","gs paper i","gs1","gs 1"): p="prelims-gs1"
+        elif paper in ("gs paper 2","gs paper ii","csat","gs2","gs 2"): p="prelims-csat"
+        else: rejected["unknown paper: "+paper]+=1; continue
         text=(r.get("Question") or "").strip()
         opts=[(r.get("Option "+x) or "").strip() for x in "ABCD"]
         year=(r.get("Year") or "").strip()
