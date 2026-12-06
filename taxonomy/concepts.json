@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "expanded_candidate",
   "nodes": [
     {
@@ -21,7 +21,8 @@
       "aliases": [
         "prime minister",
         "prime minister's"
-      ]
+      ],
+      "level": "microtopic"
     },
     {
       "id": "pol.union.president",
@@ -31,7 +32,8 @@
         "president of india",
         "the president",
         "presidential election"
-      ]
+      ],
+      "level": "microtopic"
     },
     {
       "id": "pol.union.vp",
@@ -40,7 +42,8 @@
       "aliases": [
         "vice president",
         "vice-president"
-      ]
+      ],
+      "level": "microtopic"
     },
     {
       "id": "pol.union.com",
@@ -49,7 +52,8 @@
       "aliases": [
         "council of ministers",
         "union cabinet"
-      ]
+      ],
+      "level": "microtopic"
     },
     {
       "id": "pol.union.ag",
@@ -57,7 +61,8 @@
       "parent_id": "pol.union",
       "aliases": [
         "attorney general"
-      ]
+      ],
+      "level": "microtopic"
     },
     {
       "id": "pol.union.pm.appointment",
@@ -66,7 +71,8 @@
       "aliases": [
         "appointment of the prime minister",
         "prime minister is appointed"
-      ]
+      ],
+      "level": "microtopic"
     },
     {
       "id": "pol.parliament",
@@ -158,7 +164,8 @@
         "mauryan",
         "ashoka",
         "chandragupta maurya"
-      ]
+      ],
+      "level": "topic"
     },
     {
       "id": "hist.ancient.harappa",
@@ -169,7 +176,8 @@
         "harappan",
         "indus valley",
         "mohenjo daro"
-      ]
+      ],
+      "level": "topic"
     },
     {
       "id": "hist.medieval",
@@ -189,7 +197,8 @@
         "babur",
         "jahangir",
         "shah jahan"
-      ]
+      ],
+      "level": "topic"
     },
     {
       "id": "geo",
@@ -206,7 +215,8 @@
         "rivers",
         "tributary",
         "tributaries"
-      ]
+      ],
+      "level": "topic"
     },
     {
       "id": "eco",
@@ -222,7 +232,8 @@
         "inflation",
         "consumer price index",
         "wholesale price index"
-      ]
+      ],
+      "level": "topic"
     },
     {
       "id": "env",
@@ -237,55 +248,64 @@
       "aliases": [
         "biodiversity",
         "endemic species"
-      ]
+      ],
+      "level": "topic"
     },
     {
       "id": "in.const.art.52",
       "label": "Article 52 — President of India",
       "parent_id": "pol",
-      "aliases": []
+      "aliases": [],
+      "level": "microtopic"
     },
     {
       "id": "in.const.art.54",
       "label": "Article 54 — Election of President",
       "parent_id": "pol",
-      "aliases": []
+      "aliases": [],
+      "level": "microtopic"
     },
     {
       "id": "in.const.art.63",
       "label": "Article 63 — Vice-President",
       "parent_id": "pol",
-      "aliases": []
+      "aliases": [],
+      "level": "microtopic"
     },
     {
       "id": "in.const.art.74",
       "label": "Article 74 — Council of Ministers to aid and advise President",
       "parent_id": "pol",
-      "aliases": []
+      "aliases": [],
+      "level": "microtopic"
     },
     {
       "id": "in.const.art.75",
       "label": "Article 75 — Other provisions as to Ministers",
       "parent_id": "pol",
-      "aliases": []
+      "aliases": [],
+      "level": "microtopic"
     },
     {
       "id": "in.const.art.76",
       "label": "Article 76 — Attorney General",
       "parent_id": "pol",
-      "aliases": []
+      "aliases": [],
+      "level": "microtopic"
     },
     {
       "id": "in.const.art.78",
       "label": "Article 78 — Duties of Prime Minister towards President",
       "parent_id": "pol",
-      "aliases": []
+      "aliases": [],
+      "level": "microtopic"
     },
     {
       "id": "in.const.art.110",
       "label": "Article 110 — Definition of Money Bills",
       "parent_id": "pol",
-      "aliases": []
+      "aliases": [],
+      "level": "microtopic"
     },
     {
       "id": "syllabus.his.anc",
@@ -7397,6 +7417,1140 @@
       "parent_id": "syllabus.gov.cs.1",
       "aliases": [],
       "level": "microtopic"
+    },
+    {
+      "id": "csat",
+      "label": "CSAT",
+      "parent_id": null,
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "gs.current",
+      "label": "Current Affairs",
+      "parent_id": null,
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy",
+      "label": "Indian Economy",
+      "parent_id": "eco",
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.bank-classification",
+      "label": "Bank Classification",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.wto-imf-other-intl-orgs-agreements",
+      "label": "WTO, IMF & Other Intl. Orgs & Agreements",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.world-geography",
+      "label": "World Geography",
+      "parent_id": "geo",
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.world-geography.climatology",
+      "label": "Climatology",
+      "parent_id": "tag.world-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.world-geography.geomorphology",
+      "label": "Geomorphology",
+      "parent_id": "tag.world-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.budget-direct-taxes",
+      "label": "Budget Direct Taxes",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-geography",
+      "label": "Indian Geography",
+      "parent_id": "geo",
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-geography.agriculture-in-india",
+      "label": "Agriculture in India",
+      "parent_id": "tag.indian-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.environment-ecology-and-disaster-management",
+      "label": "Environment & Ecology and Disaster Management",
+      "parent_id": "env",
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.environment-ecology-and-disaster-management.biodiversity",
+      "label": "Biodiversity",
+      "parent_id": "tag.environment-ecology-and-disaster-management",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-polity-and-governance",
+      "label": "Indian Polity and Governance",
+      "parent_id": "pol",
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-polity-and-governance.features-of-the-indian-constitution",
+      "label": "Features of the Indian Constitution",
+      "parent_id": "tag.indian-polity-and-governance",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.bop-cad-currency-exchange",
+      "label": "BoP, CAD Currency Exchange",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.sectors-of-economy-agriculture",
+      "label": "Sectors of Economy - Agriculture",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-geography.drainage-system-of-india",
+      "label": "Drainage System of India",
+      "parent_id": "tag.indian-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.science-tech-and-basic-science",
+      "label": "Science & Tech and Basic Science",
+      "parent_id": "syllabus.st",
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.science-tech-and-basic-science.biology",
+      "label": "Biology",
+      "parent_id": "tag.science-tech-and-basic-science",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.environment-ecology-and-disaster-management.national-conservation-efforts",
+      "label": "National Conservation Efforts",
+      "parent_id": "tag.environment-ecology-and-disaster-management",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.inflation",
+      "label": "Inflation",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.science-tech-and-basic-science.physics",
+      "label": "Physics",
+      "parent_id": "tag.science-tech-and-basic-science",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.current-affairs-and-miscellaneous",
+      "label": "Current Affairs and Miscellaneous",
+      "parent_id": "gs.current",
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.current-affairs-and-miscellaneous.current-affairs-world",
+      "label": "Current Affairs: World",
+      "parent_id": "tag.current-affairs-and-miscellaneous",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.hrd-poverty",
+      "label": "HRD: Poverty",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.environment-ecology-and-disaster-management.environmental-pollution",
+      "label": "Environmental Pollution",
+      "parent_id": "tag.environment-ecology-and-disaster-management",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.science-tech-and-basic-science.space-science",
+      "label": "Space Science",
+      "parent_id": "tag.science-tech-and-basic-science",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.world-geography.the-earth-and-the-universe",
+      "label": "The Earth and the Universe",
+      "parent_id": "tag.world-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-geography.natural-vegetation-in-india",
+      "label": "Natural Vegetation in India",
+      "parent_id": "tag.indian-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.environment-ecology-and-disaster-management.ecosystem-and-ecology",
+      "label": "Ecosystem and Ecology",
+      "parent_id": "tag.environment-ecology-and-disaster-management",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.modern-india",
+      "label": "Modern India",
+      "parent_id": "hist",
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.modern-india.early-uprising-against-the-british-and-revolt-of-1857",
+      "label": "Early Uprising Against the British and Revolt of 1857",
+      "parent_id": "tag.modern-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.environment-ecology-and-disaster-management.global-conservation-efforts",
+      "label": "Global Conservation Efforts",
+      "parent_id": "tag.environment-ecology-and-disaster-management",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.environment-ecology-and-disaster-management.climate-change-causes-and-implications",
+      "label": "Climate Change: Causes and Implications",
+      "parent_id": "tag.environment-ecology-and-disaster-management",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.world-geography.world-map",
+      "label": "World Map",
+      "parent_id": "tag.world-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.current-affairs-and-miscellaneous.current-affairs-india",
+      "label": "Current Affairs: India",
+      "parent_id": "tag.current-affairs-and-miscellaneous",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.hrd-census-health-hunger",
+      "label": "HRD: Census, Health, Hunger",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.modern-india.the-national-movement-in-the-1940s",
+      "label": "The National Movement in the 1940s",
+      "parent_id": "tag.modern-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-polity-and-governance.legislature",
+      "label": "Legislature",
+      "parent_id": "tag.indian-polity-and-governance",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-polity-and-governance.local-self-government",
+      "label": "Local Self Government",
+      "parent_id": "tag.indian-polity-and-governance",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.budget-indirect-taxes-gst",
+      "label": "Budget Indirect Taxes GST",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.science-tech-and-basic-science.miscellaneous",
+      "label": "Miscellaneous",
+      "parent_id": "tag.science-tech-and-basic-science",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-geography.physiography-of-india",
+      "label": "Physiography of India",
+      "parent_id": "tag.indian-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.modern-india.rise-of-indian-national-movement-moderate-and-extremists-phase",
+      "label": "Rise of Indian National Movement: Moderate and Extremists Phase",
+      "parent_id": "tag.modern-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.science-tech-and-basic-science.it-communication-technology",
+      "label": "IT & Communication Technology",
+      "parent_id": "tag.science-tech-and-basic-science",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.science-tech-and-basic-science.biotechnology",
+      "label": "Biotechnology",
+      "parent_id": "tag.science-tech-and-basic-science",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.science-tech-and-basic-science.energy",
+      "label": "Energy",
+      "parent_id": "tag.science-tech-and-basic-science",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.current-affairs-and-miscellaneous.gk-persons-in-news",
+      "label": "GK/Persons in News",
+      "parent_id": "tag.current-affairs-and-miscellaneous",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.modern-india.the-beginning-of-gandhian-era",
+      "label": "The Beginning of Gandhian Era",
+      "parent_id": "tag.modern-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-polity-and-governance.constitutional-and-non-constitutional-bodies",
+      "label": "Constitutional and Non-constitutional Bodies",
+      "parent_id": "tag.indian-polity-and-governance",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.international-relations",
+      "label": "International Relations",
+      "parent_id": "syllabus.ir",
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.international-relations.international-groups-and-political-organizations",
+      "label": "International Groups and Political Organizations",
+      "parent_id": "tag.international-relations",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.world-geography.world-climatic-regions",
+      "label": "World Climatic Regions",
+      "parent_id": "tag.world-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.international-relations.india-s-foreign-policy",
+      "label": "India's Foreign Policy",
+      "parent_id": "tag.international-relations",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.ancient-india",
+      "label": "Ancient India",
+      "parent_id": "hist.ancient",
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.ancient-india.gupta-and-post-gupta-age",
+      "label": "Gupta and Post-Gupta Age",
+      "parent_id": "tag.ancient-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.modern-india.india-in-the-18th-century",
+      "label": "India in the 18th Century",
+      "parent_id": "tag.modern-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.ancient-india.prehistoric-period-and-indus-valley-civilisation",
+      "label": "Prehistoric Period and Indus Valley Civilisation",
+      "parent_id": "tag.ancient-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.hrd-weaker-section-hdi-sdg",
+      "label": "HRD: Weaker Section, HDI, SDG",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.ancient-india.vedic-and-later-vedic-age",
+      "label": "Vedic and Later Vedic Age",
+      "parent_id": "tag.ancient-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.insurance-pension-financial-inclusion",
+      "label": "Insurance, Pension, Financial Inclusion",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.ancient-india.mauryan-and-post-mauryan-age",
+      "label": "Mauryan and Post-Mauryan Age",
+      "parent_id": "tag.ancient-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.npa-bad-loans-basel",
+      "label": "NPA, Bad-Loans, BASEL",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.gdp-gnp",
+      "label": "GDP, GNP",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-polity-and-governance.executive",
+      "label": "Executive",
+      "parent_id": "tag.indian-polity-and-governance",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-polity-and-governance.judiciary",
+      "label": "Judiciary",
+      "parent_id": "tag.indian-polity-and-governance",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.art-culture",
+      "label": "Art & Culture",
+      "parent_id": "hist",
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.art-culture.performing-arts-dance-theatre-and-music",
+      "label": "Performing Arts: Dance, Theatre, and Music",
+      "parent_id": "tag.art-culture",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.niti-planning-commission-fyp-unemployment",
+      "label": "NITI, Planning Commission, FYP, Unemployment",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.world-geography.oceanography",
+      "label": "Oceanography",
+      "parent_id": "tag.world-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.environment-ecology-and-disaster-management.protected-area-network-np-ws-br-etc",
+      "label": "Protected Area Network: NP, WS, BR, etc.",
+      "parent_id": "tag.environment-ecology-and-disaster-management",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-polity-and-governance.historical-background-making-of-indian-constitution",
+      "label": "Historical Background & Making of Indian Constitution",
+      "parent_id": "tag.indian-polity-and-governance",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.world-geography.human-and-economic-geography",
+      "label": "Human and Economic Geography",
+      "parent_id": "tag.world-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-geography.indian-map",
+      "label": "Indian Map",
+      "parent_id": "tag.indian-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.modern-india.indian-renaissance-and-reform-movements",
+      "label": "Indian Renaissance and Reform Movements",
+      "parent_id": "tag.modern-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.environment-ecology-and-disaster-management.agriculture",
+      "label": "Agriculture",
+      "parent_id": "tag.environment-ecology-and-disaster-management",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.art-culture.architecture-and-sculpture",
+      "label": "Architecture and Sculpture",
+      "parent_id": "tag.art-culture",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.infrastructure-energy",
+      "label": "Infrastructure: Energy",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.art-culture.indian-philosophy-and-bhakti-sufi-movements",
+      "label": "Indian Philosophy and Bhakti & Sufi Movements",
+      "parent_id": "tag.art-culture",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-geography.indian-climate",
+      "label": "Indian Climate",
+      "parent_id": "tag.indian-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.environment-ecology-and-disaster-management.environment-sustainable-development-and-general-issues",
+      "label": "Environment, Sustainable Development and General Issues",
+      "parent_id": "tag.environment-ecology-and-disaster-management",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.sectors-mfg-services-ease-of-doing-business-ipr-startup-msme",
+      "label": "Sectors - MFG, Services, Ease of Doing Business, IPR, Startup, MSME",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-polity-and-governance.judicial-quasi-judicial-bodies",
+      "label": "Judicial & Quasi-Judicial Bodies",
+      "parent_id": "tag.indian-polity-and-governance",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.art-culture.miscellaneous",
+      "label": "Miscellaneous",
+      "parent_id": "tag.art-culture",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-geography.soils",
+      "label": "Soils",
+      "parent_id": "tag.indian-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.modern-india.independence-to-partition",
+      "label": "Independence to Partition",
+      "parent_id": "tag.modern-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-geography.mineral-and-industries",
+      "label": "Mineral and Industries",
+      "parent_id": "tag.indian-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.art-culture.visual-arts-painting-ceramics-and-drawing",
+      "label": "Visual Arts: Painting, Ceramics, and Drawing",
+      "parent_id": "tag.art-culture",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.hrd-education-and-skill",
+      "label": "HRD: Education and Skill",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.art-culture.indian-traditions-festivals-and-calendars",
+      "label": "Indian Traditions, Festivals, and Calendars",
+      "parent_id": "tag.art-culture",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.international-relations.places-in-news-2022",
+      "label": "Places in news (2022)",
+      "parent_id": "tag.international-relations",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.medieval-india",
+      "label": "Medieval India",
+      "parent_id": "hist.medieval",
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.medieval-india.provincial-kingdoms-in-medieval-india",
+      "label": "Provincial Kingdoms in Medieval India",
+      "parent_id": "tag.medieval-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.sharemarket-companies-act",
+      "label": "Sharemarket, Companies Act",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.science-tech-and-basic-science.defence-technology",
+      "label": "Defence Technology",
+      "parent_id": "tag.science-tech-and-basic-science",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.science-tech-and-basic-science.chemistry",
+      "label": "Chemistry",
+      "parent_id": "tag.science-tech-and-basic-science",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.art-culture.literature-religious-and-scientific",
+      "label": "Literature: Religious and Scientific",
+      "parent_id": "tag.art-culture",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.modern-india.phases-of-revolutionary-nationalism",
+      "label": "Phases of Revolutionary Nationalism",
+      "parent_id": "tag.modern-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.medieval-india.mughal-empire-1526-ad-to-1761-ad",
+      "label": "Mughal Empire (1526 AD to 1761 AD)",
+      "parent_id": "tag.medieval-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.current-affairs-and-miscellaneous.miscellaneous",
+      "label": "Miscellaneous",
+      "parent_id": "tag.current-affairs-and-miscellaneous",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.medieval-india.delhi-sultanate-1206-ad-to-1526-ad",
+      "label": "Delhi Sultanate (1206 AD to 1526 AD)",
+      "parent_id": "tag.medieval-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.ancient-india.sangam-age",
+      "label": "Sangam Age",
+      "parent_id": "tag.ancient-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.medieval-india.religious-movement-during-medieval-period",
+      "label": "Religious Movement during Medieval Period",
+      "parent_id": "tag.medieval-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.international-relations.india-its-neighbors",
+      "label": "India & Its Neighbors",
+      "parent_id": "tag.international-relations",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.money-barter-to-bitcoins",
+      "label": "Money: Barter to Bitcoins",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.infrastructure-transport-urban-rural-communication-investment-ppp",
+      "label": "Infrastructure: Transport, Urban Rural, Communication, Investment, PPP",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.finance-commission-black-money-subsidies",
+      "label": "Finance Commission, Black Money, Subsidies",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-economy.microeconomics",
+      "label": "MicroEconomics",
+      "parent_id": "tag.indian-economy",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.modern-india.development-of-press-education-and-civil-services",
+      "label": "Development of Press, Education, and Civil Services",
+      "parent_id": "tag.modern-india",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.indian-polity-and-governance.governance",
+      "label": "Governance",
+      "parent_id": "tag.indian-polity-and-governance",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.world-geography.mineral-and-industries",
+      "label": "Mineral and Industries",
+      "parent_id": "tag.world-geography",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.reading-comprehension",
+      "label": "Reading Comprehension",
+      "parent_id": "csat",
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability",
+      "label": "Quantitative Ability",
+      "parent_id": "csat",
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.time-and-distance",
+      "label": "Time and Distance",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.logical-reasoning",
+      "label": "Logical Reasoning",
+      "parent_id": "csat",
+      "level": "subject",
+      "aliases": []
+    },
+    {
+      "id": "tag.logical-reasoning.deductive-reasoning",
+      "label": "Deductive Reasoning",
+      "parent_id": "tag.logical-reasoning",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.sets",
+      "label": "SETS",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.geometry-and-diagrams",
+      "label": "Geometry and Diagrams",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.data-interpretation",
+      "label": "Data Interpretation",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.logical-reasoning.syllogism-and-logical-deduction",
+      "label": "Syllogism and Logical Deduction",
+      "parent_id": "tag.logical-reasoning",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.percentage-and-ratio",
+      "label": "Percentage and Ratio",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.sequence-and-series",
+      "label": "Sequence and Series",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.reading-comprehension.multiple-correlations-puzzles",
+      "label": "Multiple Correlations Puzzles",
+      "parent_id": "tag.reading-comprehension",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.linear-equation",
+      "label": "Linear Equation",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.averages",
+      "label": "Averages",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.logical-reasoning.ranking-puzzles",
+      "label": "Ranking Puzzles",
+      "parent_id": "tag.logical-reasoning",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.logical-reasoning.directions",
+      "label": "Directions",
+      "parent_id": "tag.logical-reasoning",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.probability",
+      "label": "Probability",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.mixture",
+      "label": "Mixture",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.logical-reasoning.sitting-arrangement",
+      "label": "Sitting Arrangement",
+      "parent_id": "tag.logical-reasoning",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.lcm-hcf",
+      "label": "LCM HCF",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.work-and-time",
+      "label": "Work and Time",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.calendar",
+      "label": "Calendar",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.clock",
+      "label": "Clock",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.logical-reasoning.inequalities",
+      "label": "Inequalities",
+      "parent_id": "tag.logical-reasoning",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.numbers",
+      "label": "Numbers",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.logical-reasoning.coding-decoding",
+      "label": "Coding Decoding",
+      "parent_id": "tag.logical-reasoning",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.logical-reasoning.data-sufficiency",
+      "label": "Data Sufficiency",
+      "parent_id": "tag.logical-reasoning",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.logical-reasoning.relationship-puzzles",
+      "label": "Relationship Puzzles",
+      "parent_id": "tag.logical-reasoning",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.simple-interest-compound-interest",
+      "label": "Simple Interest Compound Interest",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.boat-and-stream",
+      "label": "Boat and Stream",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.inequalities",
+      "label": "Inequalities",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.logical-reasoning.sequence-and-series",
+      "label": "Sequence and Series",
+      "parent_id": "tag.logical-reasoning",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.logical-reasoning.linear-equation",
+      "label": "Linear Equation",
+      "parent_id": "tag.logical-reasoning",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.units-and-measurements",
+      "label": "Units and Measurements",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.reading-comprehension.passage-analysis",
+      "label": "Passage Analysis",
+      "parent_id": "tag.reading-comprehension",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.logical-reasoning.numbers",
+      "label": "Numbers",
+      "parent_id": "tag.logical-reasoning",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "tag.quantitative-ability.modulo-arithmetic",
+      "label": "Modulo Arithmetic",
+      "parent_id": "tag.quantitative-ability",
+      "level": "topic",
+      "aliases": []
+    },
+    {
+      "id": "pol.union.pm.powers",
+      "label": "Prime Minister: powers and functions",
+      "parent_id": "pol.union.pm",
+      "level": "microtopic",
+      "aliases": [
+        "powers of the prime minister",
+        "functions of the prime minister"
+      ]
+    },
+    {
+      "id": "pol.union.president.pardon",
+      "label": "President: pardoning power",
+      "parent_id": "pol.union.president",
+      "level": "microtopic",
+      "aliases": [
+        "pardoning power",
+        "presidential pardon",
+        "power to grant pardons"
+      ]
+    },
+    {
+      "id": "pol.union.president.election",
+      "label": "President: election",
+      "parent_id": "pol.union.president",
+      "level": "microtopic",
+      "aliases": [
+        "election of the president",
+        "presidential election",
+        "electoral college"
+      ]
+    },
+    {
+      "id": "pol.union.pm.responsibility",
+      "label": "Prime Minister and collective responsibility",
+      "parent_id": "pol.union.pm",
+      "level": "microtopic",
+      "aliases": [
+        "collective responsibility",
+        "collectively responsible"
+      ]
+    },
+    {
+      "id": "hist.medieval.mughal.akbar",
+      "label": "Akbar",
+      "parent_id": "hist.medieval.mughal",
+      "level": "microtopic",
+      "aliases": [
+        "akbar"
+      ]
+    },
+    {
+      "id": "hist.medieval.mughal.aurangzeb",
+      "label": "Aurangzeb",
+      "parent_id": "hist.medieval.mughal",
+      "level": "microtopic",
+      "aliases": [
+        "aurangzeb"
+      ]
+    },
+    {
+      "id": "hist.medieval.mughal.babur",
+      "label": "Babur",
+      "parent_id": "hist.medieval.mughal",
+      "level": "microtopic",
+      "aliases": [
+        "babur"
+      ]
+    },
+    {
+      "id": "hist.medieval.mughal.administration",
+      "label": "Mughal administration",
+      "parent_id": "hist.medieval.mughal",
+      "level": "microtopic",
+      "aliases": [
+        "mansabdari",
+        "mansabdar",
+        "jagirdari",
+        "mughal administration"
+      ]
+    },
+    {
+      "id": "hist.ancient.maurya.ashoka",
+      "label": "Ashoka",
+      "parent_id": "hist.ancient.maurya",
+      "level": "microtopic",
+      "aliases": [
+        "ashoka",
+        "ashokan"
+      ]
     }
   ],
   "edges": [
@@ -7487,5 +8641,539 @@
     }
   ],
   "source_revision": "8189dd8bce8295111110570d738bb72965b681ba",
-  "standard": "SKOS-compatible JSON"
+  "standard": "SKOS-compatible JSON",
+  "source_tag_crosswalk": {
+    "[\"prelims-gs1\",\"Indian Economy\",\"Bank Classification\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.bank-classification"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"WTO, IMF & Other Intl. Orgs & Agreements\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.wto-imf-other-intl-orgs-agreements"
+    ],
+    "[\"prelims-gs1\",\"World Geography\",\"Climatology\"]": [
+      "tag.world-geography",
+      "tag.world-geography.climatology"
+    ],
+    "[\"prelims-gs1\",\"World Geography\",\"Geomorphology\"]": [
+      "tag.world-geography",
+      "tag.world-geography.geomorphology"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"Budget Direct Taxes\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.budget-direct-taxes"
+    ],
+    "[\"prelims-gs1\",\"Indian Geography\",\"Agriculture in India\"]": [
+      "tag.indian-geography",
+      "tag.indian-geography.agriculture-in-india"
+    ],
+    "[\"prelims-gs1\",\"Environment & Ecology and Disaster Management\",\"Biodiversity\"]": [
+      "tag.environment-ecology-and-disaster-management",
+      "tag.environment-ecology-and-disaster-management.biodiversity"
+    ],
+    "[\"prelims-gs1\",\"Indian Polity and Governance\",\"Features of the Indian Constitution\"]": [
+      "tag.indian-polity-and-governance",
+      "tag.indian-polity-and-governance.features-of-the-indian-constitution"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"BoP, CAD Currency Exchange\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.bop-cad-currency-exchange"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"Sectors of Economy - Agriculture\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.sectors-of-economy-agriculture"
+    ],
+    "[\"prelims-gs1\",\"Indian Geography\",\"Drainage System of India\"]": [
+      "tag.indian-geography",
+      "tag.indian-geography.drainage-system-of-india"
+    ],
+    "[\"prelims-gs1\",\"Science & Tech and Basic Science\",\"Biology\"]": [
+      "tag.science-tech-and-basic-science",
+      "tag.science-tech-and-basic-science.biology"
+    ],
+    "[\"prelims-gs1\",\"Environment & Ecology and Disaster Management\",\"National Conservation Efforts\"]": [
+      "tag.environment-ecology-and-disaster-management",
+      "tag.environment-ecology-and-disaster-management.national-conservation-efforts"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"Inflation\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.inflation"
+    ],
+    "[\"prelims-gs1\",\"Science & Tech and Basic Science\",\"Physics\"]": [
+      "tag.science-tech-and-basic-science",
+      "tag.science-tech-and-basic-science.physics"
+    ],
+    "[\"prelims-gs1\",\"Current Affairs and Miscellaneous\",\"Current Affairs: World\"]": [
+      "tag.current-affairs-and-miscellaneous",
+      "tag.current-affairs-and-miscellaneous.current-affairs-world"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"HRD: Poverty\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.hrd-poverty"
+    ],
+    "[\"prelims-gs1\",\"Environment & Ecology and Disaster Management\",\"Environmental Pollution\"]": [
+      "tag.environment-ecology-and-disaster-management",
+      "tag.environment-ecology-and-disaster-management.environmental-pollution"
+    ],
+    "[\"prelims-gs1\",\"Science & Tech and Basic Science\",\"Space Science\"]": [
+      "tag.science-tech-and-basic-science",
+      "tag.science-tech-and-basic-science.space-science"
+    ],
+    "[\"prelims-gs1\",\"World Geography\",\"The Earth and the Universe\"]": [
+      "tag.world-geography",
+      "tag.world-geography.the-earth-and-the-universe"
+    ],
+    "[\"prelims-gs1\",\"Indian Geography\",\"Natural Vegetation in India\"]": [
+      "tag.indian-geography",
+      "tag.indian-geography.natural-vegetation-in-india"
+    ],
+    "[\"prelims-gs1\",\"Environment & Ecology and Disaster Management\",\"Ecosystem and Ecology\"]": [
+      "tag.environment-ecology-and-disaster-management",
+      "tag.environment-ecology-and-disaster-management.ecosystem-and-ecology"
+    ],
+    "[\"prelims-gs1\",\"Modern India\",\"Early Uprising Against the British and Revolt of 1857\"]": [
+      "tag.modern-india",
+      "tag.modern-india.early-uprising-against-the-british-and-revolt-of-1857"
+    ],
+    "[\"prelims-gs1\",\"Environment & Ecology and Disaster Management\",\"Global Conservation Efforts\"]": [
+      "tag.environment-ecology-and-disaster-management",
+      "tag.environment-ecology-and-disaster-management.global-conservation-efforts"
+    ],
+    "[\"prelims-gs1\",\"Environment & Ecology and Disaster Management\",\"Climate Change: Causes and Implications\"]": [
+      "tag.environment-ecology-and-disaster-management",
+      "tag.environment-ecology-and-disaster-management.climate-change-causes-and-implications"
+    ],
+    "[\"prelims-gs1\",\"World Geography\",\"World Map\"]": [
+      "tag.world-geography",
+      "tag.world-geography.world-map"
+    ],
+    "[\"prelims-gs1\",\"Current Affairs and Miscellaneous\",\"Current Affairs: India\"]": [
+      "tag.current-affairs-and-miscellaneous",
+      "tag.current-affairs-and-miscellaneous.current-affairs-india"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"HRD: Census, Health, Hunger\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.hrd-census-health-hunger"
+    ],
+    "[\"prelims-gs1\",\"Modern India\",\"The National Movement in the 1940s\"]": [
+      "tag.modern-india",
+      "tag.modern-india.the-national-movement-in-the-1940s"
+    ],
+    "[\"prelims-gs1\",\"Indian Polity and Governance\",\"Legislature\"]": [
+      "tag.indian-polity-and-governance",
+      "tag.indian-polity-and-governance.legislature"
+    ],
+    "[\"prelims-gs1\",\"Indian Polity and Governance\",\"Local Self Government\"]": [
+      "tag.indian-polity-and-governance",
+      "tag.indian-polity-and-governance.local-self-government"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"Budget Indirect Taxes GST\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.budget-indirect-taxes-gst"
+    ],
+    "[\"prelims-gs1\",\"Science & Tech and Basic Science\",\"Miscellaneous\"]": [
+      "tag.science-tech-and-basic-science",
+      "tag.science-tech-and-basic-science.miscellaneous"
+    ],
+    "[\"prelims-gs1\",\"Indian Geography\",\"Physiography of India\"]": [
+      "tag.indian-geography",
+      "tag.indian-geography.physiography-of-india"
+    ],
+    "[\"prelims-gs1\",\"Modern India\",\"Rise of Indian National Movement: Moderate and Extremists Phase\"]": [
+      "tag.modern-india",
+      "tag.modern-india.rise-of-indian-national-movement-moderate-and-extremists-phase"
+    ],
+    "[\"prelims-gs1\",\"Science & Tech and Basic Science\",\"IT & Communication Technology\"]": [
+      "tag.science-tech-and-basic-science",
+      "tag.science-tech-and-basic-science.it-communication-technology"
+    ],
+    "[\"prelims-gs1\",\"Science & Tech and Basic Science\",\"Biotechnology\"]": [
+      "tag.science-tech-and-basic-science",
+      "tag.science-tech-and-basic-science.biotechnology"
+    ],
+    "[\"prelims-gs1\",\"Science & Tech and Basic Science\",\"Energy\"]": [
+      "tag.science-tech-and-basic-science",
+      "tag.science-tech-and-basic-science.energy"
+    ],
+    "[\"prelims-gs1\",\"Current Affairs and Miscellaneous\",\"GK/Persons in News\"]": [
+      "tag.current-affairs-and-miscellaneous",
+      "tag.current-affairs-and-miscellaneous.gk-persons-in-news"
+    ],
+    "[\"prelims-gs1\",\"Modern India\",\"The Beginning of Gandhian Era\"]": [
+      "tag.modern-india",
+      "tag.modern-india.the-beginning-of-gandhian-era"
+    ],
+    "[\"prelims-gs1\",\"Indian Polity and Governance\",\"Constitutional and Non-constitutional Bodies\"]": [
+      "tag.indian-polity-and-governance",
+      "tag.indian-polity-and-governance.constitutional-and-non-constitutional-bodies"
+    ],
+    "[\"prelims-gs1\",\"International Relations\",\"International Groups and Political Organizations\"]": [
+      "tag.international-relations",
+      "tag.international-relations.international-groups-and-political-organizations"
+    ],
+    "[\"prelims-gs1\",\"World Geography\",\"World Climatic Regions\"]": [
+      "tag.world-geography",
+      "tag.world-geography.world-climatic-regions"
+    ],
+    "[\"prelims-gs1\",\"International Relations\",\"India's Foreign Policy\"]": [
+      "tag.international-relations",
+      "tag.international-relations.india-s-foreign-policy"
+    ],
+    "[\"prelims-gs1\",\"Ancient India\",\"Gupta and Post-Gupta Age\"]": [
+      "tag.ancient-india",
+      "tag.ancient-india.gupta-and-post-gupta-age"
+    ],
+    "[\"prelims-gs1\",\"Modern India\",\"India in the 18th Century\"]": [
+      "tag.modern-india",
+      "tag.modern-india.india-in-the-18th-century"
+    ],
+    "[\"prelims-gs1\",\"Ancient India\",\"Prehistoric Period and Indus Valley Civilisation\"]": [
+      "tag.ancient-india",
+      "tag.ancient-india.prehistoric-period-and-indus-valley-civilisation"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"HRD: Weaker Section, HDI, SDG\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.hrd-weaker-section-hdi-sdg"
+    ],
+    "[\"prelims-gs1\",\"Ancient India\",\"Vedic and Later Vedic Age\"]": [
+      "tag.ancient-india",
+      "tag.ancient-india.vedic-and-later-vedic-age"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"Insurance, Pension, Financial Inclusion\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.insurance-pension-financial-inclusion"
+    ],
+    "[\"prelims-gs1\",\"Ancient India\",\"Mauryan and Post-Mauryan Age\"]": [
+      "tag.ancient-india",
+      "tag.ancient-india.mauryan-and-post-mauryan-age"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"NPA, Bad-Loans, BASEL\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.npa-bad-loans-basel"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"GDP, GNP\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.gdp-gnp"
+    ],
+    "[\"prelims-gs1\",\"Indian Polity and Governance\",\"Executive\"]": [
+      "tag.indian-polity-and-governance",
+      "tag.indian-polity-and-governance.executive"
+    ],
+    "[\"prelims-gs1\",\"Indian Polity and Governance\",\"Judiciary\"]": [
+      "tag.indian-polity-and-governance",
+      "tag.indian-polity-and-governance.judiciary"
+    ],
+    "[\"prelims-gs1\",\"Art & Culture\",\"Performing Arts: Dance, Theatre, and Music\"]": [
+      "tag.art-culture",
+      "tag.art-culture.performing-arts-dance-theatre-and-music"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"NITI, Planning Commission, FYP, Unemployment\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.niti-planning-commission-fyp-unemployment"
+    ],
+    "[\"prelims-gs1\",\"World Geography\",\"Oceanography\"]": [
+      "tag.world-geography",
+      "tag.world-geography.oceanography"
+    ],
+    "[\"prelims-gs1\",\"Environment & Ecology and Disaster Management\",\"Protected Area Network: NP, WS, BR, etc.\"]": [
+      "tag.environment-ecology-and-disaster-management",
+      "tag.environment-ecology-and-disaster-management.protected-area-network-np-ws-br-etc"
+    ],
+    "[\"prelims-gs1\",\"Indian Polity and Governance\",\"Historical Background & Making of Indian Constitution\"]": [
+      "tag.indian-polity-and-governance",
+      "tag.indian-polity-and-governance.historical-background-making-of-indian-constitution"
+    ],
+    "[\"prelims-gs1\",\"World Geography\",\"Human and Economic Geography\"]": [
+      "tag.world-geography",
+      "tag.world-geography.human-and-economic-geography"
+    ],
+    "[\"prelims-gs1\",\"Indian Geography\",\"Indian Map\"]": [
+      "tag.indian-geography",
+      "tag.indian-geography.indian-map"
+    ],
+    "[\"prelims-gs1\",\"Modern India\",\"Indian Renaissance and Reform Movements\"]": [
+      "tag.modern-india",
+      "tag.modern-india.indian-renaissance-and-reform-movements"
+    ],
+    "[\"prelims-gs1\",\"Environment & Ecology and Disaster Management\",\"Agriculture\"]": [
+      "tag.environment-ecology-and-disaster-management",
+      "tag.environment-ecology-and-disaster-management.agriculture"
+    ],
+    "[\"prelims-gs1\",\"Art & Culture\",\"Architecture and Sculpture\"]": [
+      "tag.art-culture",
+      "tag.art-culture.architecture-and-sculpture"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"Infrastructure: Energy\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.infrastructure-energy"
+    ],
+    "[\"prelims-gs1\",\"Art & Culture\",\"Indian Philosophy and Bhakti & Sufi Movements\"]": [
+      "tag.art-culture",
+      "tag.art-culture.indian-philosophy-and-bhakti-sufi-movements"
+    ],
+    "[\"prelims-gs1\",\"Indian Geography\",\"Indian Climate\"]": [
+      "tag.indian-geography",
+      "tag.indian-geography.indian-climate"
+    ],
+    "[\"prelims-gs1\",\"Environment & Ecology and Disaster Management\",\"Environment, Sustainable Development and General Issues\"]": [
+      "tag.environment-ecology-and-disaster-management",
+      "tag.environment-ecology-and-disaster-management.environment-sustainable-development-and-general-issues"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"Sectors - MFG, Services, Ease of Doing Business, IPR, Startup, MSME\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.sectors-mfg-services-ease-of-doing-business-ipr-startup-msme"
+    ],
+    "[\"prelims-gs1\",\"Indian Polity and Governance\",\"Judicial & Quasi-Judicial Bodies\"]": [
+      "tag.indian-polity-and-governance",
+      "tag.indian-polity-and-governance.judicial-quasi-judicial-bodies"
+    ],
+    "[\"prelims-gs1\",\"Art & Culture\",\"Miscellaneous\"]": [
+      "tag.art-culture",
+      "tag.art-culture.miscellaneous"
+    ],
+    "[\"prelims-gs1\",\"Indian Geography\",\"Soils\"]": [
+      "tag.indian-geography",
+      "tag.indian-geography.soils"
+    ],
+    "[\"prelims-gs1\",\"Modern India\",\"Independence to Partition\"]": [
+      "tag.modern-india",
+      "tag.modern-india.independence-to-partition"
+    ],
+    "[\"prelims-gs1\",\"Indian Geography\",\"Mineral and Industries\"]": [
+      "tag.indian-geography",
+      "tag.indian-geography.mineral-and-industries"
+    ],
+    "[\"prelims-gs1\",\"Art & Culture\",\"Visual Arts: Painting, Ceramics, and Drawing\"]": [
+      "tag.art-culture",
+      "tag.art-culture.visual-arts-painting-ceramics-and-drawing"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"HRD: Education and Skill\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.hrd-education-and-skill"
+    ],
+    "[\"prelims-gs1\",\"Art & Culture\",\"Indian Traditions, Festivals, and Calendars\"]": [
+      "tag.art-culture",
+      "tag.art-culture.indian-traditions-festivals-and-calendars"
+    ],
+    "[\"prelims-gs1\",\"International Relations\",\"Places in news (2022)\"]": [
+      "tag.international-relations",
+      "tag.international-relations.places-in-news-2022"
+    ],
+    "[\"prelims-gs1\",\"Medieval India\",\"Provincial Kingdoms in Medieval India\"]": [
+      "tag.medieval-india",
+      "tag.medieval-india.provincial-kingdoms-in-medieval-india"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"Sharemarket, Companies Act\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.sharemarket-companies-act"
+    ],
+    "[\"prelims-gs1\",\"Science & Tech and Basic Science\",\"Defence Technology\"]": [
+      "tag.science-tech-and-basic-science",
+      "tag.science-tech-and-basic-science.defence-technology"
+    ],
+    "[\"prelims-gs1\",\"Science & Tech and Basic Science\",\"Chemistry\"]": [
+      "tag.science-tech-and-basic-science",
+      "tag.science-tech-and-basic-science.chemistry"
+    ],
+    "[\"prelims-gs1\",\"Art & Culture\",\"Literature: Religious and Scientific\"]": [
+      "tag.art-culture",
+      "tag.art-culture.literature-religious-and-scientific"
+    ],
+    "[\"prelims-gs1\",\"Modern India\",\"Phases of Revolutionary Nationalism\"]": [
+      "tag.modern-india",
+      "tag.modern-india.phases-of-revolutionary-nationalism"
+    ],
+    "[\"prelims-gs1\",\"Medieval India\",\"Mughal Empire (1526 AD to 1761 AD)\"]": [
+      "tag.medieval-india",
+      "tag.medieval-india.mughal-empire-1526-ad-to-1761-ad"
+    ],
+    "[\"prelims-gs1\",\"Current Affairs and Miscellaneous\",\"Miscellaneous\"]": [
+      "tag.current-affairs-and-miscellaneous",
+      "tag.current-affairs-and-miscellaneous.miscellaneous"
+    ],
+    "[\"prelims-gs1\",\"Medieval India\",\"Delhi Sultanate (1206 AD to 1526 AD)\"]": [
+      "tag.medieval-india",
+      "tag.medieval-india.delhi-sultanate-1206-ad-to-1526-ad"
+    ],
+    "[\"prelims-gs1\",\"Ancient India\",\"Sangam Age\"]": [
+      "tag.ancient-india",
+      "tag.ancient-india.sangam-age"
+    ],
+    "[\"prelims-gs1\",\"Medieval India\",\"Religious Movement during Medieval Period\"]": [
+      "tag.medieval-india",
+      "tag.medieval-india.religious-movement-during-medieval-period"
+    ],
+    "[\"prelims-gs1\",\"International Relations\",\"India & Its Neighbors\"]": [
+      "tag.international-relations",
+      "tag.international-relations.india-its-neighbors"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"Money: Barter to Bitcoins\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.money-barter-to-bitcoins"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"Infrastructure: Transport, Urban Rural, Communication, Investment, PPP\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.infrastructure-transport-urban-rural-communication-investment-ppp"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"Finance Commission, Black Money, Subsidies\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.finance-commission-black-money-subsidies"
+    ],
+    "[\"prelims-gs1\",\"Indian Economy\",\"MicroEconomics\"]": [
+      "tag.indian-economy",
+      "tag.indian-economy.microeconomics"
+    ],
+    "[\"prelims-gs1\",\"Modern India\",\"Development of Press, Education, and Civil Services\"]": [
+      "tag.modern-india",
+      "tag.modern-india.development-of-press-education-and-civil-services"
+    ],
+    "[\"prelims-gs1\",\"Indian Polity and Governance\",\"Governance\"]": [
+      "tag.indian-polity-and-governance",
+      "tag.indian-polity-and-governance.governance"
+    ],
+    "[\"prelims-gs1\",\"World Geography\",\"Mineral and Industries\"]": [
+      "tag.world-geography",
+      "tag.world-geography.mineral-and-industries"
+    ],
+    "[\"prelims-csat\",\"Reading Comprehension\",\"\"]": [
+      "tag.reading-comprehension",
+      "tag.reading-comprehension"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Time and Distance\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.time-and-distance"
+    ],
+    "[\"prelims-csat\",\"Logical Reasoning\",\"Deductive Reasoning\"]": [
+      "tag.logical-reasoning",
+      "tag.logical-reasoning.deductive-reasoning"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"SETS\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.sets"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Geometry and Diagrams\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.geometry-and-diagrams"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Data Interpretation\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.data-interpretation"
+    ],
+    "[\"prelims-csat\",\"Logical Reasoning\",\"Syllogism and Logical Deduction\"]": [
+      "tag.logical-reasoning",
+      "tag.logical-reasoning.syllogism-and-logical-deduction"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Percentage and Ratio\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.percentage-and-ratio"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Sequence and Series\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.sequence-and-series"
+    ],
+    "[\"prelims-csat\",\"Reading Comprehension\",\"Multiple Correlations Puzzles\"]": [
+      "tag.reading-comprehension",
+      "tag.reading-comprehension.multiple-correlations-puzzles"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Linear Equation\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.linear-equation"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Averages\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.averages"
+    ],
+    "[\"prelims-csat\",\"Logical Reasoning\",\"Ranking Puzzles\"]": [
+      "tag.logical-reasoning",
+      "tag.logical-reasoning.ranking-puzzles"
+    ],
+    "[\"prelims-csat\",\"Logical Reasoning\",\"Directions\"]": [
+      "tag.logical-reasoning",
+      "tag.logical-reasoning.directions"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Probability\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.probability"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Mixture\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.mixture"
+    ],
+    "[\"prelims-csat\",\"Logical Reasoning\",\"Sitting Arrangement\"]": [
+      "tag.logical-reasoning",
+      "tag.logical-reasoning.sitting-arrangement"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"LCM HCF\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.lcm-hcf"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Work and Time\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.work-and-time"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Calendar\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.calendar"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Clock\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.clock"
+    ],
+    "[\"prelims-csat\",\"Logical Reasoning\",\"Inequalities\"]": [
+      "tag.logical-reasoning",
+      "tag.logical-reasoning.inequalities"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Numbers\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.numbers"
+    ],
+    "[\"prelims-csat\",\"Logical Reasoning\",\"Coding Decoding\"]": [
+      "tag.logical-reasoning",
+      "tag.logical-reasoning.coding-decoding"
+    ],
+    "[\"prelims-csat\",\"Logical Reasoning\",\"Data Sufficiency\"]": [
+      "tag.logical-reasoning",
+      "tag.logical-reasoning.data-sufficiency"
+    ],
+    "[\"prelims-csat\",\"Logical Reasoning\",\"Relationship Puzzles\"]": [
+      "tag.logical-reasoning",
+      "tag.logical-reasoning.relationship-puzzles"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Simple Interest Compound Interest\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.simple-interest-compound-interest"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Boat and Stream\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.boat-and-stream"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Inequalities\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.inequalities"
+    ],
+    "[\"prelims-csat\",\"Logical Reasoning\",\"Sequence and Series\"]": [
+      "tag.logical-reasoning",
+      "tag.logical-reasoning.sequence-and-series"
+    ],
+    "[\"prelims-csat\",\"Logical Reasoning\",\"Linear Equation\"]": [
+      "tag.logical-reasoning",
+      "tag.logical-reasoning.linear-equation"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Units and Measurements\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.units-and-measurements"
+    ],
+    "[\"prelims-csat\",\"Reading Comprehension\",\"Passage Analysis\"]": [
+      "tag.reading-comprehension",
+      "tag.reading-comprehension.passage-analysis"
+    ],
+    "[\"prelims-csat\",\"Logical Reasoning\",\"Numbers\"]": [
+      "tag.logical-reasoning",
+      "tag.logical-reasoning.numbers"
+    ],
+    "[\"prelims-csat\",\"Quantitative Ability\",\"Modulo Arithmetic\"]": [
+      "tag.quantitative-ability",
+      "tag.quantitative-ability.modulo-arithmetic"
+    ]
+  }
 }
