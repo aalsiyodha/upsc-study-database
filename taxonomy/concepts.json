@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "status": "expanded_candidate",
   "nodes": [
     {
@@ -2056,7 +2056,12 @@
       "aliases": [
         "food chain",
         "filter feeder",
-        "without soil"
+        "without soil",
+        "producers",
+        "detritivore",
+        "cycle",
+        "cellulose",
+        "symbio"
       ],
       "level": "microtopic"
     },
@@ -2065,7 +2070,9 @@
       "label": "Carrying capacity & fragile ecosystems",
       "parent_id": "syllabus.env.bio.1",
       "aliases": [
-        "carrying capacity"
+        "carrying capacity",
+        "mountain",
+        "tourism"
       ],
       "level": "microtopic"
     },
@@ -2073,14 +2080,23 @@
       "id": "syllabus.env.bio.1.biodiversity-loss-extinction",
       "label": "Biodiversity loss & extinction",
       "parent_id": "syllabus.env.bio.1",
-      "aliases": [],
+      "aliases": [
+        "extinction",
+        "butterfl",
+        "pollinat"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.env.bio.1.adaptations-animal-behaviour",
       "label": "Adaptations & animal behaviour",
       "parent_id": "syllabus.env.bio.1",
-      "aliases": [],
+      "aliases": [
+        "adaptation",
+        "thorns",
+        "waggle",
+        "metagenomics"
+      ],
       "level": "microtopic"
     },
     {
@@ -2088,7 +2104,21 @@
       "label": "Indian fauna & behaviour",
       "parent_id": "syllabus.env.bio.2",
       "aliases": [
-        "roll up"
+        "roll up",
+        "fauna",
+        "squirrel",
+        "nocturnal",
+        "lions",
+        "cheetah",
+        "gibbon",
+        "falcon",
+        "birds",
+        "turtles",
+        "mahseer",
+        "dolphin",
+        "tarantula",
+        "insects",
+        "marsupial"
       ],
       "level": "microtopic"
     },
@@ -2096,21 +2126,32 @@
       "id": "syllabus.env.bio.2.wildlife-protection-act-schedules",
       "label": "Wildlife Protection Act & schedules",
       "parent_id": "syllabus.env.bio.2",
-      "aliases": [],
+      "aliases": [
+        "schedule",
+        "hunting",
+        "hunted"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.env.bio.2.iucn-traffic-invasive-species",
       "label": "IUCN, TRAFFIC & invasive species",
       "parent_id": "syllabus.env.bio.2",
-      "aliases": [],
+      "aliases": [
+        "traffic",
+        "invasive",
+        "specialist"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.env.bio.2.plants-flora",
       "label": "Plants & flora",
       "parent_id": "syllabus.env.bio.2",
-      "aliases": [],
+      "aliases": [
+        "nettle",
+        "orchid"
+      ],
       "level": "microtopic"
     },
     {
@@ -2121,7 +2162,15 @@
         "national park",
         "valley of flowers",
         "cauvery basin",
-        "link between"
+        "link between",
+        "tiger",
+        "sanctuary",
+        "reserve",
+        "kanha",
+        "pakhui",
+        "m-stripes",
+        "madhav",
+        "habitat"
       ],
       "level": "microtopic"
     },
@@ -2129,14 +2178,20 @@
       "id": "syllabus.env.bio.3.wetlands-ramsar",
       "label": "Wetlands & Ramsar",
       "parent_id": "syllabus.env.bio.3",
-      "aliases": [],
+      "aliases": [
+        "wetland",
+        "ramsar"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.env.bio.3.mangroves-coral-reefs",
       "label": "Mangroves & coral reefs",
       "parent_id": "syllabus.env.bio.3",
-      "aliases": [],
+      "aliases": [
+        "mangrove",
+        "coral"
+      ],
       "level": "microtopic"
     },
     {
@@ -2147,7 +2202,9 @@
         "biodiversity framework",
         "biodiversity management",
         "nature restoration",
-        "community reserve"
+        "community reserve",
+        "nagoya",
+        "kunming"
       ],
       "level": "microtopic"
     },
@@ -2155,7 +2212,10 @@
       "id": "syllabus.env.bio.3.forests-conservation-vs-development",
       "label": "Forests & conservation vs development",
       "parent_id": "syllabus.env.bio.3",
-      "aliases": [],
+      "aliases": [
+        "homeless",
+        "vegetation"
+      ],
       "level": "microtopic"
     },
     {
@@ -2166,7 +2226,12 @@
         "global warming",
         "carbon fertil",
         "social cost",
-        "data centre"
+        "data centre",
+        "greenhouse",
+        "emission",
+        "methane",
+        "peatland",
+        "cement"
       ],
       "level": "microtopic"
     },
@@ -2176,7 +2241,12 @@
       "parent_id": "syllabus.env.cc.1",
       "aliases": [
         "sea level",
-        "food security"
+        "food security",
+        "himalayan",
+        "coastal",
+        "island",
+        "wet-bulb",
+        "coral"
       ],
       "level": "microtopic"
     },
@@ -2186,7 +2256,12 @@
       "parent_id": "syllabus.env.cc.1",
       "aliases": [
         "air capture",
-        "blue carbon"
+        "blue carbon",
+        "sequestration",
+        "capture",
+        "geoengineering",
+        "cirrus",
+        "weathering"
       ],
       "level": "microtopic"
     },
@@ -2194,7 +2269,13 @@
       "id": "syllabus.env.cc.1.adaptation-resilience",
       "label": "Adaptation & resilience",
       "parent_id": "syllabus.env.cc.1",
-      "aliases": [],
+      "aliases": [
+        "adaptation",
+        "resilience",
+        "climate-smart",
+        "nirantar",
+        "mangrove"
+      ],
       "level": "microtopic"
     },
     {
@@ -2202,7 +2283,11 @@
       "label": "UNFCCC, Paris & COPs",
       "parent_id": "syllabus.env.cc.2",
       "aliases": [
-        "article 6"
+        "article 6",
+        "paris",
+        "kyoto",
+        "unfccc",
+        "declaration"
       ],
       "level": "microtopic"
     },
@@ -2211,7 +2296,9 @@
       "label": "India's climate commitments",
       "parent_id": "syllabus.env.cc.2",
       "aliases": [
-        "green grid"
+        "green grid",
+        "lt-leds",
+        "commitment"
       ],
       "level": "microtopic"
     },
@@ -2222,7 +2309,8 @@
       "aliases": [
         "carbon market",
         "plan vivo",
-        "carbon metric"
+        "carbon metric",
+        "finance"
       ],
       "level": "microtopic"
     },
@@ -2231,7 +2319,12 @@
       "label": "Global climate alliances & initiatives",
       "parent_id": "syllabus.env.cc.2",
       "aliases": [
-        "100 million"
+        "100 million",
+        "alliance",
+        "coalition",
+        "partnership",
+        "initiative",
+        "momentum"
       ],
       "level": "microtopic"
     },
@@ -2241,7 +2334,12 @@
       "parent_id": "syllabus.env.pol.1",
       "aliases": [
         "crop residue",
-        "cloud seeding"
+        "cloud seeding",
+        "delhi",
+        "sulphur",
+        "gases",
+        "magnetite",
+        "hydrofluorocarbon"
       ],
       "level": "microtopic"
     },
@@ -2251,7 +2349,9 @@
       "parent_id": "syllabus.env.pol.1",
       "aliases": [
         "oil pollution",
-        "oxygen demand"
+        "oxygen demand",
+        "ganga",
+        "gange"
       ],
       "level": "microtopic"
     },
@@ -2260,7 +2360,12 @@
       "label": "Toxic chemicals & industrial pollution",
       "parent_id": "syllabus.env.pol.1",
       "aliases": [
-        "coal ash"
+        "coal ash",
+        "mercury",
+        "pesticide",
+        "copper",
+        "furnace",
+        "bioremediation"
       ],
       "level": "microtopic"
     },
@@ -2269,7 +2374,9 @@
       "label": "Solid waste management",
       "parent_id": "syllabus.env.pol.2",
       "aliases": [
-        "solid waste"
+        "solid waste",
+        "waste-to-energy",
+        "pyrolysis"
       ],
       "level": "microtopic"
     },
@@ -2278,7 +2385,10 @@
       "label": "E-waste & plastics",
       "parent_id": "syllabus.env.pol.2",
       "aliases": [
-        "chewing gum"
+        "chewing gum",
+        "e-waste",
+        "electronics",
+        "plastic"
       ],
       "level": "microtopic"
     },
@@ -2287,7 +2397,8 @@
       "label": "Circular economy & reuse",
       "parent_id": "syllabus.env.pol.2",
       "aliases": [
-        "fly ash"
+        "fly ash",
+        "circular"
       ],
       "level": "microtopic"
     },
@@ -2296,7 +2407,9 @@
       "label": "EIA & environmental clearance",
       "parent_id": "syllabus.env.pol.3",
       "aliases": [
-        "river linking"
+        "river linking",
+        "clearance",
+        "rehabilitation"
       ],
       "level": "microtopic"
     },
@@ -2306,7 +2419,9 @@
       "parent_id": "syllabus.env.pol.3",
       "aliases": [
         "pollution control",
-        "forest act"
+        "forest act",
+        "tribunal",
+        "constitutionalisation"
       ],
       "level": "microtopic"
     },
@@ -2315,7 +2430,8 @@
       "label": "Civil society & environmental governance",
       "parent_id": "syllabus.env.pol.3",
       "aliases": [
-        "pressure groups"
+        "pressure groups",
+        "activists"
       ],
       "level": "microtopic"
     },
@@ -2323,21 +2439,32 @@
       "id": "syllabus.env.pol.4.land-degradation-desertification",
       "label": "Land degradation & desertification",
       "parent_id": "syllabus.env.pol.4",
-      "aliases": [],
+      "aliases": [
+        "desertification",
+        "degradation",
+        "aeolian",
+        "land-use"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.env.pol.4.mining-sand-mining-impacts",
       "label": "Mining & sand mining impacts",
       "parent_id": "syllabus.env.pol.4",
-      "aliases": [],
+      "aliases": [
+        "mining"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.env.pol.4.coastal-erosion-aquifers",
       "label": "Coastal erosion & aquifers",
       "parent_id": "syllabus.env.pol.4",
-      "aliases": [],
+      "aliases": [
+        "coastal",
+        "seawater",
+        "erosion"
+      ],
       "level": "microtopic"
     },
     {
@@ -2345,7 +2472,10 @@
       "label": "Forest cover & afforestation",
       "parent_id": "syllabus.env.pol.4",
       "aliases": [
-        "forest cover"
+        "forest cover",
+        "afforestation",
+        "campa",
+        "rubber"
       ],
       "level": "microtopic"
     },
@@ -2354,7 +2484,8 @@
       "label": "Development vs environment",
       "parent_id": "syllabus.env.pol.4",
       "aliases": [
-        "sustainable growth"
+        "sustainable growth",
+        "reclaim"
       ],
       "level": "microtopic"
     },
@@ -2362,14 +2493,21 @@
       "id": "syllabus.env.dm.1.disaster-management-framework-ndma-sendai",
       "label": "Disaster management framework (NDMA, Sendai)",
       "parent_id": "syllabus.env.dm.1",
-      "aliases": [],
+      "aliases": [
+        "sendai",
+        "framework",
+        "resilience"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.env.dm.1.vulnerability-risk-assessment",
       "label": "Vulnerability & risk assessment",
       "parent_id": "syllabus.env.dm.1",
-      "aliases": [],
+      "aliases": [
+        "vulnerab",
+        "hazard"
+      ],
       "level": "microtopic"
     },
     {
@@ -2383,28 +2521,41 @@
       "id": "syllabus.env.dm.1.early-warning-preparedness",
       "label": "Early warning & preparedness",
       "parent_id": "syllabus.env.dm.1",
-      "aliases": [],
+      "aliases": [
+        "warning",
+        "preparedness",
+        "coastline"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.env.dm.2.floods-urban-flooding",
       "label": "Floods & urban flooding",
       "parent_id": "syllabus.env.dm.2",
-      "aliases": [],
+      "aliases": [
+        "flood"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.env.dm.2.landslides-cloudbursts",
       "label": "Landslides & cloudbursts",
       "parent_id": "syllabus.env.dm.2",
-      "aliases": [],
+      "aliases": [
+        "landslide",
+        "cloudburst",
+        "zonation"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.env.dm.2.earthquakes-tsunamis",
       "label": "Earthquakes & tsunamis",
       "parent_id": "syllabus.env.dm.2",
-      "aliases": [],
+      "aliases": [
+        "earthquake",
+        "tsunami"
+      ],
       "level": "microtopic"
     },
     {
@@ -2421,7 +2572,8 @@
       "label": "Light, optics & electronics",
       "parent_id": "syllabus.st.gen.1",
       "aliases": [
-        "blue led"
+        "blue led",
+        "display"
       ],
       "level": "microtopic"
     },
@@ -2431,7 +2583,8 @@
       "parent_id": "syllabus.st.gen.1",
       "aliases": [
         "pressure cooker",
-        "black box"
+        "black box",
+        "accelerometer"
       ],
       "level": "microtopic"
     },
@@ -2441,7 +2594,10 @@
       "parent_id": "syllabus.st.gen.1",
       "aliases": [
         "event horizon",
-        "neutron star"
+        "neutron star",
+        "relativity",
+        "gravitational",
+        "nobel"
       ],
       "level": "microtopic"
     },
@@ -2450,7 +2606,13 @@
       "label": "Chemicals in daily life",
       "parent_id": "syllabus.st.gen.2",
       "aliases": [
-        "soft drink"
+        "soft drink",
+        "lipstick",
+        "triclosan",
+        "bisphenol",
+        "plastic",
+        "hydrogel",
+        "solvent"
       ],
       "level": "microtopic"
     },
@@ -2461,7 +2623,9 @@
       "aliases": [
         "carbon fibre",
         "rare earth",
-        "cloud seeding"
+        "cloud seeding",
+        "cathode",
+        "gasification"
       ],
       "level": "microtopic"
     },
@@ -2469,7 +2633,9 @@
       "id": "syllabus.st.gen.2.water-chemistry-purification",
       "label": "Water chemistry & purification",
       "parent_id": "syllabus.st.gen.2",
-      "aliases": [],
+      "aliases": [
+        "freshwater"
+      ],
       "level": "microtopic"
     },
     {
@@ -2477,7 +2643,12 @@
       "label": "Human body & diseases",
       "parent_id": "syllabus.st.gen.3",
       "aliases": [
-        "nitric oxide"
+        "nitric oxide",
+        "disease",
+        "hepatitis",
+        "vaccine",
+        "resistance",
+        "repellent"
       ],
       "level": "microtopic"
     },
@@ -2485,28 +2656,44 @@
       "id": "syllabus.st.gen.3.microbiology",
       "label": "Microbiology",
       "parent_id": "syllabus.st.gen.3",
-      "aliases": [],
+      "aliases": [
+        "microorganism",
+        "virus",
+        "bacteri",
+        "mushroom",
+        "cultured"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.st.gen.3.cell-biology-plant-biology",
       "label": "Cell biology & plant biology",
       "parent_id": "syllabus.st.gen.3",
-      "aliases": [],
+      "aliases": [
+        "cellulose"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.st.dev.1.innovation-ecosystem",
       "label": "Innovation ecosystem",
       "parent_id": "syllabus.st.dev.1",
-      "aliases": [],
+      "aliases": [
+        "innovation",
+        "hackathon"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.st.dev.1.indian-scientists-indigenous-tech",
       "label": "Indian scientists & indigenous tech",
       "parent_id": "syllabus.st.dev.1",
-      "aliases": [],
+      "aliases": [
+        "visvesvaraya",
+        "swaminathan",
+        "microprocessor",
+        "dhruv"
+      ],
       "level": "microtopic"
     },
     {
@@ -2514,7 +2701,13 @@
       "label": "Missiles, air defence & aircraft",
       "parent_id": "syllabus.st.dev.2",
       "aliases": [
-        "air defence"
+        "air defence",
+        "missile",
+        "s-400",
+        "thaad",
+        "sudarshan",
+        "aircraft",
+        "stealth"
       ],
       "level": "microtopic"
     },
@@ -2523,7 +2716,9 @@
       "label": "Drones & military technology",
       "parent_id": "syllabus.st.dev.2",
       "aliases": [
-        "defence hardware"
+        "defence hardware",
+        "drone",
+        "explosive"
       ],
       "level": "microtopic"
     },
@@ -2531,7 +2726,13 @@
       "id": "syllabus.st.dev.2.nuclear-technology-policy",
       "label": "Nuclear technology & policy",
       "parent_id": "syllabus.st.dev.2",
-      "aliases": [],
+      "aliases": [
+        "nuclear",
+        "breeder",
+        "uranium",
+        "fusion",
+        "kalpakkam"
+      ],
       "level": "microtopic"
     },
     {
@@ -2540,7 +2741,13 @@
       "parent_id": "syllabus.st.adv.1",
       "aliases": [
         "space station",
-        "space science"
+        "space science",
+        "chandrayaan",
+        "gaganyaan",
+        "manned",
+        "spadex",
+        "axiom",
+        "drishti"
       ],
       "level": "microtopic"
     },
@@ -2549,7 +2756,11 @@
       "label": "Satellites, navigation & launch vehicles",
       "parent_id": "syllabus.st.adv.1",
       "aliases": [
-        "remote sensing"
+        "remote sensing",
+        "irnss",
+        "navigation",
+        "gagan",
+        "satellite"
       ],
       "level": "microtopic"
     },
@@ -2557,14 +2768,20 @@
       "id": "syllabus.st.adv.1.space-science-astronomy-missions",
       "label": "Space science & astronomy missions",
       "parent_id": "syllabus.st.adv.1",
-      "aliases": [],
+      "aliases": [
+        "telescope",
+        "asteroid",
+        "gravitational"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.st.adv.1.space-policy-private-sector",
       "label": "Space policy & private sector",
       "parent_id": "syllabus.st.adv.1",
-      "aliases": [],
+      "aliases": [
+        "in-space"
+      ],
       "level": "microtopic"
     },
     {
@@ -2573,7 +2790,9 @@
       "parent_id": "syllabus.st.adv.2",
       "aliases": [
         "artificial intelligence",
-        "language model"
+        "language model",
+        "agentic",
+        "predictive"
       ],
       "level": "microtopic"
     },
@@ -2581,7 +2800,11 @@
       "id": "syllabus.st.adv.2.quantum-computing-semiconductors",
       "label": "Quantum computing & semiconductors",
       "parent_id": "syllabus.st.adv.2",
-      "aliases": [],
+      "aliases": [
+        "quantum",
+        "majorana",
+        "semiconductor"
+      ],
       "level": "microtopic"
     },
     {
@@ -2590,7 +2813,10 @@
       "parent_id": "syllabus.st.adv.2",
       "aliases": [
         "internet of things",
-        "digital signature"
+        "digital signature",
+        "blockchain",
+        "augmented",
+        "wearable"
       ],
       "level": "microtopic"
     },
@@ -2599,7 +2825,9 @@
       "label": "Data protection & cloud",
       "parent_id": "syllabus.st.adv.2",
       "aliases": [
-        "data protection"
+        "data protection",
+        "cloud",
+        "aadhaar"
       ],
       "level": "microtopic"
     },
@@ -2615,7 +2843,9 @@
       "label": "Robotics, drones & 3D printing",
       "parent_id": "syllabus.st.adv.3",
       "aliases": [
-        "3d printing"
+        "3d printing",
+        "robot",
+        "drone"
       ],
       "level": "microtopic"
     },
@@ -2625,7 +2855,13 @@
       "parent_id": "syllabus.st.adv.4",
       "aliases": [
         "rna interference",
-        "synthetic biology"
+        "synthetic biology",
+        "genome",
+        "crispr",
+        "bollgard",
+        "mustard",
+        "germline",
+        "microsatellite"
       ],
       "level": "microtopic"
     },
@@ -2634,7 +2870,14 @@
       "label": "Vaccines & health biotech",
       "parent_id": "syllabus.st.adv.4",
       "aliases": [
-        "stem cell"
+        "stem cell",
+        "vaccine",
+        "antibod",
+        "mitochondrial",
+        "wolbachia",
+        "pronuclear",
+        "cloning",
+        "clinical"
       ],
       "level": "microtopic"
     },
@@ -2644,7 +2887,9 @@
       "parent_id": "syllabus.st.adv.4",
       "aliases": [
         "energy independence",
-        "applied biotechnology"
+        "applied biotechnology",
+        "perishable",
+        "microorganisms"
       ],
       "level": "microtopic"
     },
@@ -2652,7 +2897,9 @@
       "id": "syllabus.st.adv.5.patents-traditional-knowledge",
       "label": "Patents & traditional knowledge",
       "parent_id": "syllabus.st.adv.5",
-      "aliases": [],
+      "aliases": [
+        "patent"
+      ],
       "level": "microtopic"
     },
     {
@@ -2660,7 +2907,8 @@
       "label": "IPR policy, GI & TRIPS",
       "parent_id": "syllabus.st.adv.5",
       "aliases": [
-        "geographical indications"
+        "geographical indications",
+        "trips"
       ],
       "level": "microtopic"
     },
@@ -2668,21 +2916,32 @@
       "id": "syllabus.sec.ext.1.causes-of-lwe-development-deficit",
       "label": "Causes of LWE: development deficit",
       "parent_id": "syllabus.sec.ext.1",
-      "aliases": [],
+      "aliases": [
+        "displacing",
+        "naxalism"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.sec.ext.1.government-strategy-against-lwe",
       "label": "Government strategy against LWE",
       "parent_id": "syllabus.sec.ext.1",
-      "aliases": [],
+      "aliases": [
+        "strategy",
+        "eliminated",
+        "rohit"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.sec.act.1.terrorism-nature-causes",
       "label": "Terrorism: nature & causes",
       "parent_id": "syllabus.sec.act.1",
-      "aliases": [],
+      "aliases": [
+        "terrorism",
+        "complexity",
+        "manifestation"
+      ],
       "level": "microtopic"
     },
     {
@@ -2691,7 +2950,8 @@
       "parent_id": "syllabus.sec.act.1",
       "aliases": [
         "hot pursuit",
-        "counter terrorism"
+        "counter terrorism",
+        "surgical"
       ],
       "level": "microtopic"
     },
@@ -2700,7 +2960,8 @@
       "label": "External state & non-state actors",
       "parent_id": "syllabus.sec.act.1",
       "aliases": [
-        "external state"
+        "external state",
+        "non-state"
       ],
       "level": "microtopic"
     },
@@ -2709,7 +2970,9 @@
       "label": "North-East insurgency",
       "parent_id": "syllabus.sec.act.2",
       "aliases": [
-        "peace accords"
+        "peace accords",
+        "north-east",
+        "afspa"
       ],
       "level": "microtopic"
     },
@@ -2717,7 +2980,11 @@
       "id": "syllabus.sec.act.2.jammu-kashmir",
       "label": "Jammu & Kashmir",
       "parent_id": "syllabus.sec.act.2",
-      "aliases": [],
+      "aliases": [
+        "kashmir",
+        "over-ground",
+        "separatism"
+      ],
       "level": "microtopic"
     },
     {
@@ -2726,7 +2993,9 @@
       "parent_id": "syllabus.sec.cyb.1",
       "aliases": [
         "cyber attack",
-        "cross-border cyber"
+        "cross-border cyber",
+        "wannacry",
+        "threats"
       ],
       "level": "microtopic"
     },
@@ -2735,7 +3004,10 @@
       "label": "Cyber security policy & institutions",
       "parent_id": "syllabus.sec.cyb.1",
       "aliases": [
-        "digital armed"
+        "digital armed",
+        "strategy",
+        "cyberdome",
+        "cert-in"
       ],
       "level": "microtopic"
     },
@@ -2744,7 +3016,10 @@
       "label": "Data protection & privacy",
       "parent_id": "syllabus.sec.cyb.1",
       "aliases": [
-        "data protection"
+        "data protection",
+        "localisation",
+        "cloud",
+        "insurance"
       ],
       "level": "microtopic"
     },
@@ -2752,7 +3027,11 @@
       "id": "syllabus.sec.cyb.2.radicalisation-social-media",
       "label": "Radicalisation & social media",
       "parent_id": "syllabus.sec.cyb.2",
-      "aliases": [],
+      "aliases": [
+        "radical",
+        "indoctrination",
+        "recruitment"
+      ],
       "level": "microtopic"
     },
     {
@@ -2762,7 +3041,9 @@
       "aliases": [
         "fake news",
         "it rules",
-        "social media"
+        "social media",
+        "disinformation",
+        "encrypt"
       ],
       "level": "microtopic"
     },
@@ -2773,7 +3054,8 @@
       "aliases": [
         "terror funding",
         "terrorist funding",
-        "no money for terror"
+        "no money for terror",
+        "counterfeit"
       ],
       "level": "microtopic"
     },
@@ -2792,7 +3074,12 @@
       "label": "Land border management",
       "parent_id": "syllabus.sec.bor.1",
       "aliases": [
-        "china and pakistan"
+        "china and pakistan",
+        "border",
+        "myanmar",
+        "infiltration",
+        "refugees",
+        "ladakh"
       ],
       "level": "microtopic"
     },
@@ -2800,14 +3087,22 @@
       "id": "syllabus.sec.bor.1.maritime-coastal-security",
       "label": "Maritime & coastal security",
       "parent_id": "syllabus.sec.bor.1",
-      "aliases": [],
+      "aliases": [
+        "maritime",
+        "coastal",
+        "sagar",
+        "ipmda"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.sec.bor.2.drugs-narco-terrorism",
       "label": "Drugs & narco-terrorism",
       "parent_id": "syllabus.sec.bor.2",
-      "aliases": [],
+      "aliases": [
+        "narco",
+        "narcotics"
+      ],
       "level": "microtopic"
     },
     {
@@ -2824,7 +3119,10 @@
       "label": "Central armed police & intelligence agencies",
       "parent_id": "syllabus.sec.frc.1",
       "aliases": [
-        "bomb disposal"
+        "bomb disposal",
+        "agencies",
+        "intelligence",
+        "interpol"
       ],
       "level": "microtopic"
     },
@@ -2833,7 +3131,9 @@
       "label": "Armed forces structure",
       "parent_id": "syllabus.sec.frc.1",
       "aliases": [
-        "chief of defence"
+        "chief of defence",
+        "corps",
+        "sadbhavana"
       ],
       "level": "microtopic"
     },
@@ -2843,7 +3143,8 @@
       "parent_id": "syllabus.sec.frc.1",
       "aliases": [
         "home guards",
-        "mob violence"
+        "mob violence",
+        "police"
       ],
       "level": "microtopic"
     },
@@ -2853,7 +3154,10 @@
       "parent_id": "syllabus.eth.hi.1",
       "aliases": [
         "seek to promote",
-        "ethics contributes"
+        "ethics contributes",
+        "essence",
+        "dimensions",
+        "well-being"
       ],
       "level": "microtopic"
     },
@@ -2861,7 +3165,12 @@
       "id": "syllabus.eth.hi.1.moral-reasoning-intuition",
       "label": "Moral reasoning & intuition",
       "parent_id": "syllabus.eth.hi.1",
-      "aliases": [],
+      "aliases": [
+        "intuition",
+        "reasoning",
+        "paternalism",
+        "beneficence"
+      ],
       "level": "microtopic"
     },
     {
@@ -2871,7 +3180,8 @@
       "aliases": [
         "environmental ethics",
         "good life",
-        "shared moral"
+        "shared moral",
+        "greed"
       ],
       "level": "microtopic"
     },
@@ -2879,7 +3189,12 @@
       "id": "syllabus.eth.hi.2.human-values-character",
       "label": "Human values & character",
       "parent_id": "syllabus.eth.hi.2",
-      "aliases": [],
+      "aliases": [
+        "wisdom",
+        "ambition",
+        "enclaves",
+        "politics"
+      ],
       "level": "microtopic"
     },
     {
@@ -2887,7 +3202,9 @@
       "label": "Lessons from great leaders & reformers",
       "parent_id": "syllabus.eth.hi.2",
       "aliases": [
-        "guru nanak"
+        "guru nanak",
+        "mahavir",
+        "teachings"
       ],
       "level": "microtopic"
     },
@@ -2895,21 +3212,32 @@
       "id": "syllabus.eth.hi.3.family-parents",
       "label": "Family & parents",
       "parent_id": "syllabus.eth.hi.3",
-      "aliases": [],
+      "aliases": [
+        "family",
+        "father",
+        "mother"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.eth.hi.3.education-teachers",
       "label": "Education & teachers",
       "parent_id": "syllabus.eth.hi.3",
-      "aliases": [],
+      "aliases": [
+        "teacher",
+        "educated"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.eth.att.1.attitude-formation-change",
       "label": "Attitude formation & change",
       "parent_id": "syllabus.eth.att.1",
-      "aliases": [],
+      "aliases": [
+        "attitude",
+        "positive-minded",
+        "altering"
+      ],
       "level": "microtopic"
     },
     {
@@ -2917,7 +3245,9 @@
       "label": "Persuasion & social influence",
       "parent_id": "syllabus.eth.att.1",
       "aliases": [
-        "social influence"
+        "social influence",
+        "persuasion",
+        "swachh"
       ],
       "level": "microtopic"
     },
@@ -2925,21 +3255,33 @@
       "id": "syllabus.eth.att.1.bureaucratic-vs-democratic-attitude",
       "label": "Bureaucratic vs democratic attitude",
       "parent_id": "syllabus.eth.att.1",
-      "aliases": [],
+      "aliases": [
+        "bureaucratic",
+        "democratic"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.eth.apt.1.integrity-incorruptibility",
       "label": "Integrity & incorruptibility",
       "parent_id": "syllabus.eth.apt.1",
-      "aliases": [],
+      "aliases": [
+        "integrity",
+        "compromised",
+        "trustworthiness",
+        "fortitude"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.eth.apt.1.impartiality-non-partisanship",
       "label": "Impartiality & non-partisanship",
       "parent_id": "syllabus.eth.apt.1",
-      "aliases": [],
+      "aliases": [
+        "impartial",
+        "non-partisan",
+        "fairness"
+      ],
       "level": "microtopic"
     },
     {
@@ -2949,7 +3291,11 @@
       "aliases": [
         "spirit of service",
         "form over substance",
-        "values for"
+        "values for",
+        "devotion",
+        "dedication",
+        "enabler",
+        "traits"
       ],
       "level": "microtopic"
     },
@@ -2957,14 +3303,19 @@
       "id": "syllabus.eth.apt.2.empathy-compassion",
       "label": "Empathy & compassion",
       "parent_id": "syllabus.eth.apt.2",
-      "aliases": [],
+      "aliases": [
+        "empathy",
+        "compassion"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.eth.apt.2.tolerance",
       "label": "Tolerance",
       "parent_id": "syllabus.eth.apt.2",
-      "aliases": [],
+      "aliases": [
+        "tolerance"
+      ],
       "level": "microtopic"
     },
     {
@@ -2982,7 +3333,13 @@
       "id": "syllabus.eth.ei.1.managing-anger-stress-hatred",
       "label": "Managing anger, stress & hatred",
       "parent_id": "syllabus.eth.ei.1",
-      "aliases": [],
+      "aliases": [
+        "anger",
+        "hatred",
+        "stress",
+        "harass",
+        "toxic"
+      ],
       "level": "microtopic"
     },
     {
@@ -2991,7 +3348,18 @@
       "parent_id": "syllabus.eth.thk.1",
       "aliases": [
         "guru nanak",
-        "seven sins"
+        "seven sins",
+        "gandhi",
+        "vivekananda",
+        "kautilya",
+        "kalam",
+        "tagore",
+        "patel",
+        "nehru",
+        "thiruvalluvar",
+        "ambedkar",
+        "trusteeship",
+        "mahavir"
       ],
       "level": "microtopic"
     },
@@ -3001,7 +3369,12 @@
       "parent_id": "syllabus.eth.thk.1",
       "aliases": [
         "william james",
-        "potter stewart"
+        "potter stewart",
+        "socrates",
+        "rawls",
+        "weber",
+        "shakespeare",
+        "napoleon"
       ],
       "level": "microtopic"
     },
@@ -3011,7 +3384,9 @@
       "parent_id": "syllabus.eth.thk.1",
       "aliases": [
         "dalai lama",
-        "afraid of the dark"
+        "afraid of the dark",
+        "forgive",
+        "interdependence"
       ],
       "level": "microtopic"
     },
@@ -3021,7 +3396,11 @@
       "parent_id": "syllabus.eth.pa.1",
       "aliases": [
         "just and unjust",
-        "remote schools"
+        "remote schools",
+        "dilemma",
+        "conscience",
+        "untested",
+        "displace"
       ],
       "level": "microtopic"
     },
@@ -3030,7 +3409,9 @@
       "label": "Law, rules & ethics",
       "parent_id": "syllabus.eth.pa.1",
       "aliases": [
-        "law and ethics"
+        "law and ethics",
+        "compliance",
+        "weber"
       ],
       "level": "microtopic"
     },
@@ -3040,7 +3421,8 @@
       "parent_id": "syllabus.eth.pa.1",
       "aliases": [
         "conflict of interest",
-        "undue influence"
+        "undue influence",
+        "coercion"
       ],
       "level": "microtopic"
     },
@@ -3051,7 +3433,8 @@
       "aliases": [
         "digital technology",
         "social media",
-        "online methods"
+        "online methods",
+        "innovativeness"
       ],
       "level": "microtopic"
     },
@@ -3061,7 +3444,10 @@
       "parent_id": "syllabus.eth.pa.2",
       "aliases": [
         "social audit",
-        "social capital"
+        "social capital",
+        "governance",
+        "accountab",
+        "welfare"
       ],
       "level": "microtopic"
     },
@@ -3071,7 +3457,8 @@
       "parent_id": "syllabus.eth.pa.2",
       "aliases": [
         "constitutional morality",
-        "civil disobedience"
+        "civil disobedience",
+        "nyaya"
       ],
       "level": "microtopic"
     },
@@ -3080,7 +3467,9 @@
       "label": "Organisational ethics",
       "parent_id": "syllabus.eth.pa.2",
       "aliases": [
-        "form over substance"
+        "form over substance",
+        "discipline",
+        "wisdom"
       ],
       "level": "microtopic"
     },
@@ -3089,7 +3478,8 @@
       "label": "Corporate governance & CSR",
       "parent_id": "syllabus.eth.pa.3",
       "aliases": [
-        "business responsibility"
+        "business responsibility",
+        "corporate"
       ],
       "level": "microtopic"
     },
@@ -3097,14 +3487,21 @@
       "id": "syllabus.eth.pa.3.ethics-in-international-relations",
       "label": "Ethics in international relations",
       "parent_id": "syllabus.eth.pa.3",
-      "aliases": [],
+      "aliases": [
+        "refugees",
+        "clausewitz",
+        "ukraine",
+        "weapons"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.eth.pa.3.ethics-of-international-aid-funding",
       "label": "Ethics of international aid & funding",
       "parent_id": "syllabus.eth.pa.3",
-      "aliases": [],
+      "aliases": [
+        "funding"
+      ],
       "level": "microtopic"
     },
     {
@@ -3113,7 +3510,8 @@
       "parent_id": "syllabus.eth.prob.1",
       "aliases": [
         "public life",
-        "public servant"
+        "public servant",
+        "probity"
       ],
       "level": "microtopic"
     },
@@ -3134,7 +3532,9 @@
       "label": "Integrity in institutions",
       "parent_id": "syllabus.eth.prob.1",
       "aliases": [
-        "values for"
+        "values for",
+        "ai-generated",
+        "transfer"
       ],
       "level": "microtopic"
     },
@@ -3142,21 +3542,29 @@
       "id": "syllabus.eth.prob.2.corruption-causes-remedies",
       "label": "Corruption: causes & remedies",
       "parent_id": "syllabus.eth.prob.2",
-      "aliases": [],
+      "aliases": [
+        "corruption",
+        "kautilya",
+        "non-performance"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.eth.prob.2.utilisation-of-public-funds",
       "label": "Utilisation of public funds",
       "parent_id": "syllabus.eth.prob.2",
-      "aliases": [],
+      "aliases": [
+        "funds"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.eth.prob.2.whistle-blower-protection",
       "label": "Whistle-blower protection",
       "parent_id": "syllabus.eth.prob.2",
-      "aliases": [],
+      "aliases": [
+        "whistle"
+      ],
       "level": "microtopic"
     },
     {
@@ -3164,7 +3572,8 @@
       "label": "RTI & transparency",
       "parent_id": "syllabus.eth.prob.3",
       "aliases": [
-        "official secrets"
+        "official secrets",
+        "transparency"
       ],
       "level": "microtopic"
     },
@@ -3172,7 +3581,11 @@
       "id": "syllabus.eth.prob.3.citizens-charter-service-delivery",
       "label": "Citizens' charter & service delivery",
       "parent_id": "syllabus.eth.prob.3",
-      "aliases": [],
+      "aliases": [
+        "charter",
+        "efficiency",
+        "effectiveness"
+      ],
       "level": "microtopic"
     },
     {
@@ -3181,7 +3594,8 @@
       "parent_id": "syllabus.eth.prob.3",
       "aliases": [
         "female public servants",
-        "work culture"
+        "work culture",
+        "karmayogi"
       ],
       "level": "microtopic"
     },
@@ -3189,7 +3603,11 @@
       "id": "syllabus.case.1.rules-vs-compassion-in-welfare-delivery",
       "label": "Rules vs compassion in welfare delivery",
       "parent_id": "syllabus.case.1",
-      "aliases": [],
+      "aliases": [
+        "documents",
+        "biometric",
+        "welfare"
+      ],
       "level": "microtopic"
     },
     {
@@ -3197,7 +3615,10 @@
       "label": "Political pressure on officers",
       "parent_id": "syllabus.case.1",
       "aliases": [
-        "withdraw a report"
+        "withdraw a report",
+        "politicis",
+        "inauguration",
+        "chairman"
       ],
       "level": "microtopic"
     },
@@ -3205,7 +3626,12 @@
       "id": "syllabus.case.1.procurement-procedural-integrity",
       "label": "Procurement & procedural integrity",
       "parent_id": "syllabus.case.1",
-      "aliases": [],
+      "aliases": [
+        "purchase",
+        "split",
+        "sanction",
+        "contract"
+      ],
       "level": "microtopic"
     },
     {
@@ -3216,7 +3642,8 @@
         "bona fide",
         "water crisis",
         "ai predictive",
-        "flying squad"
+        "flying squad",
+        "strike"
       ],
       "level": "microtopic"
     },
@@ -3225,7 +3652,10 @@
       "label": "Mafia, crime & official collusion",
       "parent_id": "syllabus.case.2",
       "aliases": [
-        "bribery network"
+        "bribery network",
+        "mafia",
+        "narcotics",
+        "mining"
       ],
       "level": "microtopic"
     },
@@ -3234,7 +3664,9 @@
       "label": "Whistle-blowing & speaking up",
       "parent_id": "syllabus.case.2",
       "aliases": [
-        "toxic waste"
+        "toxic waste",
+        "journalist",
+        "whistle"
       ],
       "level": "microtopic"
     },
@@ -3242,14 +3674,24 @@
       "id": "syllabus.case.2.bribery-vested-interests",
       "label": "Bribery & vested interests",
       "parent_id": "syllabus.case.2",
-      "aliases": [],
+      "aliases": [
+        "bribe",
+        "vested",
+        "gifts",
+        "dormant",
+        "mgnrega",
+        "vaccine"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.case.3.product-safety-consumer-ethics",
       "label": "Product safety & consumer ethics",
       "parent_id": "syllabus.case.3",
-      "aliases": [],
+      "aliases": [
+        "consignment",
+        "vaccine"
+      ],
       "level": "microtopic"
     },
     {
@@ -3257,7 +3699,9 @@
       "label": "Business integrity & competition",
       "parent_id": "syllabus.case.3",
       "aliases": [
-        "bid documents"
+        "bid documents",
+        "eyewitness",
+        "gate-crash"
       ],
       "level": "microtopic"
     },
@@ -3267,7 +3711,8 @@
       "parent_id": "syllabus.case.3",
       "aliases": [
         "hr head",
-        "sexual harassment"
+        "sexual harassment",
+        "worker"
       ],
       "level": "microtopic"
     },
@@ -3275,21 +3720,38 @@
       "id": "syllabus.case.3.corporate-responsibility-to-society-environment",
       "label": "Corporate responsibility to society & environment",
       "parent_id": "syllabus.case.3",
-      "aliases": [],
+      "aliases": [
+        "emissions",
+        "veterinary"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.case.4.disaster-response-rescue",
       "label": "Disaster response & rescue",
       "parent_id": "syllabus.case.4",
-      "aliases": [],
+      "aliases": [
+        "cloudburst",
+        "rescue",
+        "flood",
+        "landslide",
+        "covid",
+        "transfusion"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.case.4.social-conflict-caste-gender",
       "label": "Social conflict, caste & gender",
       "parent_id": "syllabus.case.4",
-      "aliases": [],
+      "aliases": [
+        "caste",
+        "dalit",
+        "girls",
+        "ethnic",
+        "multi-ethnic",
+        "cyber-bullied"
+      ],
       "level": "microtopic"
     },
     {
@@ -3298,7 +3760,10 @@
       "parent_id": "syllabus.case.4",
       "aliases": [
         "building collapses",
-        "waste facility"
+        "waste facility",
+        "displaced",
+        "polluting",
+        "homeless"
       ],
       "level": "microtopic"
     },
@@ -3306,14 +3771,24 @@
       "id": "syllabus.case.4.security-humanitarian-dilemmas",
       "label": "Security & humanitarian dilemmas",
       "parent_id": "syllabus.case.4",
-      "aliases": [],
+      "aliases": [
+        "naxalites",
+        "terrorist",
+        "refugees",
+        "uterus"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.case.5.family-vs-duty",
       "label": "Family vs duty",
       "parent_id": "syllabus.case.5",
-      "aliases": [],
+      "aliases": [
+        "mother",
+        "brother",
+        "relatives",
+        "family"
+      ],
       "level": "microtopic"
     },
     {
@@ -3321,7 +3796,13 @@
       "label": "Personal integrity at work",
       "parent_id": "syllabus.case.5",
       "aliases": [
-        "flying squad"
+        "flying squad",
+        "harass",
+        "colleague",
+        "eyewitness",
+        "consignment",
+        "dormant",
+        "rashika"
       ],
       "level": "microtopic"
     },
@@ -3329,7 +3810,13 @@
       "id": "syllabus.ess.1a.happiness-contentment",
       "label": "Happiness & contentment",
       "parent_id": "syllabus.ess.1a",
-      "aliases": [],
+      "aliases": [
+        "happiness",
+        "grateful",
+        "simplicity",
+        "wantlessness",
+        "tranquil"
+      ],
       "level": "microtopic"
     },
     {
@@ -3337,7 +3824,12 @@
       "label": "Self & inner life",
       "parent_id": "syllabus.ess.1a",
       "aliases": [
-        "good life"
+        "good life",
+        "perception",
+        "ships",
+        "muddy",
+        "journey",
+        "humane"
       ],
       "level": "microtopic"
     },
@@ -3347,7 +3839,9 @@
       "parent_id": "syllabus.ess.1b",
       "aliases": [
         "real is rational",
-        "values are not"
+        "values are not",
+        "truth",
+        "reality"
       ],
       "level": "microtopic"
     },
@@ -3355,7 +3849,17 @@
       "id": "syllabus.ess.1b.thought-creativity-ideas",
       "label": "Thought, creativity & ideas",
       "parent_id": "syllabus.ess.1b",
-      "aliases": [],
+      "aliases": [
+        "thought",
+        "thinking",
+        "creativity",
+        "ideas",
+        "poets",
+        "doubter",
+        "visionary",
+        "smile",
+        "oxymoron"
+      ],
       "level": "microtopic"
     },
     {
@@ -3364,7 +3868,9 @@
       "parent_id": "syllabus.ess.1c",
       "aliases": [
         "ship in harbour",
-        "cost of being wrong"
+        "cost of being wrong",
+        "courage",
+        "wander"
       ],
       "level": "microtopic"
     },
@@ -3372,14 +3878,22 @@
       "id": "syllabus.ess.1c.character-choice",
       "label": "Character & choice",
       "parent_id": "syllabus.ess.1c",
-      "aliases": [],
+      "aliases": [
+        "character",
+        "choice",
+        "adversity",
+        "dreams",
+        "steady"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.ess.1d.change-impermanence",
       "label": "Change & impermanence",
       "parent_id": "syllabus.ess.1d",
-      "aliases": [],
+      "aliases": [
+        "thorn"
+      ],
       "level": "microtopic"
     },
     {
@@ -3387,7 +3901,8 @@
       "label": "Experience & time",
       "parent_id": "syllabus.ess.1d",
       "aliases": [
-        "years teach"
+        "years teach",
+        "lessons"
       ],
       "level": "microtopic"
     },
@@ -3395,14 +3910,25 @@
       "id": "syllabus.ess.2.gender-society",
       "label": "Gender & society",
       "parent_id": "syllabus.ess.2",
-      "aliases": [],
+      "aliases": [
+        "woman",
+        "patriarchy",
+        "girls",
+        "cradle"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.ess.2.morality-social-values",
       "label": "Morality & social values",
       "parent_id": "syllabus.ess.2",
-      "aliases": [],
+      "aliases": [
+        "morality",
+        "individual",
+        "charity",
+        "contentment",
+        "crisis"
+      ],
       "level": "microtopic"
     },
     {
@@ -3420,7 +3946,8 @@
       "parent_id": "syllabus.ess.3",
       "aliases": [
         "hard decisions",
-        "best practices"
+        "best practices",
+        "leader"
       ],
       "level": "microtopic"
     },
@@ -3428,7 +3955,10 @@
       "id": "syllabus.ess.3.democracy-rights-media",
       "label": "Democracy, rights & media",
       "parent_id": "syllabus.ess.3",
-      "aliases": [],
+      "aliases": [
+        "media",
+        "privileges"
+      ],
       "level": "microtopic"
     },
     {
@@ -3445,7 +3975,9 @@
       "label": "Technology & society",
       "parent_id": "syllabus.ess.4",
       "aliases": [
-        "social media"
+        "social media",
+        "artificial",
+        "self-discovery"
       ],
       "level": "microtopic"
     },
@@ -3454,7 +3986,10 @@
       "label": "Growth, poverty & inclusion",
       "parent_id": "syllabus.ess.4",
       "aliases": [
-        "social justice"
+        "social justice",
+        "capitalism",
+        "poverty",
+        "prosperity"
       ],
       "level": "microtopic"
     },
@@ -3462,7 +3997,9 @@
       "id": "syllabus.ess.4.agriculture-livelihoods",
       "label": "Agriculture & livelihoods",
       "parent_id": "syllabus.ess.4",
-      "aliases": [],
+      "aliases": [
+        "farming"
+      ],
       "level": "microtopic"
     },
     {
@@ -3470,7 +4007,8 @@
       "label": "Forests & nature",
       "parent_id": "syllabus.ess.5",
       "aliases": [
-        "natural laws"
+        "natural laws",
+        "nature"
       ],
       "level": "microtopic"
     },
@@ -3485,14 +4023,19 @@
       "id": "syllabus.ess.6.education",
       "label": "Education",
       "parent_id": "syllabus.ess.6",
-      "aliases": [],
+      "aliases": [
+        "classroom",
+        "educated"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.ess.6.history-civilisation",
       "label": "History & civilisation",
       "parent_id": "syllabus.ess.6",
-      "aliases": [],
+      "aliases": [
+        "civilization"
+      ],
       "level": "microtopic"
     },
     {
@@ -3501,7 +4044,8 @@
       "parent_id": "syllabus.ess.6",
       "aliases": [
         "empires of the mind",
-        "health care"
+        "health care",
+        "research"
       ],
       "level": "microtopic"
     },
@@ -3509,7 +4053,11 @@
       "id": "syllabus.ess.7.geopolitics-conflict",
       "label": "Geopolitics & conflict",
       "parent_id": "syllabus.ess.7",
-      "aliases": [],
+      "aliases": [
+        "elephants",
+        "border",
+        "non-alignment"
+      ],
       "level": "microtopic"
     },
     {
@@ -3525,7 +4073,11 @@
       "id": "syllabus.geo.phys.1.earth-s-interior-magnetism",
       "label": "Earth's interior & magnetism",
       "parent_id": "syllabus.geo.phys.1",
-      "aliases": [],
+      "aliases": [
+        "interior",
+        "magnetic",
+        "seismic"
+      ],
       "level": "microtopic"
     },
     {
@@ -3534,7 +4086,9 @@
       "parent_id": "syllabus.geo.phys.1",
       "aliases": [
         "continental drift",
-        "continents and ocean"
+        "continents and ocean",
+        "tectonic",
+        "plate"
       ],
       "level": "microtopic"
     },
@@ -3542,7 +4096,10 @@
       "id": "syllabus.geo.phys.1.rocks-minerals",
       "label": "Rocks & minerals",
       "parent_id": "syllabus.geo.phys.1",
-      "aliases": [],
+      "aliases": [
+        "chalk",
+        "permeab"
+      ],
       "level": "microtopic"
     },
     {
@@ -3550,7 +4107,11 @@
       "label": "Landforms & geomorphic processes",
       "parent_id": "syllabus.geo.phys.1",
       "aliases": [
-        "mountain ranges"
+        "mountain ranges",
+        "aeolian",
+        "landform",
+        "erosion",
+        "weathering"
       ],
       "level": "microtopic"
     },
@@ -3559,7 +4120,10 @@
       "label": "Atmosphere: structure & composition",
       "parent_id": "syllabus.geo.phys.2",
       "aliases": [
-        "water vapour"
+        "water vapour",
+        "troposphere",
+        "composition",
+        "layer"
       ],
       "level": "microtopic"
     },
@@ -3568,7 +4132,12 @@
       "label": "Insolation & heat budget",
       "parent_id": "syllabus.geo.phys.2",
       "aliases": [
-        "temperature contrast"
+        "temperature contrast",
+        "insolation",
+        "infrared",
+        "heated",
+        "radiation",
+        "isotherm"
       ],
       "level": "microtopic"
     },
@@ -3577,7 +4146,11 @@
       "label": "Pressure belts, winds & Coriolis",
       "parent_id": "syllabus.geo.phys.2",
       "aliases": [
-        "jet stream"
+        "jet stream",
+        "coriolis",
+        "chinook",
+        "foehn",
+        "pressure"
       ],
       "level": "microtopic"
     },
@@ -3586,7 +4159,9 @@
       "label": "Air masses, fronts & humidity",
       "parent_id": "syllabus.geo.phys.2",
       "aliases": [
-        "air mass"
+        "air mass",
+        "front",
+        "humidity"
       ],
       "level": "microtopic"
     },
@@ -3618,7 +4193,9 @@
       "parent_id": "syllabus.geo.phys.3",
       "aliases": [
         "ocean mean",
-        "sea surface"
+        "sea surface",
+        "salinity",
+        "temperature"
       ],
       "level": "microtopic"
     },
@@ -3627,7 +4204,9 @@
       "label": "Coral reefs & marine life",
       "parent_id": "syllabus.geo.phys.3",
       "aliases": [
-        "marine life"
+        "marine life",
+        "coral",
+        "fishing"
       ],
       "level": "microtopic"
     },
@@ -3635,7 +4214,10 @@
       "id": "syllabus.geo.phys.3.ocean-relief-tides",
       "label": "Ocean relief & tides",
       "parent_id": "syllabus.geo.phys.3",
-      "aliases": [],
+      "aliases": [
+        "relief",
+        "trench"
+      ],
       "level": "microtopic"
     },
     {
@@ -3652,7 +4234,11 @@
       "label": "Biomes & natural vegetation",
       "parent_id": "syllabus.geo.phys.4",
       "aliases": [
-        "rain forest"
+        "rain forest",
+        "vegetation",
+        "savannah",
+        "biome",
+        "trees"
       ],
       "level": "microtopic"
     },
@@ -3661,7 +4247,8 @@
       "label": "Forest types of India",
       "parent_id": "syllabus.geo.phys.4",
       "aliases": [
-        "forest type"
+        "forest type",
+        "deciduous"
       ],
       "level": "microtopic"
     },
@@ -3672,7 +4259,9 @@
       "aliases": [
         "21 june",
         "time zone",
-        "date line"
+        "date line",
+        "sunlight",
+        "rotation"
       ],
       "level": "microtopic"
     },
@@ -3681,7 +4270,10 @@
       "label": "Solar system & planetary science",
       "parent_id": "syllabus.geo.phys.5",
       "aliases": [
-        "solar flare"
+        "solar flare",
+        "asteroid",
+        "aurora",
+        "planet"
       ],
       "level": "microtopic"
     },
@@ -3689,7 +4281,12 @@
       "id": "syllabus.geo.phys.5.stars-the-universe",
       "label": "Stars & the universe",
       "parent_id": "syllabus.geo.phys.5",
-      "aliases": [],
+      "aliases": [
+        "cepheid",
+        "nebula",
+        "pulsar",
+        "light-year"
+      ],
       "level": "microtopic"
     },
     {
@@ -3697,7 +4294,9 @@
       "label": "Earthquakes: causes & seismic waves",
       "parent_id": "syllabus.geo.haz.1",
       "aliases": [
-        "p waves"
+        "p waves",
+        "earthquake",
+        "seismic"
       ],
       "level": "microtopic"
     },
@@ -3705,28 +4304,40 @@
       "id": "syllabus.geo.haz.1.tsunamis",
       "label": "Tsunamis",
       "parent_id": "syllabus.geo.haz.1",
-      "aliases": [],
+      "aliases": [
+        "tsunami"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.haz.1.earthquake-preparedness-in-india",
       "label": "Earthquake preparedness in India",
       "parent_id": "syllabus.geo.haz.1",
-      "aliases": [],
+      "aliases": [
+        "preparedness",
+        "vulnerab"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.haz.2.volcanism-types-distribution",
       "label": "Volcanism: types & distribution",
       "parent_id": "syllabus.geo.haz.2",
-      "aliases": [],
+      "aliases": [
+        "volcan",
+        "eruption",
+        "barren",
+        "tungurahua"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.haz.2.volcanic-products-impacts",
       "label": "Volcanic products & impacts",
       "parent_id": "syllabus.geo.haz.2",
-      "aliases": [],
+      "aliases": [
+        "products"
+      ],
       "level": "microtopic"
     },
     {
@@ -3734,7 +4345,9 @@
       "label": "Tropical cyclones",
       "parent_id": "syllabus.geo.haz.3",
       "aliases": [
-        "sea surface"
+        "sea surface",
+        "cyclone",
+        "fujiwhara"
       ],
       "level": "microtopic"
     },
@@ -3742,35 +4355,51 @@
       "id": "syllabus.geo.haz.3.cloudbursts-extreme-rainfall",
       "label": "Cloudbursts & extreme rainfall",
       "parent_id": "syllabus.geo.haz.3",
-      "aliases": [],
+      "aliases": [
+        "cloudburst"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.haz.3.tornadoes-heat-extremes",
       "label": "Tornadoes & heat extremes",
       "parent_id": "syllabus.geo.haz.3",
-      "aliases": [],
+      "aliases": [
+        "twister",
+        "tornado",
+        "wet-bulb",
+        "heatwave"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.haz.3.weather-warning-systems",
       "label": "Weather warning systems",
       "parent_id": "syllabus.geo.haz.3",
-      "aliases": [],
+      "aliases": [
+        "warning"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.haz.4.glaciers-ice-caps",
       "label": "Glaciers & ice caps",
       "parent_id": "syllabus.geo.haz.4",
-      "aliases": [],
+      "aliases": [
+        "glacier",
+        "cryosphere",
+        "arctic",
+        "antarctic"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.haz.4.landslides-mountain-hazards",
       "label": "Landslides & mountain hazards",
       "parent_id": "syllabus.geo.haz.4",
-      "aliases": [],
+      "aliases": [
+        "landslide"
+      ],
       "level": "microtopic"
     },
     {
@@ -3778,7 +4407,8 @@
       "label": "Sea level rise & island nations",
       "parent_id": "syllabus.geo.haz.4",
       "aliases": [
-        "sea level"
+        "sea level",
+        "island"
       ],
       "level": "microtopic"
     },
@@ -3806,14 +4436,20 @@
       "id": "syllabus.geo.haz.5.indian-ocean-dipole",
       "label": "Indian Ocean Dipole",
       "parent_id": "syllabus.geo.haz.5",
-      "aliases": [],
+      "aliases": [
+        "dipole"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.ind.1.himalaya-northern-mountains",
       "label": "Himalaya & northern mountains",
       "parent_id": "syllabus.geo.ind.1",
-      "aliases": [],
+      "aliases": [
+        "himalaya",
+        "mountain",
+        "subcontinent"
+      ],
       "level": "microtopic"
     },
     {
@@ -3821,7 +4457,9 @@
       "label": "Peninsular plateau & hill ranges",
       "parent_id": "syllabus.geo.ind.1",
       "aliases": [
-        "deccan trap"
+        "deccan trap",
+        "plateau",
+        "amarkantak"
       ],
       "level": "microtopic"
     },
@@ -3829,21 +4467,40 @@
       "id": "syllabus.geo.ind.1.coasts-islands-marshes",
       "label": "Coasts, islands & marshes",
       "parent_id": "syllabus.geo.ind.1",
-      "aliases": [],
+      "aliases": [
+        "coast",
+        "island",
+        "marsh",
+        "pulicat"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.ind.1.physiography-economic-activity",
       "label": "Physiography & economic activity",
       "parent_id": "syllabus.geo.ind.1",
-      "aliases": [],
+      "aliases": [
+        "non-farm",
+        "physiograph"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.ind.2.himalayan-rivers",
       "label": "Himalayan rivers",
       "parent_id": "syllabus.geo.ind.2",
-      "aliases": [],
+      "aliases": [
+        "ganga",
+        "indus",
+        "brahmaputra",
+        "teesta",
+        "tributar",
+        "glacier",
+        "yamuna",
+        "sutlej",
+        "antecedent",
+        "himalayan"
+      ],
       "level": "microtopic"
     },
     {
@@ -3851,7 +4508,12 @@
       "label": "Peninsular rivers",
       "parent_id": "syllabus.geo.ind.2",
       "aliases": [
-        "eastern ghats"
+        "eastern ghats",
+        "peninsular",
+        "godavari",
+        "cauvery",
+        "pandharpur",
+        "hampi"
       ],
       "level": "microtopic"
     },
@@ -3859,7 +4521,11 @@
       "id": "syllabus.geo.ind.2.lakes-reservoirs",
       "label": "Lakes & reservoirs",
       "parent_id": "syllabus.geo.ind.2",
-      "aliases": [],
+      "aliases": [
+        "saline",
+        "wular",
+        "kolleru"
+      ],
       "level": "microtopic"
     },
     {
@@ -3867,7 +4533,8 @@
       "label": "River basins & settlement",
       "parent_id": "syllabus.geo.ind.2",
       "aliases": [
-        "vedic and modern"
+        "vedic and modern",
+        "basin"
       ],
       "level": "microtopic"
     },
@@ -3876,7 +4543,9 @@
       "label": "Monsoon mechanism",
       "parent_id": "syllabus.geo.ind.3",
       "aliases": [
-        "ocean mean"
+        "ocean mean",
+        "monsoon",
+        "purvaiya"
       ],
       "level": "microtopic"
     },
@@ -3885,7 +4554,8 @@
       "label": "Regional climates of India",
       "parent_id": "syllabus.geo.ind.3",
       "aliases": [
-        "climate of"
+        "climate of",
+        "andaman"
       ],
       "level": "microtopic"
     },
@@ -3895,7 +4565,13 @@
       "parent_id": "syllabus.geo.ind.4",
       "aliases": [
         "north sea",
-        "lake turkana"
+        "lake turkana",
+        "border",
+        "andes",
+        "equator",
+        "mediterranean",
+        "ukraine",
+        "congo"
       ],
       "level": "microtopic"
     },
@@ -3903,21 +4579,37 @@
       "id": "syllabus.geo.ind.4.straits-canals-chokepoints",
       "label": "Straits, canals & chokepoints",
       "parent_id": "syllabus.geo.ind.4",
-      "aliases": [],
+      "aliases": [
+        "strait",
+        "isthmus",
+        "hormuz",
+        "pipeline",
+        "sumed"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.ind.4.india-map-places-states",
       "label": "India map: places & States",
       "parent_id": "syllabus.geo.ind.4",
-      "aliases": [],
+      "aliases": [
+        "states",
+        "kohima",
+        "delhi",
+        "nicobar",
+        "chandipur",
+        "neighbours"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.res.1.fossil-fuels-coal-oil-gas",
       "label": "Fossil fuels: coal, oil & gas",
       "parent_id": "syllabus.geo.res.1",
-      "aliases": [],
+      "aliases": [
+        "petroleum",
+        "offshore"
+      ],
       "level": "microtopic"
     },
     {
@@ -3925,7 +4617,13 @@
       "label": "Metallic & critical minerals",
       "parent_id": "syllabus.geo.res.1",
       "aliases": [
-        "rare earth"
+        "rare earth",
+        "mineral",
+        "cobalt",
+        "lithium",
+        "titanium",
+        "ilmenite",
+        "diamond"
       ],
       "level": "microtopic"
     },
@@ -3934,7 +4632,9 @@
       "label": "Mining law & governance",
       "parent_id": "syllabus.geo.res.1",
       "aliases": [
-        "minor mineral"
+        "minor mineral",
+        "mining",
+        "licence"
       ],
       "level": "microtopic"
     },
@@ -3942,14 +4642,19 @@
       "id": "syllabus.geo.res.1.renewable-energy-resources",
       "label": "Renewable energy resources",
       "parent_id": "syllabus.geo.res.1",
-      "aliases": [],
+      "aliases": [
+        "solar",
+        "renewable"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.res.1.plantation-forest-resources",
       "label": "Plantation & forest resources",
       "parent_id": "syllabus.geo.res.1",
-      "aliases": [],
+      "aliases": [
+        "rubber"
+      ],
       "level": "microtopic"
     },
     {
@@ -3957,7 +4662,12 @@
       "label": "Water scarcity & stress",
       "parent_id": "syllabus.geo.res.2",
       "aliases": [
-        "distribution of water"
+        "distribution of water",
+        "scarcity",
+        "stress",
+        "freshwater",
+        "crisis",
+        "access"
       ],
       "level": "microtopic"
     },
@@ -3966,7 +4676,9 @@
       "label": "Groundwater depletion",
       "parent_id": "syllabus.geo.res.2",
       "aliases": [
-        "seawater intrusion"
+        "seawater intrusion",
+        "groundwater",
+        "aquifer"
       ],
       "level": "microtopic"
     },
@@ -3974,7 +4686,11 @@
       "id": "syllabus.geo.res.2.watershed-water-management",
       "label": "Watershed & water management",
       "parent_id": "syllabus.geo.res.2",
-      "aliases": [],
+      "aliases": [
+        "watershed",
+        "floods",
+        "reservoir"
+      ],
       "level": "microtopic"
     },
     {
@@ -3984,7 +4700,8 @@
       "aliases": [
         "river linking",
         "indus water",
-        "south asia"
+        "south asia",
+        "conflict"
       ],
       "level": "microtopic"
     },
@@ -3992,21 +4709,33 @@
       "id": "syllabus.geo.res.2.water-technology",
       "label": "Water technology",
       "parent_id": "syllabus.geo.res.2",
-      "aliases": [],
+      "aliases": [
+        "technolog",
+        "desalin"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.res.3.industrial-location-factors",
       "label": "Industrial location factors",
       "parent_id": "syllabus.geo.res.3",
-      "aliases": [],
+      "aliases": [
+        "located",
+        "location",
+        "localisation",
+        "refiner"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.res.3.resource-based-regional-industry",
       "label": "Resource-based & regional industry",
       "parent_id": "syllabus.geo.res.3",
-      "aliases": [],
+      "aliases": [
+        "regional",
+        "resource-based",
+        "agro-based"
+      ],
       "level": "microtopic"
     },
     {
@@ -4014,7 +4743,8 @@
       "label": "IT & tertiary sector hubs",
       "parent_id": "syllabus.geo.res.3",
       "aliases": [
-        "it industr"
+        "it industr",
+        "tertiary"
       ],
       "level": "microtopic"
     },
@@ -4022,14 +4752,20 @@
       "id": "syllabus.geo.res.4.population-distribution-density",
       "label": "Population distribution & density",
       "parent_id": "syllabus.geo.res.4",
-      "aliases": [],
+      "aliases": [
+        "density"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.geo.res.4.transport-trade-routes",
       "label": "Transport & trade routes",
       "parent_id": "syllabus.geo.res.4",
-      "aliases": [],
+      "aliases": [
+        "transport",
+        "straits",
+        "waterway"
+      ],
       "level": "microtopic"
     },
     {
@@ -4037,7 +4773,9 @@
       "label": "Land use & planning (GIS)",
       "parent_id": "syllabus.geo.res.4",
       "aliases": [
-        "land use"
+        "land use",
+        "land-use",
+        "planning"
       ],
       "level": "microtopic"
     },
@@ -4046,7 +4784,8 @@
       "label": "Primary activities",
       "parent_id": "syllabus.geo.res.4",
       "aliases": [
-        "primary activ"
+        "primary activ",
+        "non-farm"
       ],
       "level": "microtopic"
     },
@@ -4055,7 +4794,10 @@
       "label": "Caste: continuity & change",
       "parent_id": "syllabus.soc.div.1",
       "aliases": [
-        "caste identity"
+        "caste identity",
+        "fluid",
+        "disappearing",
+        "caste"
       ],
       "level": "microtopic"
     },
@@ -4063,7 +4805,12 @@
       "id": "syllabus.soc.div.1.dalit-assertion-anti-caste-movements",
       "label": "Dalit assertion & anti-caste movements",
       "parent_id": "syllabus.soc.div.1",
-      "aliases": [],
+      "aliases": [
+        "dalit",
+        "untouchab",
+        "harijan",
+        "annihilation"
+      ],
       "level": "microtopic"
     },
     {
@@ -4077,7 +4824,9 @@
       "id": "syllabus.soc.div.1.inter-caste-inter-religious-marriage",
       "label": "Inter-caste & inter-religious marriage",
       "parent_id": "syllabus.soc.div.1",
-      "aliases": [],
+      "aliases": [
+        "marriage"
+      ],
       "level": "microtopic"
     },
     {
@@ -4086,7 +4835,9 @@
       "parent_id": "syllabus.soc.div.2",
       "aliases": [
         "sex ratio",
-        "single category"
+        "single category",
+        "tribal",
+        "knowledge"
       ],
       "level": "microtopic"
     },
@@ -4095,7 +4846,10 @@
       "label": "Constitutional safeguards: Fifth/Sixth Schedule",
       "parent_id": "syllabus.soc.div.2",
       "aliases": [
-        "scheduled area"
+        "scheduled area",
+        "schedule",
+        "recognition",
+        "provisions"
       ],
       "level": "microtopic"
     },
@@ -4104,7 +4858,9 @@
       "label": "Forest rights & land",
       "parent_id": "syllabus.soc.div.2",
       "aliases": [
-        "forest rights"
+        "forest rights",
+        "bamboo",
+        "habitat"
       ],
       "level": "microtopic"
     },
@@ -4112,7 +4868,10 @@
       "id": "syllabus.soc.div.2.pvtgs-tribal-development",
       "label": "PVTGs & tribal development",
       "parent_id": "syllabus.soc.div.2",
-      "aliases": [],
+      "aliases": [
+        "vulnerable",
+        "displacement"
+      ],
       "level": "microtopic"
     },
     {
@@ -4120,7 +4879,8 @@
       "label": "Changing family",
       "parent_id": "syllabus.soc.div.3",
       "aliases": [
-        "work from home"
+        "work from home",
+        "family"
       ],
       "level": "microtopic"
     },
@@ -4128,7 +4888,11 @@
       "id": "syllabus.soc.div.3.marriage-kinship",
       "label": "Marriage & kinship",
       "parent_id": "syllabus.soc.div.3",
-      "aliases": [],
+      "aliases": [
+        "marriage",
+        "sacrament",
+        "kinship"
+      ],
       "level": "microtopic"
     },
     {
@@ -4137,7 +4901,10 @@
       "parent_id": "syllabus.soc.div.4",
       "aliases": [
         "small india",
-        "cultural units"
+        "cultural units",
+        "unity",
+        "diversity",
+        "unique"
       ],
       "level": "microtopic"
     },
@@ -4146,7 +4913,8 @@
       "label": "Continuity & change in values",
       "parent_id": "syllabus.soc.div.4",
       "aliases": [
-        "traditional values"
+        "traditional values",
+        "continuity"
       ],
       "level": "microtopic"
     },
@@ -4156,7 +4924,13 @@
       "parent_id": "syllabus.soc.div.4",
       "aliases": [
         "kho kho",
-        "grand slam"
+        "grand slam",
+        "sport",
+        "award",
+        "olympic",
+        "olympiad",
+        "prize",
+        "chess"
       ],
       "level": "microtopic"
     },
@@ -4165,7 +4939,10 @@
       "label": "Women's political representation",
       "parent_id": "syllabus.soc.women.1",
       "aliases": [
-        "nari shakti"
+        "nari shakti",
+        "reservation",
+        "representation",
+        "voting"
       ],
       "level": "microtopic"
     },
@@ -4173,7 +4950,10 @@
       "id": "syllabus.soc.women.1.women-s-movements-organisations",
       "label": "Women's movements & organisations",
       "parent_id": "syllabus.soc.women.1",
-      "aliases": [],
+      "aliases": [
+        "rakhmabai",
+        "awaken"
+      ],
       "level": "microtopic"
     },
     {
@@ -4181,7 +4961,10 @@
       "label": "Gender equality & empowerment",
       "parent_id": "syllabus.soc.women.2",
       "aliases": [
-        "social capital"
+        "social capital",
+        "equity",
+        "empower",
+        "patriarch"
       ],
       "level": "microtopic"
     },
@@ -4190,7 +4973,8 @@
       "label": "Women & the economy",
       "parent_id": "syllabus.soc.women.2",
       "aliases": [
-        "care economy"
+        "care economy",
+        "microfinance"
       ],
       "level": "microtopic"
     },
@@ -4198,7 +4982,11 @@
       "id": "syllabus.soc.women.2.violence-safety-mental-health",
       "label": "Violence, safety & mental health",
       "parent_id": "syllabus.soc.women.2",
-      "aliases": [],
+      "aliases": [
+        "violence",
+        "suicide",
+        "safety"
+      ],
       "level": "microtopic"
     },
     {
@@ -4206,7 +4994,9 @@
       "label": "Globalisation, migration & women",
       "parent_id": "syllabus.soc.women.2",
       "aliases": [
-        "time and space"
+        "time and space",
+        "globalisation",
+        "migration"
       ],
       "level": "microtopic"
     },
@@ -4228,7 +5018,10 @@
       "label": "Demographic transition & ageing",
       "parent_id": "syllabus.soc.pop.1",
       "aliases": [
-        "life expectancy"
+        "life expectancy",
+        "demographic",
+        "ageing",
+        "winter"
       ],
       "level": "microtopic"
     },
@@ -4237,7 +5030,8 @@
       "label": "Fertility & demographic measures",
       "parent_id": "syllabus.soc.pop.1",
       "aliases": [
-        "birth rate"
+        "birth rate",
+        "fertility"
       ],
       "level": "microtopic"
     },
@@ -4245,7 +5039,10 @@
       "id": "syllabus.soc.pop.2.poverty-deprivation",
       "label": "Poverty & deprivation",
       "parent_id": "syllabus.soc.pop.2",
-      "aliases": [],
+      "aliases": [
+        "poverty",
+        "deprivation"
+      ],
       "level": "microtopic"
     },
     {
@@ -4273,7 +5070,10 @@
         "urban life",
         "tier 2",
         "right to the city",
-        "tree city"
+        "tree city",
+        "urbanisation",
+        "segregation",
+        "reclaim"
       ],
       "level": "microtopic"
     },
@@ -4281,14 +5081,20 @@
       "id": "syllabus.soc.pop.3.migration",
       "label": "Migration",
       "parent_id": "syllabus.soc.pop.3",
-      "aliases": [],
+      "aliases": [
+        "migration",
+        "migrant"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.soc.pop.3.smart-cities-rural-urban-linkage",
       "label": "Smart cities & rural-urban linkage",
       "parent_id": "syllabus.soc.pop.3",
-      "aliases": [],
+      "aliases": [
+        "smart",
+        "rurban"
+      ],
       "level": "microtopic"
     },
     {
@@ -4306,7 +5112,11 @@
       "id": "syllabus.soc.glob.1.globalisation-culture-identity",
       "label": "Globalisation & culture/identity",
       "parent_id": "syllabus.soc.glob.1",
-      "aliases": [],
+      "aliases": [
+        "cultural",
+        "identity",
+        "youth"
+      ],
       "level": "microtopic"
     },
     {
@@ -4315,7 +5125,8 @@
       "parent_id": "syllabus.soc.glob.1",
       "aliases": [
         "fast food",
-        "middle class"
+        "middle class",
+        "consumer"
       ],
       "level": "microtopic"
     },
@@ -4323,7 +5134,10 @@
       "id": "syllabus.soc.glob.1.globalisation-women-communities",
       "label": "Globalisation, women & communities",
       "parent_id": "syllabus.soc.glob.1",
-      "aliases": [],
+      "aliases": [
+        "ethnic",
+        "communalism"
+      ],
       "level": "microtopic"
     },
     {
@@ -4331,7 +5145,8 @@
       "label": "De-globalisation & nationalism",
       "parent_id": "syllabus.soc.glob.1",
       "aliases": [
-        "sovereign nationalism"
+        "sovereign nationalism",
+        "waning"
       ],
       "level": "microtopic"
     },
@@ -4340,7 +5155,10 @@
       "label": "Social media & digital society",
       "parent_id": "syllabus.soc.glob.2",
       "aliases": [
-        "social media"
+        "social media",
+        "cyber-bull",
+        "mobile",
+        "digital"
       ],
       "level": "microtopic"
     },
@@ -4348,28 +5166,43 @@
       "id": "syllabus.soc.glob.2.new-technology-society",
       "label": "New technology & society",
       "parent_id": "syllabus.soc.glob.2",
-      "aliases": [],
+      "aliases": [
+        "technolog",
+        "cryptocurrency"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.soc.emp.1.affirmative-action-social-justice",
       "label": "Affirmative action & social justice",
       "parent_id": "syllabus.soc.emp.1",
-      "aliases": [],
+      "aliases": [
+        "affirmative",
+        "distributive"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.soc.emp.1.marginalised-groups-inclusion",
       "label": "Marginalised groups & inclusion",
       "parent_id": "syllabus.soc.emp.1",
-      "aliases": [],
+      "aliases": [
+        "marginal",
+        "subaltern",
+        "disability",
+        "inclusive"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.soc.emp.2.communalism-causes-forms",
       "label": "Communalism: causes & forms",
       "parent_id": "syllabus.soc.emp.2",
-      "aliases": [],
+      "aliases": [
+        "communalism",
+        "religiousness",
+        "ethnic"
+      ],
       "level": "microtopic"
     },
     {
@@ -4383,14 +5216,19 @@
       "id": "syllabus.soc.emp.3.regionalism-sub-nationalism",
       "label": "Regionalism & sub-nationalism",
       "parent_id": "syllabus.soc.emp.3",
-      "aliases": [],
+      "aliases": [
+        "regionalism",
+        "basis"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.soc.emp.3.regional-disparity",
       "label": "Regional disparity",
       "parent_id": "syllabus.soc.emp.3",
-      "aliases": [],
+      "aliases": [
+        "disparity"
+      ],
       "level": "microtopic"
     },
     {
@@ -4398,7 +5236,8 @@
       "label": "Ethnic conflict",
       "parent_id": "syllabus.soc.emp.3",
       "aliases": [
-        "ethnic conflict"
+        "ethnic conflict",
+        "ethnic"
       ],
       "level": "microtopic"
     },
@@ -4408,7 +5247,9 @@
       "parent_id": "syllabus.soc.emp.4",
       "aliases": [
         "cultural practices",
-        "indian form"
+        "indian form",
+        "tolerance",
+        "pluralism"
       ],
       "level": "microtopic"
     },
@@ -4416,7 +5257,9 @@
       "id": "syllabus.soc.emp.4.comparative-secularism",
       "label": "Comparative secularism",
       "parent_id": "syllabus.soc.emp.4",
-      "aliases": [],
+      "aliases": [
+        "france"
+      ],
       "level": "microtopic"
     },
     {
@@ -4424,7 +5267,13 @@
       "label": "Stone Age & early humans",
       "parent_id": "syllabus.his.anc.1",
       "aliases": [
-        "rock cut"
+        "rock cut",
+        "denisovan",
+        "mesolithic",
+        "prehistor",
+        "palaeolith",
+        "neolith",
+        "burzahom"
       ],
       "level": "microtopic"
     },
@@ -4433,7 +5282,10 @@
       "label": "Harappan sites & town planning",
       "parent_id": "syllabus.his.anc.1",
       "aliases": [
-        "water harvesting"
+        "water harvesting",
+        "dholavira",
+        "ganeshwar",
+        "chandraketugarh"
       ],
       "level": "microtopic"
     },
@@ -4442,7 +5294,9 @@
       "label": "Harappan art, crafts & trade",
       "parent_id": "syllabus.his.anc.1",
       "aliases": [
-        "dancing girl"
+        "dancing girl",
+        "findings",
+        "spindle"
       ],
       "level": "microtopic"
     },
@@ -4450,14 +5304,21 @@
       "id": "syllabus.his.anc.1.continuity-of-indian-civilisation",
       "label": "Continuity of Indian civilisation",
       "parent_id": "syllabus.his.anc.1",
-      "aliases": [],
+      "aliases": [
+        "preserved",
+        "continuity",
+        "breakdown",
+        "rigvedic"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.anc.1.geography-sources-of-ancient-india",
       "label": "Geography & sources of ancient India",
       "parent_id": "syllabus.his.anc.1",
-      "aliases": [],
+      "aliases": [
+        "geograph"
+      ],
       "level": "microtopic"
     },
     {
@@ -4466,7 +5327,8 @@
       "parent_id": "syllabus.his.anc.2",
       "aliases": [
         "rig vedic",
-        "coat of mail"
+        "coat of mail",
+        "rigvedic"
       ],
       "level": "microtopic"
     },
@@ -4475,7 +5337,8 @@
       "label": "Later Vedic changes",
       "parent_id": "syllabus.his.anc.2",
       "aliases": [
-        "later vedic"
+        "later vedic",
+        "kshetra"
       ],
       "level": "microtopic"
     },
@@ -4483,7 +5346,10 @@
       "id": "syllabus.his.anc.2.vedic-religion-philosophy",
       "label": "Vedic religion & philosophy",
       "parent_id": "syllabus.his.anc.2",
-      "aliases": [],
+      "aliases": [
+        "prevail",
+        "upanishad"
+      ],
       "level": "microtopic"
     },
     {
@@ -4497,42 +5363,72 @@
       "id": "syllabus.his.anc.3.mahajanapadas-magadha",
       "label": "Mahajanapadas & Magadha",
       "parent_id": "syllabus.his.anc.3",
-      "aliases": [],
+      "aliases": [
+        "mahajanapada",
+        "magadha",
+        "asmaka",
+        "avanti",
+        "kosala"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.anc.3.mauryan-state-administration",
       "label": "Mauryan state & administration",
       "parent_id": "syllabus.his.anc.3",
-      "aliases": [],
+      "aliases": [
+        "officer",
+        "pradeshika",
+        "rajuka",
+        "arthashastra"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.anc.3.ashoka-s-dhamma-inscriptions",
       "label": "Ashoka's dhamma & inscriptions",
       "parent_id": "syllabus.his.anc.3",
-      "aliases": [],
+      "aliases": [
+        "ashoka",
+        "inscription",
+        "edict",
+        "tolerance"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.anc.3.early-coins-economy",
       "label": "Early coins & economy",
       "parent_id": "syllabus.his.anc.3",
-      "aliases": [],
+      "aliases": [
+        "kahapana"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.anc.4.buddhism-teachings-life-of-buddha",
       "label": "Buddhism: teachings & life of Buddha",
       "parent_id": "syllabus.his.anc.4",
-      "aliases": [],
+      "aliases": [
+        "epithet",
+        "buddha",
+        "maitreya",
+        "paramita",
+        "tathagata"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.anc.4.buddhist-sects-councils",
       "label": "Buddhist sects & councils",
       "parent_id": "syllabus.his.anc.4",
-      "aliases": [],
+      "aliases": [
+        "sautrantika",
+        "mahasanghika",
+        "sthavira",
+        "lokottara",
+        "mahayana"
+      ],
       "level": "microtopic"
     },
     {
@@ -4540,7 +5436,10 @@
       "label": "Stupas & Buddhist sites",
       "parent_id": "syllabus.his.anc.4",
       "aliases": [
-        "empty seat"
+        "empty seat",
+        "stupa",
+        "dhanyakataka",
+        "iconograph"
       ],
       "level": "microtopic"
     },
@@ -4549,7 +5448,8 @@
       "label": "Jainism",
       "parent_id": "syllabus.his.anc.4",
       "aliases": [
-        "forms of existence"
+        "forms of existence",
+        "sthanakvasi"
       ],
       "level": "microtopic"
     },
@@ -4557,21 +5457,34 @@
       "id": "syllabus.his.anc.4.ajivikas-other-sects",
       "label": "Ajivikas & other sects",
       "parent_id": "syllabus.his.anc.4",
-      "aliases": [],
+      "aliases": [
+        "ajivika",
+        "charvaka"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.anc.5.post-mauryan-kingdoms-shungas-kushanas-satavahanas",
       "label": "Post-Mauryan kingdoms (Shungas, Kushanas, Satavahanas)",
       "parent_id": "syllabus.his.anc.5",
-      "aliases": [],
+      "aliases": [
+        "kushana",
+        "satavahana",
+        "shunga",
+        "indo-greek"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.anc.5.gupta-polity-culture",
       "label": "Gupta polity & culture",
       "parent_id": "syllabus.his.anc.5",
-      "aliases": [],
+      "aliases": [
+        "gupta",
+        "chandragupta",
+        "fa-hien",
+        "numismatic"
+      ],
       "level": "microtopic"
     },
     {
@@ -4579,7 +5492,11 @@
       "label": "Gupta economy, land & society",
       "parent_id": "syllabus.his.anc.5",
       "aliases": [
-        "forced labour"
+        "forced labour",
+        "vishti",
+        "kulyavapa",
+        "mitakshara",
+        "dayabhaga"
       ],
       "level": "microtopic"
     },
@@ -4588,7 +5505,8 @@
       "label": "Harsha & post-Gupta kingdoms",
       "parent_id": "syllabus.his.anc.5",
       "aliases": [
-        "between the guptas"
+        "between the guptas",
+        "harsha"
       ],
       "level": "microtopic"
     },
@@ -4596,28 +5514,44 @@
       "id": "syllabus.his.anc.6.sangam-age-literature",
       "label": "Sangam age & literature",
       "parent_id": "syllabus.his.anc.6",
-      "aliases": [],
+      "aliases": [
+        "sangam",
+        "vattakirutal",
+        "korkai",
+        "poompuhar",
+        "muchiri"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.anc.6.pallavas",
       "label": "Pallavas",
       "parent_id": "syllabus.his.anc.6",
-      "aliases": [],
+      "aliases": [
+        "pallava",
+        "mahendravarman"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.anc.6.cholas",
       "label": "Cholas",
       "parent_id": "syllabus.his.anc.6",
-      "aliases": [],
+      "aliases": [
+        "chola",
+        "srivijaya"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.anc.6.chalukyas-rashtrakutas",
       "label": "Chalukyas & Rashtrakutas",
       "parent_id": "syllabus.his.anc.6",
-      "aliases": [],
+      "aliases": [
+        "chalukya",
+        "rashtrakuta",
+        "amoghavarsha"
+      ],
       "level": "microtopic"
     },
     {
@@ -4625,7 +5559,8 @@
       "label": "Ancient places & geography",
       "parent_id": "syllabus.his.anc.6",
       "aliases": [
-        "present states"
+        "present states",
+        "places"
       ],
       "level": "microtopic"
     },
@@ -4633,42 +5568,63 @@
       "id": "syllabus.his.med.1.sultanate-dynasties-conquests",
       "label": "Sultanate dynasties & conquests",
       "parent_id": "syllabus.his.med.1",
-      "aliases": [],
+      "aliases": [
+        "chengiz",
+        "timur",
+        "khalji",
+        "tughluq",
+        "dynast"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.med.1.iqta-revenue-administration",
       "label": "Iqta & revenue administration",
       "parent_id": "syllabus.his.med.1",
-      "aliases": [],
+      "aliases": [
+        "revenue"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.med.1.technology-society-under-the-sultanate",
       "label": "Technology & society under the Sultanate",
       "parent_id": "syllabus.his.med.1",
-      "aliases": [],
+      "aliases": [
+        "technolog"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.med.2.akbar-mughal-religious-policy",
       "label": "Akbar & Mughal religious policy",
       "parent_id": "syllabus.his.med.2",
-      "aliases": [],
+      "aliases": [
+        "akbar",
+        "syncretism"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.med.2.mansabdari-jagirdari-revenue",
       "label": "Mansabdari, jagirdari & revenue",
       "parent_id": "syllabus.his.med.2",
-      "aliases": [],
+      "aliases": [
+        "jagir",
+        "zamindar",
+        "mansab",
+        "revenue"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.med.2.mughal-provincial-units",
       "label": "Mughal provincial units",
       "parent_id": "syllabus.his.med.2",
-      "aliases": [],
+      "aliases": [
+        "paragana",
+        "sarkar"
+      ],
       "level": "microtopic"
     },
     {
@@ -4676,7 +5632,9 @@
       "label": "Later Mughals & decline",
       "parent_id": "syllabus.his.med.2",
       "aliases": [
-        "later mughal"
+        "later mughal",
+        "aurangzeb",
+        "decline"
       ],
       "level": "microtopic"
     },
@@ -4684,7 +5642,13 @@
       "id": "syllabus.his.med.3.vijayanagara-empire",
       "label": "Vijayanagara empire",
       "parent_id": "syllabus.his.med.3",
-      "aliases": [],
+      "aliases": [
+        "vijayanagar",
+        "krishnadeva",
+        "devaraya",
+        "tungabhadra",
+        "nuniz"
+      ],
       "level": "microtopic"
     },
     {
@@ -4692,7 +5656,10 @@
       "label": "Deccan & Bahmani kingdoms",
       "parent_id": "syllabus.his.med.3",
       "aliases": [
-        "adil shah"
+        "adil shah",
+        "bahmani",
+        "bhatkal",
+        "deccan"
       ],
       "level": "microtopic"
     },
@@ -4700,98 +5667,162 @@
       "id": "syllabus.his.med.3.kakatiyas-hoysalas-yadavas",
       "label": "Kakatiyas, Hoysalas, Yadavas",
       "parent_id": "syllabus.his.med.3",
-      "aliases": [],
+      "aliases": [
+        "kakatiya",
+        "hoysala",
+        "yadava",
+        "gahadavala",
+        "motupalli"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.med.3.regional-kingdoms-portuguese-contact",
       "label": "Regional kingdoms & Portuguese contact",
       "parent_id": "syllabus.his.med.3",
-      "aliases": [],
+      "aliases": [
+        "portuguese",
+        "gujarat"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.med.4.bhakti-saints-literature",
       "label": "Bhakti saints & literature",
       "parent_id": "syllabus.his.med.4",
-      "aliases": [],
+      "aliases": [
+        "bhakti",
+        "kabir",
+        "nimbarka",
+        "literature"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.med.4.sufi-orders",
       "label": "Sufi orders",
       "parent_id": "syllabus.his.med.4",
-      "aliases": [],
+      "aliases": [
+        "chishti",
+        "sirhindi"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.med.4.religious-syncretism",
       "label": "Religious syncretism",
       "parent_id": "syllabus.his.med.4",
-      "aliases": [],
+      "aliases": [
+        "syncretism",
+        "akbar"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.med.5.marathas",
       "label": "Marathas",
       "parent_id": "syllabus.his.med.5",
-      "aliases": [],
+      "aliases": [
+        "maratha",
+        "shivaji",
+        "peshwa"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.med.5.successor-states-awadh-hyderabad-bengal-mysore",
       "label": "Successor states (Awadh, Hyderabad, Bengal, Mysore)",
       "parent_id": "syllabus.his.med.5",
-      "aliases": [],
+      "aliases": [
+        "successor",
+        "arcot",
+        "mysore",
+        "rohilkhand",
+        "hyderabad"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.med.5.sikhs-rajputs",
       "label": "Sikhs & Rajputs",
       "parent_id": "syllabus.his.med.5",
-      "aliases": [],
+      "aliases": [
+        "rajput",
+        "ranjit"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.med.6.medieval-economy-technology",
       "label": "Medieval economy & technology",
       "parent_id": "syllabus.his.med.6",
-      "aliases": [],
+      "aliases": [
+        "technolog",
+        "araghatta",
+        "irrigation"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.med.6.foreign-travellers-accounts",
       "label": "Foreign travellers' accounts",
       "parent_id": "syllabus.his.med.6",
-      "aliases": [],
+      "aliases": [
+        "tavernier",
+        "nuniz",
+        "bernier",
+        "travel",
+        "xavier"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.med.6.europeans-new-crops",
       "label": "Europeans & new crops",
       "parent_id": "syllabus.his.med.6",
-      "aliases": [],
+      "aliases": [
+        "portuguese",
+        "fruits",
+        "xavier"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.cul.1.temple-architecture-nagara-dravida-vesara",
       "label": "Temple architecture: Nagara, Dravida, Vesara",
       "parent_id": "syllabus.his.cul.1",
-      "aliases": [],
+      "aliases": [
+        "temple",
+        "shikhara",
+        "nagara",
+        "chola",
+        "pallava",
+        "chandella",
+        "vijayanagar",
+        "arasavalli"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.cul.1.rock-cut-caves",
       "label": "Rock-cut caves",
       "parent_id": "syllabus.his.cul.1",
-      "aliases": [],
+      "aliases": [
+        "ajanta",
+        "ellora",
+        "bhaja",
+        "sittanavasal"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.cul.1.stupas-buddhist-architecture",
       "label": "Stupas & Buddhist architecture",
       "parent_id": "syllabus.his.cul.1",
-      "aliases": [],
+      "aliases": [
+        "stupa",
+        "amaravati"
+      ],
       "level": "microtopic"
     },
     {
@@ -4799,7 +5830,8 @@
       "label": "Temple sculpture & social life",
       "parent_id": "syllabus.his.cul.1",
       "aliases": [
-        "social life"
+        "social life",
+        "sculpture"
       ],
       "level": "microtopic"
     },
@@ -4807,35 +5839,58 @@
       "id": "syllabus.his.cul.2.indo-islamic-architecture",
       "label": "Indo-Islamic architecture",
       "parent_id": "syllabus.his.cul.2",
-      "aliases": [],
+      "aliases": [
+        "buland",
+        "imambara",
+        "mughal",
+        "sultanate",
+        "indo-islamic"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.cul.2.colonial-architecture",
       "label": "Colonial architecture",
       "parent_id": "syllabus.his.cul.2",
-      "aliases": [],
+      "aliases": [
+        "colonial",
+        "indo-saracenic"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.cul.3.prehistoric-rock-art",
       "label": "Prehistoric rock art",
       "parent_id": "syllabus.his.cul.3",
-      "aliases": [],
+      "aliases": [
+        "mesolithic",
+        "prehistor"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.cul.3.sculpture-mauryan-to-medieval",
       "label": "Sculpture: Mauryan to medieval",
       "parent_id": "syllabus.his.cul.3",
-      "aliases": [],
+      "aliases": [
+        "sculpt",
+        "gandhara",
+        "chandella",
+        "stupa-art",
+        "numismatic",
+        "iconograph"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.cul.3.mural-cave-painting",
       "label": "Mural & cave painting",
       "parent_id": "syllabus.his.cul.3",
-      "aliases": [],
+      "aliases": [
+        "ajanta",
+        "hallisalasya",
+        "mural"
+      ],
       "level": "microtopic"
     },
     {
@@ -4843,7 +5898,13 @@
       "label": "Miniature painting schools",
       "parent_id": "syllabus.his.cul.3",
       "aliases": [
-        "bani thani"
+        "bani thani",
+        "miniature",
+        "rajasthani",
+        "kishangarh",
+        "mughal",
+        "manuscript",
+        "portrait"
       ],
       "level": "microtopic"
     },
@@ -4851,63 +5912,110 @@
       "id": "syllabus.his.cul.4.classical-music-hindustani-carnatic",
       "label": "Classical music: Hindustani & Carnatic",
       "parent_id": "syllabus.his.cul.4",
-      "aliases": [],
+      "aliases": [
+        "carnatic",
+        "tyagaraja",
+        "tansen",
+        "gharana",
+        "mansur",
+        "gandharva",
+        "annamacharya"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.cul.4.classical-folk-dance",
       "label": "Classical & folk dance",
       "parent_id": "syllabus.his.cul.4",
-      "aliases": [],
+      "aliases": [
+        "dance",
+        "sankirtana",
+        "kathak",
+        "bharatanatyam"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.cul.4.theatre-puppetry",
       "label": "Theatre & puppetry",
       "parent_id": "syllabus.his.cul.4",
-      "aliases": [],
+      "aliases": [
+        "theatre",
+        "puppet"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.cul.5.sanskrit-classical-literature",
       "label": "Sanskrit & classical literature",
       "parent_id": "syllabus.his.cul.5",
-      "aliases": [],
+      "aliases": [
+        "literary",
+        "playwright",
+        "bhavabhuti",
+        "kalidasa",
+        "panini",
+        "literature",
+        "author"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.cul.5.philosophy-schools-upanishads-darshanas",
       "label": "Philosophy schools (Upanishads, darshanas)",
       "parent_id": "syllabus.his.cul.5",
-      "aliases": [],
+      "aliases": [
+        "upanishad",
+        "purana",
+        "philosoph",
+        "darshana"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.cul.5.science-mathematics-in-ancient-india",
       "label": "Science & mathematics in ancient India",
       "parent_id": "syllabus.his.cul.5",
-      "aliases": [],
+      "aliases": [
+        "place-value",
+        "mathemat",
+        "astronom"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.cul.5.bhakti-regional-literature",
       "label": "Bhakti & regional literature",
       "parent_id": "syllabus.his.cul.5",
-      "aliases": [],
+      "aliases": [
+        "bhakti",
+        "regional"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.cul.6.festivals-community-traditions",
       "label": "Festivals & community traditions",
       "parent_id": "syllabus.his.cul.6",
-      "aliases": [],
+      "aliases": [
+        "festival",
+        "tradition",
+        "chaliha",
+        "chapchar",
+        "monsoon"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.cul.6.crafts-textiles-gi",
       "label": "Crafts, textiles & GI",
       "parent_id": "syllabus.his.cul.6",
-      "aliases": [],
+      "aliases": [
+        "craft",
+        "shawl",
+        "embroider",
+        "saris"
+      ],
       "level": "microtopic"
     },
     {
@@ -4915,7 +6023,10 @@
       "label": "UNESCO heritage sites",
       "parent_id": "syllabus.his.cul.6",
       "aliases": [
-        "world heritage"
+        "world heritage",
+        "unesco",
+        "heritage",
+        "moidam"
       ],
       "level": "microtopic"
     },
@@ -4923,21 +6034,37 @@
       "id": "syllabus.his.cul.6.symbols-in-art-mythology",
       "label": "Symbols in art & mythology",
       "parent_id": "syllabus.his.cul.6",
-      "aliases": [],
+      "aliases": [
+        "mytholog"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.mod.1.eic-expansion-wars",
       "label": "EIC expansion & wars",
       "parent_id": "syllabus.his.mod.1",
-      "aliases": [],
+      "aliases": [
+        "armies",
+        "fragmented",
+        "awadh",
+        "annex",
+        "factories",
+        "subsidiary",
+        "wellesley"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.mod.1.land-revenue-settlements",
       "label": "Land revenue settlements",
       "parent_id": "syllabus.his.mod.1",
-      "aliases": [],
+      "aliases": [
+        "ryotwari",
+        "revenue",
+        "cornwallis",
+        "mirasidar",
+        "settlement"
+      ],
       "level": "microtopic"
     },
     {
@@ -4945,7 +6072,9 @@
       "label": "Charter Acts & administration",
       "parent_id": "syllabus.his.mod.1",
       "aliases": [
-        "governor general"
+        "governor general",
+        "charter",
+        "reorganisation"
       ],
       "level": "microtopic"
     },
@@ -4953,7 +6082,10 @@
       "id": "syllabus.his.mod.1.colonial-terms-institutions",
       "label": "Colonial terms & institutions",
       "parent_id": "syllabus.his.mod.1",
-      "aliases": [],
+      "aliases": [
+        "aurang",
+        "banian"
+      ],
       "level": "microtopic"
     },
     {
@@ -4961,7 +6093,10 @@
       "label": "Drain of wealth & de-industrialisation",
       "parent_id": "syllabus.his.mod.2",
       "aliases": [
-        "industrial revolution"
+        "industrial revolution",
+        "artisan",
+        "handicraft",
+        "decline"
       ],
       "level": "microtopic"
     },
@@ -4969,14 +6104,23 @@
       "id": "syllabus.his.mod.2.commercialisation-of-agriculture",
       "label": "Commercialisation of agriculture",
       "parent_id": "syllabus.his.mod.2",
-      "aliases": [],
+      "aliases": [
+        "commercialisation",
+        "indigo",
+        "famine",
+        "exports"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.mod.2.colonial-finance-currency",
       "label": "Colonial finance & currency",
       "parent_id": "syllabus.his.mod.2",
-      "aliases": [],
+      "aliases": [
+        "rupee",
+        "sterling",
+        "hilton"
+      ],
       "level": "microtopic"
     },
     {
@@ -4985,7 +6129,10 @@
       "parent_id": "syllabus.his.mod.3",
       "aliases": [
         "ram mohan",
-        "young bengal"
+        "young bengal",
+        "brahmo",
+        "renaissance",
+        "vidyasagar"
       ],
       "level": "microtopic"
     },
@@ -4994,7 +6141,8 @@
       "label": "Reform for women",
       "parent_id": "syllabus.his.mod.3",
       "aliases": [
-        "female school"
+        "female school",
+        "rakhmabai"
       ],
       "level": "microtopic"
     },
@@ -5002,7 +6150,12 @@
       "id": "syllabus.his.mod.3.caste-reform-subaltern-movements",
       "label": "Caste reform & subaltern movements",
       "parent_id": "syllabus.his.mod.3",
-      "aliases": [],
+      "aliases": [
+        "phule",
+        "untouchable",
+        "vital-vidhvansak",
+        "subaltern"
+      ],
       "level": "microtopic"
     },
     {
@@ -5010,7 +6163,8 @@
       "label": "Arya Samaj & other movements",
       "parent_id": "syllabus.his.mod.3",
       "aliases": [
-        "arya samaj"
+        "arya samaj",
+        "neeldarpan"
       ],
       "level": "microtopic"
     },
@@ -5018,21 +6172,32 @@
       "id": "syllabus.his.mod.4.revolt-of-1857",
       "label": "Revolt of 1857",
       "parent_id": "syllabus.his.mod.4",
-      "aliases": [],
+      "aliases": [
+        "uprising"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.mod.4.tribal-uprisings",
       "label": "Tribal uprisings",
       "parent_id": "syllabus.his.mod.4",
-      "aliases": [],
+      "aliases": [
+        "tribal",
+        "santhal",
+        "birsa",
+        "ulgulan"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.mod.4.peasant-movements",
       "label": "Peasant movements",
       "parent_id": "syllabus.his.mod.4",
-      "aliases": [],
+      "aliases": [
+        "peasant",
+        "indigo",
+        "kisan"
+      ],
       "level": "microtopic"
     },
     {
@@ -5040,7 +6205,9 @@
       "label": "Colonial education policy",
       "parent_id": "syllabus.his.mod.5",
       "aliases": [
-        "fort william"
+        "fort william",
+        "macaulay",
+        "english"
       ],
       "level": "microtopic"
     },
@@ -5048,7 +6215,11 @@
       "id": "syllabus.his.mod.5.press-public-opinion",
       "label": "Press & public opinion",
       "parent_id": "syllabus.his.mod.5",
-      "aliases": [],
+      "aliases": [
+        "press",
+        "newspaper",
+        "journal"
+      ],
       "level": "microtopic"
     },
     {
@@ -5056,7 +6227,8 @@
       "label": "Labour laws & early labour movement",
       "parent_id": "syllabus.his.mod.5",
       "aliases": [
-        "factories act"
+        "factories act",
+        "lokhande"
       ],
       "level": "microtopic"
     },
@@ -5064,14 +6236,22 @@
       "id": "syllabus.his.mod.5.archaeology-oriental-scholarship",
       "label": "Archaeology & oriental scholarship",
       "parent_id": "syllabus.his.mod.5",
-      "aliases": [],
+      "aliases": [
+        "archaeolog",
+        "orientalist"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.fs.1.moderates-early-inc",
       "label": "Moderates & early INC",
       "parent_id": "syllabus.his.fs.1",
-      "aliases": [],
+      "aliases": [
+        "moderate",
+        "association",
+        "radhakanta",
+        "surendranath"
+      ],
       "level": "microtopic"
     },
     {
@@ -5079,7 +6259,11 @@
       "label": "Extremists & Swadeshi",
       "parent_id": "syllabus.his.fs.1",
       "aliases": [
-        "desher katha"
+        "desher katha",
+        "swadeshi",
+        "extremist",
+        "lajpat",
+        "handloom"
       ],
       "level": "microtopic"
     },
@@ -5088,7 +6272,8 @@
       "label": "Home Rule & revolutionary nationalism",
       "parent_id": "syllabus.his.fs.1",
       "aliases": [
-        "home rule"
+        "home rule",
+        "swarajya"
       ],
       "level": "microtopic"
     },
@@ -5097,7 +6282,10 @@
       "label": "Gandhi's arrival & early satyagrahas",
       "parent_id": "syllabus.his.fs.2",
       "aliases": [
-        "war conference"
+        "war conference",
+        "champaran",
+        "indentured",
+        "kheda"
       ],
       "level": "microtopic"
     },
@@ -5105,7 +6293,11 @@
       "id": "syllabus.his.fs.2.non-cooperation-khilafat",
       "label": "Non-Cooperation & Khilafat",
       "parent_id": "syllabus.his.fs.2",
-      "aliases": [],
+      "aliases": [
+        "non-cooperation",
+        "chauri",
+        "sedition"
+      ],
       "level": "microtopic"
     },
     {
@@ -5114,7 +6306,10 @@
       "parent_id": "syllabus.his.fs.2",
       "aliases": [
         "civil disobedience",
-        "round table"
+        "round table",
+        "gandhi-irwin",
+        "poona",
+        "harijan"
       ],
       "level": "microtopic"
     },
@@ -5133,7 +6328,11 @@
       "label": "Gandhi's legacy & constructive programme",
       "parent_id": "syllabus.his.fs.2",
       "aliases": [
-        "without mahatma"
+        "without mahatma",
+        "constructive",
+        "masses",
+        "vision",
+        "objectives"
       ],
       "level": "microtopic"
     },
@@ -5141,7 +6340,11 @@
       "id": "syllabus.his.fs.3.revolutionaries",
       "label": "Revolutionaries",
       "parent_id": "syllabus.his.fs.3",
-      "aliases": [],
+      "aliases": [
+        "revolutionar",
+        "bhagat",
+        "chittagong"
+      ],
       "level": "microtopic"
     },
     {
@@ -5149,7 +6352,8 @@
       "label": "Subhas Bose & INA",
       "parent_id": "syllabus.his.fs.3",
       "aliases": [
-        "forward bloc"
+        "forward bloc",
+        "subhash"
       ],
       "level": "microtopic"
     },
@@ -5157,7 +6361,13 @@
       "id": "syllabus.his.fs.4.constitutional-reforms-1909-1919-1935",
       "label": "Constitutional reforms (1909, 1919, 1935)",
       "parent_id": "syllabus.his.fs.4",
-      "aliases": [],
+      "aliases": [
+        "dyarchy",
+        "montagu",
+        "residuary",
+        "jurisdiction",
+        "voting"
+      ],
       "level": "microtopic"
     },
     {
@@ -5165,7 +6375,9 @@
       "label": "Transfer of power & Partition",
       "parent_id": "syllabus.his.fs.4",
       "aliases": [
-        "transfer of power"
+        "transfer of power",
+        "partition",
+        "constituent"
       ],
       "level": "microtopic"
     },
@@ -5182,21 +6394,34 @@
       "id": "syllabus.his.fs.4.leaders-institutions",
       "label": "Leaders & institutions",
       "parent_id": "syllabus.his.fs.4",
-      "aliases": [],
+      "aliases": [
+        "sapru",
+        "neogy",
+        "joshi"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.fs.5.women-in-the-struggle",
       "label": "Women in the struggle",
       "parent_id": "syllabus.his.fs.5",
-      "aliases": [],
+      "aliases": [
+        "anthem",
+        "madanapalle"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.fs.5.dalit-non-brahmin-movements",
       "label": "Dalit & non-Brahmin movements",
       "parent_id": "syllabus.his.fs.5",
-      "aliases": [],
+      "aliases": [
+        "ambedkar",
+        "untouchab",
+        "self-respect",
+        "naicker",
+        "periyar"
+      ],
       "level": "microtopic"
     },
     {
@@ -5204,7 +6429,9 @@
       "label": "Peasants, workers & voices",
       "parent_id": "syllabus.his.fs.5",
       "aliases": [
-        "many voices"
+        "many voices",
+        "voices",
+        "kisan"
       ],
       "level": "microtopic"
     },
@@ -5213,7 +6440,9 @@
       "label": "Tagore, Gandhi & ideas of nation",
       "parent_id": "syllabus.his.fs.5",
       "aliases": [
-        "songs from prison"
+        "songs from prison",
+        "tagore",
+        "nationalism"
       ],
       "level": "microtopic"
     },
@@ -5221,14 +6450,20 @@
       "id": "syllabus.his.post.1.integration-of-princely-states",
       "label": "Integration of princely states",
       "parent_id": "syllabus.his.post.1",
-      "aliases": [],
+      "aliases": [
+        "princely",
+        "integrat"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.post.1.linguistic-reorganisation",
       "label": "Linguistic reorganisation",
       "parent_id": "syllabus.his.post.1",
-      "aliases": [],
+      "aliases": [
+        "linguistic",
+        "reorganisation"
+      ],
       "level": "microtopic"
     },
     {
@@ -5244,21 +6479,30 @@
       "id": "syllabus.his.post.2.political-parties-trade-unions",
       "label": "Political parties & trade unions",
       "parent_id": "syllabus.his.post.2",
-      "aliases": [],
+      "aliases": [
+        "parties",
+        "mazdoor",
+        "leaders"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.post.2.foreign-policy-non-alignment",
       "label": "Foreign policy & non-alignment",
       "parent_id": "syllabus.his.post.2",
-      "aliases": [],
+      "aliases": [
+        "foreign"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.post.2.post-independence-chronology",
       "label": "Post-independence chronology",
       "parent_id": "syllabus.his.post.2",
-      "aliases": [],
+      "aliases": [
+        "chronolog",
+        "events"
+      ],
       "level": "microtopic"
     },
     {
@@ -5266,7 +6510,9 @@
       "label": "Industrial Revolution in Britain",
       "parent_id": "syllabus.his.world.1",
       "aliases": [
-        "industrial revolution"
+        "industrial revolution",
+        "england",
+        "britain"
       ],
       "level": "microtopic"
     },
@@ -5274,21 +6520,28 @@
       "id": "syllabus.his.world.1.railways-global-spread-of-industry",
       "label": "Railways & global spread of industry",
       "parent_id": "syllabus.his.world.1",
-      "aliases": [],
+      "aliases": [
+        "railway"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.world.2.american-french-revolutions",
       "label": "American & French revolutions",
       "parent_id": "syllabus.his.world.2",
-      "aliases": [],
+      "aliases": [
+        "american",
+        "french"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.world.2.russian-revolution",
       "label": "Russian Revolution",
       "parent_id": "syllabus.his.world.2",
-      "aliases": [],
+      "aliases": [
+        "russian"
+      ],
       "level": "microtopic"
     },
     {
@@ -5316,7 +6569,8 @@
       "label": "World War II",
       "parent_id": "syllabus.his.world.3",
       "aliases": [
-        "second world"
+        "second world",
+        "germany"
       ],
       "level": "microtopic"
     },
@@ -5324,35 +6578,52 @@
       "id": "syllabus.his.world.4.colonisation-of-asia-africa",
       "label": "Colonisation of Asia & Africa",
       "parent_id": "syllabus.his.world.4",
-      "aliases": [],
+      "aliases": [
+        "colonis",
+        "scramble"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.world.4.decolonisation",
       "label": "Decolonisation",
       "parent_id": "syllabus.his.world.4",
-      "aliases": [],
+      "aliases": [
+        "anti-colonial",
+        "decolonisation",
+        "africa",
+        "malay"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.world.5.communism-socialism",
       "label": "Communism & socialism",
       "parent_id": "syllabus.his.world.5",
-      "aliases": [],
+      "aliases": [
+        "communis",
+        "socialis"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.world.5.capitalism-liberalism",
       "label": "Capitalism & liberalism",
       "parent_id": "syllabus.his.world.5",
-      "aliases": [],
+      "aliases": [
+        "capitalis",
+        "liberal"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.his.world.6.nationalism-unification-of-nations",
       "label": "Nationalism & unification of nations",
       "parent_id": "syllabus.his.world.6",
-      "aliases": [],
+      "aliases": [
+        "unification",
+        "nationalism"
+      ],
       "level": "microtopic"
     },
     {
@@ -5368,14 +6639,19 @@
       "id": "syllabus.his.world.6.redrawal-of-boundaries",
       "label": "Redrawal of boundaries",
       "parent_id": "syllabus.his.world.6",
-      "aliases": [],
+      "aliases": [
+        "boundar"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.ir.nb.1.border-strategic-rivalry",
       "label": "Border & strategic rivalry",
       "parent_id": "syllabus.ir.nb.1",
-      "aliases": [],
+      "aliases": [
+        "existential",
+        "threat"
+      ],
       "level": "microtopic"
     },
     {
@@ -5383,7 +6659,8 @@
       "label": "Economic dependence & supply chains",
       "parent_id": "syllabus.ir.nb.1",
       "aliases": [
-        "supply chain"
+        "supply chain",
+        "economic"
       ],
       "level": "microtopic"
     },
@@ -5401,7 +6678,9 @@
       "label": "Pakistan: terrorism & ties",
       "parent_id": "syllabus.ir.nb.2",
       "aliases": [
-        "soft power"
+        "soft power",
+        "pakistan",
+        "terror"
       ],
       "level": "microtopic"
     },
@@ -5418,7 +6697,9 @@
       "id": "syllabus.ir.nb.2.afghanistan",
       "label": "Afghanistan",
       "parent_id": "syllabus.ir.nb.2",
-      "aliases": [],
+      "aliases": [
+        "afghan"
+      ],
       "level": "microtopic"
     },
     {
@@ -5426,7 +6707,8 @@
       "label": "Sri Lanka & Maldives",
       "parent_id": "syllabus.ir.nb.3",
       "aliases": [
-        "sri lanka"
+        "sri lanka",
+        "maldives"
       ],
       "level": "microtopic"
     },
@@ -5434,28 +6716,41 @@
       "id": "syllabus.ir.nb.3.bangladesh-nepal-bhutan",
       "label": "Bangladesh, Nepal & Bhutan",
       "parent_id": "syllabus.ir.nb.3",
-      "aliases": [],
+      "aliases": [
+        "bangladesh",
+        "nepal",
+        "bhutan",
+        "maitri",
+        "neighbour"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.ir.nb.3.myanmar",
       "label": "Myanmar",
       "parent_id": "syllabus.ir.nb.3",
-      "aliases": [],
+      "aliases": [
+        "myanmar"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.ir.nb.3.water-connectivity-in-south-asia",
       "label": "Water & connectivity in South Asia",
       "parent_id": "syllabus.ir.nb.3",
-      "aliases": [],
+      "aliases": [
+        "projects"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.ir.grp.1.saarc-bimstec",
       "label": "SAARC & BIMSTEC",
       "parent_id": "syllabus.ir.grp.1",
-      "aliases": [],
+      "aliases": [
+        "saarc",
+        "bimstec"
+      ],
       "level": "microtopic"
     },
     {
@@ -5463,7 +6758,11 @@
       "label": "ASEAN & Act East",
       "parent_id": "syllabus.ir.grp.1",
       "aliases": [
-        "look east"
+        "look east",
+        "asean",
+        "trilateral",
+        "east-west",
+        "connectivity"
       ],
       "level": "microtopic"
     },
@@ -5472,7 +6771,9 @@
       "label": "Indian Ocean Region",
       "parent_id": "syllabus.ir.grp.1",
       "aliases": [
-        "indian ocean"
+        "indian ocean",
+        "mausam",
+        "naval"
       ],
       "level": "microtopic"
     },
@@ -5489,14 +6790,21 @@
       "id": "syllabus.ir.grp.2.brics-sco",
       "label": "BRICS & SCO",
       "parent_id": "syllabus.ir.grp.2",
-      "aliases": [],
+      "aliases": [
+        "brics"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.ir.grp.2.quad-aukus-i2u2-indo-pacific",
       "label": "Quad, AUKUS, I2U2 & Indo-Pacific",
       "parent_id": "syllabus.ir.grp.2",
-      "aliases": [],
+      "aliases": [
+        "aukus",
+        "ipmda",
+        "sagar",
+        "indo-pacific"
+      ],
       "level": "microtopic"
     },
     {
@@ -5514,7 +6822,8 @@
       "label": "India & the Global South",
       "parent_id": "syllabus.ir.grp.2",
       "aliases": [
-        "global south"
+        "global south",
+        "oppressed"
       ],
       "level": "microtopic"
     },
@@ -5523,7 +6832,8 @@
       "label": "Trade agreements",
       "parent_id": "syllabus.ir.grp.3",
       "aliases": [
-        "trade and investment"
+        "trade and investment",
+        "agreement"
       ],
       "level": "microtopic"
     },
@@ -5531,28 +6841,41 @@
       "id": "syllabus.ir.grp.3.connectivity-corridors",
       "label": "Connectivity corridors",
       "parent_id": "syllabus.ir.grp.3",
-      "aliases": [],
+      "aliases": [
+        "corridor",
+        "instc"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.ir.pow.1.usa",
       "label": "USA",
       "parent_id": "syllabus.ir.pow.1",
-      "aliases": [],
+      "aliases": [
+        "america",
+        "washington",
+        "thaad"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.ir.pow.1.russia-ukraine",
       "label": "Russia & Ukraine",
       "parent_id": "syllabus.ir.pow.1",
-      "aliases": [],
+      "aliases": [
+        "russia",
+        "ukraine"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.ir.pow.1.europe-eu",
       "label": "Europe & EU",
       "parent_id": "syllabus.ir.pow.1",
-      "aliases": [],
+      "aliases": [
+        "europe",
+        "german"
+      ],
       "level": "microtopic"
     },
     {
@@ -5560,7 +6883,12 @@
       "label": "West Asia & energy",
       "parent_id": "syllabus.ir.pow.2",
       "aliases": [
-        "west asia"
+        "west asia",
+        "chabahar",
+        "israel",
+        "yemen",
+        "aleppo",
+        "mosul"
       ],
       "level": "microtopic"
     },
@@ -5568,7 +6896,14 @@
       "id": "syllabus.ir.pow.2.africa",
       "label": "Africa",
       "parent_id": "syllabus.ir.pow.2",
-      "aliases": [],
+      "aliases": [
+        "africa",
+        "sahel",
+        "somalia",
+        "oromia",
+        "tigray",
+        "sudan"
+      ],
       "level": "microtopic"
     },
     {
@@ -5584,7 +6919,11 @@
       "id": "syllabus.ir.pow.2.japan-indo-pacific",
       "label": "Japan & Indo-Pacific",
       "parent_id": "syllabus.ir.pow.2",
-      "aliases": [],
+      "aliases": [
+        "japan",
+        "indo-pacific",
+        "aukus"
+      ],
       "level": "microtopic"
     },
     {
@@ -5592,7 +6931,14 @@
       "label": "Global conflict hotspots",
       "parent_id": "syllabus.ir.pow.2",
       "aliases": [
-        "regions in the news"
+        "regions in the news",
+        "conflict",
+        "crimea",
+        "karabakh",
+        "donbas",
+        "venezuela",
+        "catalonia",
+        "famine"
       ],
       "level": "microtopic"
     },
@@ -5601,7 +6947,8 @@
       "label": "Diaspora's economic & political role",
       "parent_id": "syllabus.ir.pow.3",
       "aliases": [
-        "living bridge"
+        "living bridge",
+        "diaspora"
       ],
       "level": "microtopic"
     },
@@ -5610,7 +6957,9 @@
       "label": "Migration governance",
       "parent_id": "syllabus.ir.pow.3",
       "aliases": [
-        "abu dhabi"
+        "abu dhabi",
+        "migration",
+        "colombo"
       ],
       "level": "microtopic"
     },
@@ -5629,7 +6978,12 @@
       "label": "UN agencies & programmes",
       "parent_id": "syllabus.ir.inst.1",
       "aliases": [
-        "international years"
+        "international years",
+        "unesco",
+        "ecosoc",
+        "habitat",
+        "unops",
+        "agencies"
       ],
       "level": "microtopic"
     },
@@ -5637,14 +6991,19 @@
       "id": "syllabus.ir.inst.1.un-conventions-compacts",
       "label": "UN conventions & compacts",
       "parent_id": "syllabus.ir.inst.1",
-      "aliases": [],
+      "aliases": [
+        "convention",
+        "compact"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.ir.inst.1.peacekeeping",
       "label": "Peacekeeping",
       "parent_id": "syllabus.ir.inst.1",
-      "aliases": [],
+      "aliases": [
+        "peacekeeping"
+      ],
       "level": "microtopic"
     },
     {
@@ -5653,7 +7012,8 @@
       "parent_id": "syllabus.ir.inst.2",
       "aliases": [
         "trade facilitation",
-        "agreement on agriculture"
+        "agreement on agriculture",
+        "grains"
       ],
       "level": "microtopic"
     },
@@ -5663,7 +7023,8 @@
       "parent_id": "syllabus.ir.inst.2",
       "aliases": [
         "world bank",
-        "infrastructure facility"
+        "infrastructure facility",
+        "tranche"
       ],
       "level": "microtopic"
     },
@@ -5673,7 +7034,10 @@
       "parent_id": "syllabus.ir.inst.2",
       "aliases": [
         "gender gap",
-        "rule of law"
+        "rule of law",
+        "index",
+        "report",
+        "competitiveness"
       ],
       "level": "microtopic"
     },
@@ -5682,7 +7046,9 @@
       "label": "Nuclear, maritime & other bodies",
       "parent_id": "syllabus.ir.inst.2",
       "aliases": [
-        "climate policy"
+        "climate policy",
+        "nuclear",
+        "interpol"
       ],
       "level": "microtopic"
     },
@@ -5691,7 +7057,10 @@
       "label": "GDP, growth & national accounts",
       "parent_id": "syllabus.eco.grow.1",
       "aliases": [
-        "purchasing power"
+        "purchasing power",
+        "savings",
+        "v-shaped",
+        "computation"
       ],
       "level": "microtopic"
     },
@@ -5700,7 +7069,10 @@
       "label": "Basic economic concepts",
       "parent_id": "syllabus.eco.grow.1",
       "aliases": [
-        "opportunity cost"
+        "opportunity cost",
+        "demand",
+        "intangible",
+        "sectors"
       ],
       "level": "microtopic"
     },
@@ -5708,7 +7080,9 @@
       "id": "syllabus.eco.grow.1.digital-economy",
       "label": "Digital economy",
       "parent_id": "syllabus.eco.grow.1",
-      "aliases": [],
+      "aliases": [
+        "digitalisation"
+      ],
       "level": "microtopic"
     },
     {
@@ -5723,7 +7097,8 @@
       "label": "Capital formation & resource mobilisation",
       "parent_id": "syllabus.eco.grow.2",
       "aliases": [
-        "capital formation"
+        "capital formation",
+        "capital-output"
       ],
       "level": "microtopic"
     },
@@ -5731,7 +7106,12 @@
       "id": "syllabus.eco.grow.3.unemployment-jobless-growth",
       "label": "Unemployment & jobless growth",
       "parent_id": "syllabus.eco.grow.3",
-      "aliases": [],
+      "aliases": [
+        "jobless",
+        "unemploy",
+        "structural",
+        "productivity"
+      ],
       "level": "microtopic"
     },
     {
@@ -5750,7 +7130,10 @@
       "label": "Informal sector & new forms of work",
       "parent_id": "syllabus.eco.grow.3",
       "aliases": [
-        "care economy"
+        "care economy",
+        "informal",
+        "startups",
+        "pension"
       ],
       "level": "microtopic"
     },
@@ -5759,7 +7142,9 @@
       "label": "Inclusive growth: meaning & challenges",
       "parent_id": "syllabus.eco.incl.1",
       "aliases": [
-        "inclusive growth"
+        "inclusive growth",
+        "inclusiveness",
+        "manpower"
       ],
       "level": "microtopic"
     },
@@ -5768,7 +7153,8 @@
       "label": "Inequality & human development",
       "parent_id": "syllabus.eco.incl.1",
       "aliases": [
-        "human development"
+        "human development",
+        "inequality"
       ],
       "level": "microtopic"
     },
@@ -5789,7 +7175,10 @@
       "aliases": [
         "financial inclusion",
         "fi index",
-        "lead bank"
+        "lead bank",
+        "jan-dhan",
+        "pmjdy",
+        "fi-index"
       ],
       "level": "microtopic"
     },
@@ -5798,7 +7187,9 @@
       "label": "Payments infrastructure & credit access",
       "parent_id": "syllabus.eco.incl.2",
       "aliases": [
-        "kisan credit"
+        "kisan credit",
+        "rupay",
+        "watercredit"
       ],
       "level": "microtopic"
     },
@@ -5807,7 +7198,9 @@
       "label": "Budget & deficits",
       "parent_id": "syllabus.eco.fisc.1",
       "aliases": [
-        "non-financial debt"
+        "non-financial debt",
+        "deficit",
+        "crowding"
       ],
       "level": "microtopic"
     },
@@ -5817,7 +7210,8 @@
       "parent_id": "syllabus.eco.fisc.1",
       "aliases": [
         "macro economic framework",
-        "stability and growth"
+        "stability and growth",
+        "debt-to-gdp"
       ],
       "level": "microtopic"
     },
@@ -5848,7 +7242,8 @@
       "parent_id": "syllabus.eco.fisc.2",
       "aliases": [
         "black money",
-        "tax treatment"
+        "tax treatment",
+        "equalisation"
       ],
       "level": "microtopic"
     },
@@ -5857,7 +7252,10 @@
       "label": "Monetary policy & MPC",
       "parent_id": "syllabus.eco.mon.1",
       "aliases": [
-        "monetary policy"
+        "monetary policy",
+        "expansionary",
+        "sterilisation",
+        "rates"
       ],
       "level": "microtopic"
     },
@@ -5865,7 +7263,9 @@
       "id": "syllabus.eco.mon.1.inflation",
       "label": "Inflation",
       "parent_id": "syllabus.eco.mon.1",
-      "aliases": [],
+      "aliases": [
+        "inflation"
+      ],
       "level": "microtopic"
     },
     {
@@ -5900,7 +7300,8 @@
         "small finance",
         "cooperative bank",
         "foreign banks",
-        "banks board"
+        "banks board",
+        "malhotra"
       ],
       "level": "microtopic"
     },
@@ -5909,7 +7310,10 @@
       "label": "NPAs & stressed assets",
       "parent_id": "syllabus.eco.mon.2",
       "aliases": [
-        "interest coverage"
+        "interest coverage",
+        "stressed",
+        "inter-creditor",
+        "syndicated"
       ],
       "level": "microtopic"
     },
@@ -5921,7 +7325,8 @@
         "digital rupee",
         "merchant discount",
         "digital currenc",
-        "data localisation"
+        "data localisation",
+        "tokenisation"
       ],
       "level": "microtopic"
     },
@@ -5932,7 +7337,10 @@
       "aliases": [
         "government securities",
         "commercial paper",
-        "call money"
+        "call money",
+        "treasury",
+        "collateral",
+        "yields"
       ],
       "level": "microtopic"
     },
@@ -5943,7 +7351,11 @@
       "aliases": [
         "capital market",
         "alternative investment",
-        "financial instruments"
+        "financial instruments",
+        "stock",
+        "equity",
+        "invit",
+        "crowdfunding"
       ],
       "level": "microtopic"
     },
@@ -5951,28 +7363,44 @@
       "id": "syllabus.eco.mon.2.insurance-pensions",
       "label": "Insurance & pensions",
       "parent_id": "syllabus.eco.mon.2",
-      "aliases": [],
+      "aliases": [
+        "insurance",
+        "pension"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.eco.mon.2.financial-crime-property-law",
       "label": "Financial crime & property law",
       "parent_id": "syllabus.eco.mon.2",
-      "aliases": [],
+      "aliases": [
+        "benami"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.eco.ext.1.balance-of-payments-trade",
       "label": "Balance of payments & trade",
       "parent_id": "syllabus.eco.ext.1",
-      "aliases": [],
+      "aliases": [
+        "merchandise",
+        "exports",
+        "imports",
+        "protectionism",
+        "import"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.eco.ext.1.exchange-rate-currency",
       "label": "Exchange rate & currency",
       "parent_id": "syllabus.eco.ext.1",
-      "aliases": [],
+      "aliases": [
+        "rupee",
+        "currency",
+        "devaluation",
+        "masala"
+      ],
       "level": "microtopic"
     },
     {
@@ -5980,7 +7408,9 @@
       "label": "External debt & crisis resilience",
       "parent_id": "syllabus.eco.ext.1",
       "aliases": [
-        "external debt"
+        "external debt",
+        "crisis",
+        "immunity"
       ],
       "level": "microtopic"
     },
@@ -5990,7 +7420,9 @@
       "parent_id": "syllabus.eco.ext.1",
       "aliases": [
         "edible oil",
-        "vegetable oils"
+        "vegetable oils",
+        "crude",
+        "texas"
       ],
       "level": "microtopic"
     },
@@ -6007,14 +7439,19 @@
       "id": "syllabus.eco.ext.2.portfolio-flows",
       "label": "Portfolio flows",
       "parent_id": "syllabus.eco.ext.2",
-      "aliases": [],
+      "aliases": [
+        "participatory",
+        "portfolio"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.eco.ind.1.1991-reforms-their-effects",
       "label": "1991 reforms & their effects",
       "parent_id": "syllabus.eco.ind.1",
-      "aliases": [],
+      "aliases": [
+        "liberalisation"
+      ],
       "level": "microtopic"
     },
     {
@@ -6022,7 +7459,9 @@
       "label": "Nationalisation & public sector",
       "parent_id": "syllabus.eco.ind.1",
       "aliases": [
-        "coal sector"
+        "coal sector",
+        "nationaliz",
+        "nationalis"
       ],
       "level": "microtopic"
     },
@@ -6033,7 +7472,8 @@
       "aliases": [
         "make in india",
         "industrial policy",
-        "ease of doing"
+        "ease of doing",
+        "manufacturing"
       ],
       "level": "microtopic"
     },
@@ -6041,21 +7481,28 @@
       "id": "syllabus.eco.ind.2.msmes-startups",
       "label": "MSMEs & startups",
       "parent_id": "syllabus.eco.ind.2",
-      "aliases": [],
+      "aliases": [
+        "startup",
+        "m1xchange"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.eco.ind.2.sezs-export-led-manufacturing",
       "label": "SEZs & export-led manufacturing",
       "parent_id": "syllabus.eco.ind.2",
-      "aliases": [],
+      "aliases": [
+        "exports"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.eco.ind.2.strategic-industries-semiconductors",
       "label": "Strategic industries: semiconductors",
       "parent_id": "syllabus.eco.ind.2",
-      "aliases": [],
+      "aliases": [
+        "semiconductor"
+      ],
       "level": "microtopic"
     },
     {
@@ -6073,7 +7520,9 @@
       "label": "E-commerce",
       "parent_id": "syllabus.eco.ind.2",
       "aliases": [
-        "digital commerce"
+        "digital commerce",
+        "e-commerce",
+        "dropshipping"
       ],
       "level": "microtopic"
     },
@@ -6082,7 +7531,10 @@
       "label": "Renewable energy: solar & wind",
       "parent_id": "syllabus.eco.infra.1",
       "aliases": [
-        "green grid"
+        "green grid",
+        "solar",
+        "renewable",
+        "distributed"
       ],
       "level": "microtopic"
     },
@@ -6090,7 +7542,15 @@
       "id": "syllabus.eco.infra.1.hydrogen-biofuels-new-fuels",
       "label": "Hydrogen, biofuels & new fuels",
       "parent_id": "syllabus.eco.infra.1",
-      "aliases": [],
+      "aliases": [
+        "hydrogen",
+        "biofuel",
+        "algae",
+        "ethanol",
+        "microorganisms",
+        "h-cng",
+        "gasification"
+      ],
       "level": "microtopic"
     },
     {
@@ -6100,7 +7560,9 @@
       "aliases": [
         "energy security",
         "west asia",
-        "energy policy"
+        "energy policy",
+        "petroleum",
+        "pipeline"
       ],
       "level": "microtopic"
     },
@@ -6108,14 +7570,20 @@
       "id": "syllabus.eco.infra.1.coal-thermal-power",
       "label": "Coal & thermal power",
       "parent_id": "syllabus.eco.infra.1",
-      "aliases": [],
+      "aliases": [
+        "thermal"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.eco.infra.1.nuclear-fusion-energy",
       "label": "Nuclear & fusion energy",
       "parent_id": "syllabus.eco.infra.1",
-      "aliases": [],
+      "aliases": [
+        "nuclear",
+        "uranium",
+        "fusion"
+      ],
       "level": "microtopic"
     },
     {
@@ -6124,7 +7592,10 @@
       "parent_id": "syllabus.eco.infra.1",
       "aliases": [
         "electric vehicle",
-        "fuel cell"
+        "fuel cell",
+        "powertrain",
+        "storage",
+        "pumped"
       ],
       "level": "microtopic"
     },
@@ -6132,7 +7603,11 @@
       "id": "syllabus.eco.infra.2.roads-highways-logistics",
       "label": "Roads, highways & logistics",
       "parent_id": "syllabus.eco.infra.2",
-      "aliases": [],
+      "aliases": [
+        "highway",
+        "logistics",
+        "corridor"
+      ],
       "level": "microtopic"
     },
     {
@@ -6140,7 +7615,9 @@
       "label": "Railways & urban transport",
       "parent_id": "syllabus.eco.infra.2",
       "aliases": [
-        "mass transport"
+        "mass transport",
+        "metro",
+        "kavach"
       ],
       "level": "microtopic"
     },
@@ -6148,7 +7625,11 @@
       "id": "syllabus.eco.infra.2.ports-shipping",
       "label": "Ports & shipping",
       "parent_id": "syllabus.eco.infra.2",
-      "aliases": [],
+      "aliases": [
+        "sagarmala",
+        "maritime",
+        "vizhinjam"
+      ],
       "level": "microtopic"
     },
     {
@@ -6156,7 +7637,8 @@
       "label": "Airports & aviation",
       "parent_id": "syllabus.eco.infra.2",
       "aliases": [
-        "air connectivity"
+        "air connectivity",
+        "airport"
       ],
       "level": "microtopic"
     },
@@ -6164,7 +7646,12 @@
       "id": "syllabus.eco.infra.2.cross-border-connectivity",
       "label": "Cross-border connectivity",
       "parent_id": "syllabus.eco.infra.2",
-      "aliases": [],
+      "aliases": [
+        "asean",
+        "neighbours",
+        "maitri",
+        "north-south"
+      ],
       "level": "microtopic"
     },
     {
@@ -6188,7 +7675,9 @@
       "label": "Land reforms: ceiling, tenancy & abolition",
       "parent_id": "syllabus.eco.land.1",
       "aliases": [
-        "land reform"
+        "land reform",
+        "ceiling",
+        "success"
       ],
       "level": "microtopic"
     },
@@ -6197,7 +7686,10 @@
       "label": "Land holdings, leasing & records",
       "parent_id": "syllabus.eco.land.1",
       "aliases": [
-        "contract farming"
+        "contract farming",
+        "holdings",
+        "leasing",
+        "records"
       ],
       "level": "microtopic"
     },
@@ -6207,7 +7699,10 @@
       "parent_id": "syllabus.agr.crop.1",
       "aliases": [
         "high value",
-        "area under"
+        "area under",
+        "cropping",
+        "diversification",
+        "pattern"
       ],
       "level": "microtopic"
     },
@@ -6215,14 +7710,28 @@
       "id": "syllabus.agr.crop.1.food-crops-cereals-pulses-millets",
       "label": "Food crops: cereals, pulses, millets",
       "parent_id": "syllabus.agr.crop.1",
-      "aliases": [],
+      "aliases": [
+        "wheat",
+        "pulses",
+        "millet",
+        "yield",
+        "sugarcane"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.agr.crop.1.commercial-plantation-crops",
       "label": "Commercial & plantation crops",
       "parent_id": "syllabus.agr.crop.1",
-      "aliases": [],
+      "aliases": [
+        "turmeric",
+        "tobacco",
+        "rubber",
+        "moringa",
+        "tamarind",
+        "cassava",
+        "ginger"
+      ],
       "level": "microtopic"
     },
     {
@@ -6230,7 +7739,8 @@
       "label": "Farming systems",
       "parent_id": "syllabus.agr.crop.1",
       "aliases": [
-        "integrated farming"
+        "integrated farming",
+        "allelopathy"
       ],
       "level": "microtopic"
     },
@@ -6238,14 +7748,26 @@
       "id": "syllabus.agr.crop.1.agricultural-revolutions-self-sufficiency",
       "label": "Agricultural revolutions & self-sufficiency",
       "parent_id": "syllabus.agr.crop.1",
-      "aliases": [],
+      "aliases": [
+        "revolution",
+        "importer",
+        "scarcity",
+        "surplus",
+        "arable"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.agr.crop.2.irrigation-systems-efficiency",
       "label": "Irrigation systems & efficiency",
       "parent_id": "syllabus.agr.crop.2",
-      "aliases": [],
+      "aliases": [
+        "irrigation",
+        "micro-irrigation",
+        "water-use",
+        "fertigation",
+        "water-efficient"
+      ],
       "level": "microtopic"
     },
     {
@@ -6253,7 +7775,9 @@
       "label": "Watershed & rainfed farming",
       "parent_id": "syllabus.agr.crop.2",
       "aliases": [
-        "water conservation"
+        "water conservation",
+        "watershed",
+        "rainfed"
       ],
       "level": "microtopic"
     },
@@ -6261,7 +7785,9 @@
       "id": "syllabus.agr.crop.2.groundwater-for-agriculture",
       "label": "Groundwater for agriculture",
       "parent_id": "syllabus.agr.crop.2",
-      "aliases": [],
+      "aliases": [
+        "groundwater"
+      ],
       "level": "microtopic"
     },
     {
@@ -6269,7 +7795,10 @@
       "label": "Agricultural marketing & e-NAM",
       "parent_id": "syllabus.agr.crop.3",
       "aliases": [
-        "agriculture market"
+        "agriculture market",
+        "marketing",
+        "e-nam",
+        "bottleneck"
       ],
       "level": "microtopic"
     },
@@ -6278,7 +7807,8 @@
       "label": "Supply chains & storage",
       "parent_id": "syllabus.agr.crop.3",
       "aliases": [
-        "supply chain"
+        "supply chain",
+        "storage"
       ],
       "level": "microtopic"
     },
@@ -6288,7 +7818,8 @@
       "parent_id": "syllabus.agr.crop.3",
       "aliases": [
         "small farmer",
-        "contract farming"
+        "contract farming",
+        "leasing"
       ],
       "level": "microtopic"
     },
@@ -6296,7 +7827,9 @@
       "id": "syllabus.agr.crop.3.quality-standards",
       "label": "Quality standards",
       "parent_id": "syllabus.agr.crop.3",
-      "aliases": [],
+      "aliases": [
+        "agmark"
+      ],
       "level": "microtopic"
     },
     {
@@ -6304,7 +7837,11 @@
       "label": "Digital & e-technology for farmers",
       "parent_id": "syllabus.agr.crop.4",
       "aliases": [
-        "100 million"
+        "100 million",
+        "digital",
+        "e-technology",
+        "satellite",
+        "e-commerce"
       ],
       "level": "microtopic"
     },
@@ -6312,7 +7849,10 @@
       "id": "syllabus.agr.crop.4.biotech-nanotech-in-agriculture",
       "label": "Biotech & nanotech in agriculture",
       "parent_id": "syllabus.agr.crop.4",
-      "aliases": [],
+      "aliases": [
+        "biotechnolog",
+        "nanotechnolog"
+      ],
       "level": "microtopic"
     },
     {
@@ -6321,7 +7861,12 @@
       "parent_id": "syllabus.agr.crop.4",
       "aliases": [
         "conservation agriculture",
-        "zero tillage"
+        "zero tillage",
+        "organic",
+        "biochar",
+        "permaculture",
+        "eco-friendly",
+        "pesticide"
       ],
       "level": "microtopic"
     },
@@ -6330,7 +7875,8 @@
       "label": "Soil health & climate-smart farming",
       "parent_id": "syllabus.agr.crop.4",
       "aliases": [
-        "soil health"
+        "soil health",
+        "climate-smart"
       ],
       "level": "microtopic"
     },
@@ -6339,7 +7885,8 @@
       "label": "MSP & procurement",
       "parent_id": "syllabus.agr.sub.1",
       "aliases": [
-        "minimum support"
+        "minimum support",
+        "procurement"
       ],
       "level": "microtopic"
     },
@@ -6348,7 +7895,9 @@
       "label": "Input & price subsidies",
       "parent_id": "syllabus.agr.sub.1",
       "aliases": [
-        "public investment"
+        "public investment",
+        "subsid",
+        "fertiliser"
       ],
       "level": "microtopic"
     },
@@ -6357,7 +7906,9 @@
       "label": "Crop insurance & farm credit",
       "parent_id": "syllabus.agr.sub.1",
       "aliases": [
-        "kisan credit"
+        "kisan credit",
+        "insurance",
+        "pmfby"
       ],
       "level": "microtopic"
     },
@@ -6367,7 +7918,9 @@
       "parent_id": "syllabus.agr.sub.1",
       "aliases": [
         "edible oil",
-        "vegetable oils"
+        "vegetable oils",
+        "import",
+        "apple"
       ],
       "level": "microtopic"
     },
@@ -6375,7 +7928,10 @@
       "id": "syllabus.agr.sub.2.public-distribution-system",
       "label": "Public Distribution System",
       "parent_id": "syllabus.agr.sub.2",
-      "aliases": [],
+      "aliases": [
+        "distribution",
+        "biometric"
+      ],
       "level": "microtopic"
     },
     {
@@ -6393,7 +7949,9 @@
       "label": "Buffer stocks & FCI",
       "parent_id": "syllabus.agr.sub.2",
       "aliases": [
-        "price of rice"
+        "price of rice",
+        "buffer",
+        "grains"
       ],
       "level": "microtopic"
     },
@@ -6401,14 +7959,19 @@
       "id": "syllabus.agr.sub.3.livestock-dairy",
       "label": "Livestock & dairy",
       "parent_id": "syllabus.agr.sub.3",
-      "aliases": [],
+      "aliases": [
+        "livestock",
+        "dairy"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.agr.sub.3.fisheries-aquaculture",
       "label": "Fisheries & aquaculture",
       "parent_id": "syllabus.agr.sub.3",
-      "aliases": [],
+      "aliases": [
+        "aquaculture"
+      ],
       "level": "microtopic"
     },
     {
@@ -6424,7 +7987,11 @@
       "id": "syllabus.agr.fp.1.scope-significance-of-food-processing",
       "label": "Scope & significance of food processing",
       "parent_id": "syllabus.agr.fp.1",
-      "aliases": [],
+      "aliases": [
+        "scope",
+        "significance",
+        "perishable"
+      ],
       "level": "microtopic"
     },
     {
@@ -6433,7 +8000,9 @@
       "parent_id": "syllabus.agr.fp.1",
       "aliases": [
         "supply chain",
-        "small processing"
+        "small processing",
+        "marketing",
+        "acceptance"
       ],
       "level": "microtopic"
     },
@@ -6441,7 +8010,10 @@
       "id": "syllabus.agr.fp.1.policy-location-of-food-processing",
       "label": "Policy & location of food processing",
       "parent_id": "syllabus.agr.fp.1",
-      "aliases": [],
+      "aliases": [
+        "localisation",
+        "certification"
+      ],
       "level": "microtopic"
     },
     {
@@ -6456,7 +8028,9 @@
       "label": "Constituent Assembly & making",
       "parent_id": "syllabus.pol.const.1",
       "aliases": [
-        "constitution day"
+        "constitution day",
+        "constituent",
+        "drafting"
       ],
       "level": "microtopic"
     },
@@ -6464,7 +8038,10 @@
       "id": "syllabus.pol.const.1.citizenship",
       "label": "Citizenship",
       "parent_id": "syllabus.pol.const.1",
-      "aliases": [],
+      "aliases": [
+        "citizenship",
+        "domicile"
+      ],
       "level": "microtopic"
     },
     {
@@ -6474,7 +8051,11 @@
       "aliases": [
         "economic liberty",
         "mind of",
-        "name of the constitution"
+        "name of the constitution",
+        "preamble",
+        "republic",
+        "status",
+        "purpose"
       ],
       "level": "microtopic"
     },
@@ -6484,7 +8065,8 @@
       "parent_id": "syllabus.pol.const.2",
       "aliases": [
         "basic structure",
-        "amending power"
+        "amending power",
+        "coelho"
       ],
       "level": "microtopic"
     },
@@ -6514,7 +8096,11 @@
       "parent_id": "syllabus.pol.const.3",
       "aliases": [
         "article 14",
-        "bharat ratna"
+        "bharat ratna",
+        "untouchab",
+        "reservation",
+        "discretion",
+        "padma"
       ],
       "level": "microtopic"
     },
@@ -6522,7 +8108,10 @@
       "id": "syllabus.pol.const.3.right-to-freedom-art-19",
       "label": "Right to freedom (Art 19)",
       "parent_id": "syllabus.pol.const.3",
-      "aliases": [],
+      "aliases": [
+        "residence",
+        "speech"
+      ],
       "level": "microtopic"
     },
     {
@@ -6531,7 +8120,12 @@
       "parent_id": "syllabus.pol.const.3",
       "aliases": [
         "article 21",
-        "due process"
+        "due process",
+        "privacy",
+        "crackers",
+        "marry",
+        "transgender",
+        "aadhaar"
       ],
       "level": "microtopic"
     },
@@ -6539,7 +8133,10 @@
       "id": "syllabus.pol.const.3.right-against-exploitation-others",
       "label": "Right against exploitation & others",
       "parent_id": "syllabus.pol.const.3",
-      "aliases": [],
+      "aliases": [
+        "exploitation",
+        "property"
+      ],
       "level": "microtopic"
     },
     {
@@ -6549,7 +8146,8 @@
       "aliases": [
         "law under",
         "gender justice",
-        "rights as"
+        "rights as",
+        "claims"
       ],
       "level": "microtopic"
     },
@@ -6560,7 +8158,9 @@
       "aliases": [
         "part iv",
         "welfare state",
-        "concentration of wealth"
+        "concentration of wealth",
+        "directive",
+        "added"
       ],
       "level": "microtopic"
     },
@@ -6584,7 +8184,11 @@
       "id": "syllabus.pol.const.5.amendment-procedure",
       "label": "Amendment procedure",
       "parent_id": "syllabus.pol.const.5",
-      "aliases": [],
+      "aliases": [
+        "amend",
+        "addition",
+        "ratification"
+      ],
       "level": "microtopic"
     },
     {
@@ -6592,7 +8196,8 @@
       "label": "Schedules (5th, 6th, 9th)",
       "parent_id": "syllabus.pol.const.5",
       "aliases": [
-        "scheduled area"
+        "scheduled area",
+        "schedule"
       ],
       "level": "microtopic"
     },
@@ -6600,7 +8205,9 @@
       "id": "syllabus.pol.const.5.special-provisions-j-k-ladakh-others",
       "label": "Special provisions: J&K, Ladakh & others",
       "parent_id": "syllabus.pol.const.5",
-      "aliases": [],
+      "aliases": [
+        "ladakh"
+      ],
       "level": "microtopic"
     },
     {
@@ -6609,7 +8216,8 @@
       "parent_id": "syllabus.pol.const.5",
       "aliases": [
         "parts of the constitution",
-        "high courts"
+        "high courts",
+        "emergency"
       ],
       "level": "microtopic"
     },
@@ -6620,7 +8228,11 @@
       "aliases": [
         "union and state",
         "federal supremacy",
-        "internal disturbance"
+        "internal disturbance",
+        "centre-state",
+        "prison",
+        "federalism",
+        "feature"
       ],
       "level": "microtopic"
     },
@@ -6628,7 +8240,10 @@
       "id": "syllabus.pol.fed.1.cooperative-competitive-federalism",
       "label": "Cooperative & competitive federalism",
       "parent_id": "syllabus.pol.fed.1",
-      "aliases": [],
+      "aliases": [
+        "cooperative",
+        "trust"
+      ],
       "level": "microtopic"
     },
     {
@@ -6636,7 +8251,11 @@
       "label": "Asymmetric federalism & special regions",
       "parent_id": "syllabus.pol.fed.1",
       "aliases": [
-        "north eastern"
+        "north eastern",
+        "asymmetric",
+        "north-eastern",
+        "delhi",
+        "lieutenant"
       ],
       "level": "microtopic"
     },
@@ -6652,7 +8271,8 @@
       "label": "Regional parties & State autonomy",
       "parent_id": "syllabus.pol.fed.1",
       "aliases": [
-        "regional parties"
+        "regional parties",
+        "autonomy"
       ],
       "level": "microtopic"
     },
@@ -6661,7 +8281,8 @@
       "label": "Finance Commission",
       "parent_id": "syllabus.pol.fed.2",
       "aliases": [
-        "finance commission"
+        "finance commission",
+        "devolution"
       ],
       "level": "microtopic"
     },
@@ -6686,7 +8307,13 @@
       "id": "syllabus.pol.fed.3.governor-s-role-discretion",
       "label": "Governor's role & discretion",
       "parent_id": "syllabus.pol.fed.3",
-      "aliases": [],
+      "aliases": [
+        "assent",
+        "discretion",
+        "immunit",
+        "sarkaria",
+        "ordinance"
+      ],
       "level": "microtopic"
     },
     {
@@ -6701,7 +8328,10 @@
       "label": "Panchayati Raj",
       "parent_id": "syllabus.pol.fed.4",
       "aliases": [
-        "gram swaraj"
+        "gram swaraj",
+        "panchayat",
+        "samiti",
+        "grassroots"
       ],
       "level": "microtopic"
     },
@@ -6710,7 +8340,9 @@
       "label": "Urban local bodies",
       "parent_id": "syllabus.pol.fed.4",
       "aliases": [
-        "urban local"
+        "urban local",
+        "municipal",
+        "merging"
       ],
       "level": "microtopic"
     },
@@ -6727,7 +8359,8 @@
       "parent_id": "syllabus.pol.fed.4",
       "aliases": [
         "local self",
-        "local bodies"
+        "local bodies",
+        "decentralisation"
       ],
       "level": "microtopic"
     },
@@ -6735,21 +8368,28 @@
       "id": "syllabus.pol.sep.1.checks-balances",
       "label": "Checks & balances",
       "parent_id": "syllabus.pol.sep.1",
-      "aliases": [],
+      "aliases": [
+        "checks",
+        "separation"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.pol.sep.1.ordinance-power",
       "label": "Ordinance power",
       "parent_id": "syllabus.pol.sep.1",
-      "aliases": [],
+      "aliases": [
+        "ordinance"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.pol.sep.2.tribunals",
       "label": "Tribunals",
       "parent_id": "syllabus.pol.sep.2",
-      "aliases": [],
+      "aliases": [
+        "tribunal"
+      ],
       "level": "microtopic"
     },
     {
@@ -6757,7 +8397,8 @@
       "label": "ADR: Lok Adalats & arbitration",
       "parent_id": "syllabus.pol.sep.2",
       "aliases": [
-        "lok adalat"
+        "lok adalat",
+        "arbitration"
       ],
       "level": "microtopic"
     },
@@ -6775,7 +8416,11 @@
       "id": "syllabus.pol.sep.2.criminal-justice-procedure",
       "label": "Criminal justice & procedure",
       "parent_id": "syllabus.pol.sep.2",
-      "aliases": [],
+      "aliases": [
+        "custody",
+        "parole",
+        "offences"
+      ],
       "level": "microtopic"
     },
     {
@@ -6784,7 +8429,10 @@
       "parent_id": "syllabus.pol.comp.1",
       "aliases": [
         "parliamentary sovereignty",
-        "prime minister"
+        "prime minister",
+        "pardon",
+        "separation",
+        "british"
       ],
       "level": "microtopic"
     },
@@ -6792,14 +8440,18 @@
       "id": "syllabus.pol.comp.1.comparative-rights-secularism",
       "label": "Comparative rights & secularism",
       "parent_id": "syllabus.pol.comp.1",
-      "aliases": [],
+      "aliases": [
+        "secular"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.pol.comp.1.comparative-judiciaries",
       "label": "Comparative judiciaries",
       "parent_id": "syllabus.pol.comp.1",
-      "aliases": [],
+      "aliases": [
+        "collegium"
+      ],
       "level": "microtopic"
     },
     {
@@ -6818,7 +8470,12 @@
       "id": "syllabus.pol.parl.1.presiding-officers",
       "label": "Presiding officers",
       "parent_id": "syllabus.pol.parl.1",
-      "aliases": [],
+      "aliases": [
+        "speaker",
+        "presiding",
+        "chairman",
+        "vice-president"
+      ],
       "level": "microtopic"
     },
     {
@@ -6827,7 +8484,8 @@
       "parent_id": "syllabus.pol.parl.1",
       "aliases": [
         "legislative council",
-        "state legislature"
+        "state legislature",
+        "assembly"
       ],
       "level": "microtopic"
     },
@@ -6836,7 +8494,8 @@
       "label": "Disqualification & office of profit",
       "parent_id": "syllabus.pol.parl.1",
       "aliases": [
-        "office of profit"
+        "office of profit",
+        "disqualif"
       ],
       "level": "microtopic"
     },
@@ -6846,7 +8505,8 @@
       "parent_id": "syllabus.pol.parl.2",
       "aliases": [
         "private member",
-        "unfair means"
+        "unfair means",
+        "lapse"
       ],
       "level": "microtopic"
     },
@@ -6854,7 +8514,9 @@
       "id": "syllabus.pol.parl.2.parliamentary-committees",
       "label": "Parliamentary committees",
       "parent_id": "syllabus.pol.parl.2",
-      "aliases": [],
+      "aliases": [
+        "standing"
+      ],
       "level": "microtopic"
     },
     {
@@ -6863,7 +8525,8 @@
       "parent_id": "syllabus.pol.parl.2",
       "aliases": [
         "money bill",
-        "finance bill"
+        "finance bill",
+        "mplads"
       ],
       "level": "microtopic"
     },
@@ -6872,7 +8535,9 @@
       "label": "Executive accountability & questions",
       "parent_id": "syllabus.pol.parl.2",
       "aliases": [
-        "council of ministers"
+        "council of ministers",
+        "accountability",
+        "regulators"
       ],
       "level": "microtopic"
     },
@@ -6881,7 +8546,9 @@
       "label": "Anti-defection law",
       "parent_id": "syllabus.pol.parl.3",
       "aliases": [
-        "tenth schedule"
+        "tenth schedule",
+        "defection",
+        "speaker"
       ],
       "level": "microtopic"
     },
@@ -6889,14 +8556,20 @@
       "id": "syllabus.pol.parl.3.decline-of-parliament",
       "label": "Decline of Parliament",
       "parent_id": "syllabus.pol.parl.3",
-      "aliases": [],
+      "aliases": [
+        "declin",
+        "marginalised"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.pol.exe.1.president-election-powers",
       "label": "President: election & powers",
       "parent_id": "syllabus.pol.exe.1",
-      "aliases": [],
+      "aliases": [
+        "pardon",
+        "ordinance"
+      ],
       "level": "microtopic"
     },
     {
@@ -6914,35 +8587,49 @@
       "id": "syllabus.pol.exe.1.vice-president",
       "label": "Vice-President",
       "parent_id": "syllabus.pol.exe.1",
-      "aliases": [],
+      "aliases": [
+        "vice-president"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.pol.exe.1.ministers-ministries",
       "label": "Ministers & ministries",
       "parent_id": "syllabus.pol.exe.1",
-      "aliases": [],
+      "aliases": [
+        "ministry",
+        "department"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.pol.exe.2.appointments-collegium",
       "label": "Appointments & collegium",
       "parent_id": "syllabus.pol.exe.2",
-      "aliases": [],
+      "aliases": [
+        "appoint",
+        "collegium",
+        "retired"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.pol.exe.2.judicial-independence-accountability",
       "label": "Judicial independence & accountability",
       "parent_id": "syllabus.pol.exe.2",
-      "aliases": [],
+      "aliases": [
+        "independence",
+        "accountability"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.pol.exe.2.writs-jurisdiction",
       "label": "Writs & jurisdiction",
       "parent_id": "syllabus.pol.exe.2",
-      "aliases": [],
+      "aliases": [
+        "jurisdiction"
+      ],
       "level": "microtopic"
     },
     {
@@ -6951,7 +8638,8 @@
       "parent_id": "syllabus.pol.exe.3",
       "aliases": [
         "judicial review",
-        "high courts"
+        "high courts",
+        "coelho"
       ],
       "level": "microtopic"
     },
@@ -6959,7 +8647,12 @@
       "id": "syllabus.pol.exe.3.judicial-activism-pil-judicial-legislation",
       "label": "Judicial activism, PIL & judicial legislation",
       "parent_id": "syllabus.pol.exe.3",
-      "aliases": [],
+      "aliases": [
+        "activism",
+        "legislation",
+        "constitutionalisation",
+        "morality"
+      ],
       "level": "microtopic"
     },
     {
@@ -6967,7 +8660,8 @@
       "label": "Pressure groups & lobbies",
       "parent_id": "syllabus.pol.exe.4",
       "aliases": [
-        "business associations"
+        "business associations",
+        "pressure"
       ],
       "level": "microtopic"
     },
@@ -6988,7 +8682,11 @@
         "model code",
         "electoral college",
         "nari shakti",
-        "value of"
+        "value of",
+        "rolls",
+        "nomination",
+        "winning",
+        "constituenc"
       ],
       "level": "microtopic"
     },
@@ -6997,7 +8695,8 @@
       "label": "Electoral reforms & simultaneous polls",
       "parent_id": "syllabus.pol.rpa.1",
       "aliases": [
-        "one nation"
+        "one nation",
+        "simultaneous"
       ],
       "level": "microtopic"
     },
@@ -7006,7 +8705,9 @@
       "label": "Disqualification & election disputes",
       "parent_id": "syllabus.pol.rpa.1",
       "aliases": [
-        "corrupt practices"
+        "corrupt practices",
+        "disqualif",
+        "disputes"
       ],
       "level": "microtopic"
     },
@@ -7015,7 +8716,8 @@
       "label": "Party system",
       "parent_id": "syllabus.pol.rpa.2",
       "aliases": [
-        "party system"
+        "party system",
+        "parties"
       ],
       "level": "microtopic"
     },
@@ -7023,7 +8725,10 @@
       "id": "syllabus.pol.rpa.2.political-funding",
       "label": "Political funding",
       "parent_id": "syllabus.pol.rpa.2",
-      "aliases": [],
+      "aliases": [
+        "funding",
+        "bonds"
+      ],
       "level": "microtopic"
     },
     {
@@ -7039,7 +8744,9 @@
       "id": "syllabus.pol.bodies.1.cag-attorney-general",
       "label": "CAG & Attorney General",
       "parent_id": "syllabus.pol.bodies.1",
-      "aliases": [],
+      "aliases": [
+        "attorney"
+      ],
       "level": "microtopic"
     },
     {
@@ -7055,7 +8762,12 @@
       "id": "syllabus.pol.bodies.2.regulators-their-independence",
       "label": "Regulators & their independence",
       "parent_id": "syllabus.pol.bodies.2",
-      "aliases": [],
+      "aliases": [
+        "regulat",
+        "competition",
+        "petroleum",
+        "independent"
+      ],
       "level": "microtopic"
     },
     {
@@ -7063,7 +8775,8 @@
       "label": "Human rights & social justice commissions",
       "parent_id": "syllabus.pol.bodies.2",
       "aliases": [
-        "human rights"
+        "human rights",
+        "ncpcr"
       ],
       "level": "microtopic"
     },
@@ -7071,7 +8784,10 @@
       "id": "syllabus.pol.bodies.2.anti-corruption-bodies-lokpal-ed",
       "label": "Anti-corruption bodies (Lokpal, ED)",
       "parent_id": "syllabus.pol.bodies.2",
-      "aliases": [],
+      "aliases": [
+        "lokpal",
+        "enforcement"
+      ],
       "level": "microtopic"
     },
     {
@@ -7079,7 +8795,8 @@
       "label": "Quasi-judicial & environment bodies",
       "parent_id": "syllabus.pol.bodies.2",
       "aliases": [
-        "green tribunal"
+        "green tribunal",
+        "quasi-judicial"
       ],
       "level": "microtopic"
     },
@@ -7087,7 +8804,12 @@
       "id": "syllabus.gov.pol.1.policy-design-implementation-gaps",
       "label": "Policy design & implementation gaps",
       "parent_id": "syllabus.gov.pol.1",
-      "aliases": [],
+      "aliases": [
+        "implementation",
+        "decision-making",
+        "non-integrated",
+        "rights-based"
+      ],
       "level": "microtopic"
     },
     {
@@ -7103,7 +8825,10 @@
       "id": "syllabus.gov.pol.2.niti-aayog-planning",
       "label": "NITI Aayog & planning",
       "parent_id": "syllabus.gov.pol.2",
-      "aliases": [],
+      "aliases": [
+        "planning",
+        "multi-level"
+      ],
       "level": "microtopic"
     },
     {
@@ -7111,7 +8836,8 @@
       "label": "Cooperative federalism in schemes",
       "parent_id": "syllabus.gov.pol.2",
       "aliases": [
-        "centrally sponsored"
+        "centrally sponsored",
+        "cooperative"
       ],
       "level": "microtopic"
     },
@@ -7131,7 +8857,9 @@
       "parent_id": "syllabus.gov.dev.1",
       "aliases": [
         "civil society",
-        "social capital"
+        "social capital",
+        "non-state",
+        "anti-state"
       ],
       "level": "microtopic"
     },
@@ -7139,77 +8867,112 @@
       "id": "syllabus.gov.dev.1.partnerships-donors-charities",
       "label": "Partnerships, donors & charities",
       "parent_id": "syllabus.gov.dev.1",
-      "aliases": [],
+      "aliases": [
+        "donor",
+        "partnership",
+        "collaboration",
+        "charitable",
+        "cooperation"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.gov.dev.2.self-help-groups",
       "label": "Self-help groups",
       "parent_id": "syllabus.gov.dev.2",
-      "aliases": [],
+      "aliases": [
+        "self-help",
+        "microfinanc"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.gov.dev.2.cooperatives",
       "label": "Cooperatives",
       "parent_id": "syllabus.gov.dev.2",
-      "aliases": [],
+      "aliases": [
+        "cooperative"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.gov.vul.1.sc-st-welfare-reservations",
       "label": "SC/ST welfare & reservations",
       "parent_id": "syllabus.gov.vul.1",
-      "aliases": [],
+      "aliases": [
+        "scheduled",
+        "reservation",
+        "affirmative",
+        "tribal"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.gov.vul.1.obcs-backward-class-commissions",
       "label": "OBCs & backward class commissions",
       "parent_id": "syllabus.gov.vul.1",
-      "aliases": [],
+      "aliases": [
+        "backward"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.gov.vul.1.welfare-scheme-performance",
       "label": "Welfare scheme performance",
       "parent_id": "syllabus.gov.vul.1",
-      "aliases": [],
+      "aliases": [
+        "welfare",
+        "mgnrega"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.gov.vul.2.women-laws-institutions",
       "label": "Women: laws & institutions",
       "parent_id": "syllabus.gov.vul.2",
-      "aliases": [],
+      "aliases": [
+        "maternity",
+        "gender"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.gov.vul.2.children-policy-protection",
       "label": "Children: policy & protection",
       "parent_id": "syllabus.gov.vul.2",
-      "aliases": [],
+      "aliases": [
+        "ncpcr"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.gov.vul.3.persons-with-disabilities",
       "label": "Persons with disabilities",
       "parent_id": "syllabus.gov.vul.3",
-      "aliases": [],
+      "aliases": [
+        "disab"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.gov.vul.3.elderly-unorganised-workers-pensions",
       "label": "Elderly, unorganised workers & pensions",
       "parent_id": "syllabus.gov.vul.3",
-      "aliases": [],
+      "aliases": [
+        "elderly",
+        "pension",
+        "maan-dhan"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.gov.vul.3.transgender-persons-minorities",
       "label": "Transgender persons & minorities",
       "parent_id": "syllabus.gov.vul.3",
-      "aliases": [],
+      "aliases": [
+        "transgender",
+        "minorit"
+      ],
       "level": "microtopic"
     },
     {
@@ -7228,7 +8991,9 @@
       "aliases": [
         "public health",
         "primary health",
-        "private sector"
+        "private sector",
+        "universal",
+        "healthcare"
       ],
       "level": "microtopic"
     },
@@ -7236,7 +9001,11 @@
       "id": "syllabus.gov.soc.1.maternal-child-health",
       "label": "Maternal & child health",
       "parent_id": "syllabus.gov.soc.1",
-      "aliases": [],
+      "aliases": [
+        "janani",
+        "matritva",
+        "maternal"
+      ],
       "level": "microtopic"
     },
     {
@@ -7245,7 +9014,9 @@
       "parent_id": "syllabus.gov.soc.1",
       "aliases": [
         "food safety",
-        "fast food"
+        "fast food",
+        "anaemia",
+        "nutrition"
       ],
       "level": "microtopic"
     },
@@ -7254,7 +9025,8 @@
       "label": "Water, sanitation & environmental health",
       "parent_id": "syllabus.gov.soc.1",
       "aliases": [
-        "climate and health"
+        "climate and health",
+        "sanitation"
       ],
       "level": "microtopic"
     },
@@ -7263,7 +9035,8 @@
       "label": "Ageing & emerging health challenges",
       "parent_id": "syllabus.gov.soc.1",
       "aliases": [
-        "life expectancy"
+        "life expectancy",
+        "ageing"
       ],
       "level": "microtopic"
     },
@@ -7272,7 +9045,10 @@
       "label": "School education & RTE",
       "parent_id": "syllabus.gov.soc.2",
       "aliases": [
-        "primary education"
+        "primary education",
+        "school",
+        "teacher",
+        "remote"
       ],
       "level": "microtopic"
     },
@@ -7281,7 +9057,10 @@
       "label": "Higher education",
       "parent_id": "syllabus.gov.soc.2",
       "aliases": [
-        "foreign educational"
+        "foreign educational",
+        "higher",
+        "university",
+        "unnat"
       ],
       "level": "microtopic"
     },
@@ -7290,7 +9069,8 @@
       "label": "Examinations & education policy",
       "parent_id": "syllabus.gov.soc.2",
       "aliases": [
-        "welfare obligation"
+        "welfare obligation",
+        "examination"
       ],
       "level": "microtopic"
     },
@@ -7300,7 +9080,10 @@
       "parent_id": "syllabus.gov.soc.3",
       "aliases": [
         "prior learning",
-        "earn while"
+        "earn while",
+        "skill",
+        "vocational",
+        "kaushal"
       ],
       "level": "microtopic"
     },
@@ -7320,7 +9103,9 @@
       "id": "syllabus.gov.soc.3.employment-career-services",
       "label": "Employment & career services",
       "parent_id": "syllabus.gov.soc.3",
-      "aliases": [],
+      "aliases": [
+        "career"
+      ],
       "level": "microtopic"
     },
     {
@@ -7329,7 +9114,10 @@
       "parent_id": "syllabus.gov.pov.1",
       "aliases": [
         "poverty estimates",
-        "poverty line"
+        "poverty line",
+        "multidimensional",
+        "paradox",
+        "estimates"
       ],
       "level": "microtopic"
     },
@@ -7337,7 +9125,13 @@
       "id": "syllabus.gov.pov.1.hunger-malnutrition",
       "label": "Hunger & malnutrition",
       "parent_id": "syllabus.gov.pov.1",
-      "aliases": [],
+      "aliases": [
+        "hunger",
+        "malnutrition",
+        "nutrition",
+        "millet",
+        "anaemia"
+      ],
       "level": "microtopic"
     },
     {
@@ -7345,7 +9139,9 @@
       "label": "Anti-poverty programmes",
       "parent_id": "syllabus.gov.pov.1",
       "aliases": [
-        "inflation and unemployment"
+        "inflation and unemployment",
+        "alleviation",
+        "programmes"
       ],
       "level": "microtopic"
     },
@@ -7353,14 +9149,22 @@
       "id": "syllabus.gov.trans.1.transparency-public-morality",
       "label": "Transparency & public morality",
       "parent_id": "syllabus.gov.trans.1",
-      "aliases": [],
+      "aliases": [
+        "transparency",
+        "morality",
+        "trust"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.gov.trans.1.whistleblowers-corporate-accountability",
       "label": "Whistleblowers & corporate accountability",
       "parent_id": "syllabus.gov.trans.1",
-      "aliases": [],
+      "aliases": [
+        "whistleblow",
+        "satyam",
+        "corporate"
+      ],
       "level": "microtopic"
     },
     {
@@ -7368,7 +9172,10 @@
       "label": "e-Governance models & issues",
       "parent_id": "syllabus.gov.trans.2",
       "aliases": [
-        "good governance"
+        "good governance",
+        "e-governance",
+        "interactive",
+        "user-centric"
       ],
       "level": "microtopic"
     },
@@ -7376,7 +9183,9 @@
       "id": "syllabus.gov.trans.2.aadhaar-digital-identity",
       "label": "Aadhaar & digital identity",
       "parent_id": "syllabus.gov.trans.2",
-      "aliases": [],
+      "aliases": [
+        "aadhaar"
+      ],
       "level": "microtopic"
     },
     {
@@ -7386,7 +9195,8 @@
       "aliases": [
         "digital india",
         "digital illiteracy",
-        "digital commerce"
+        "digital commerce",
+        "digitalisation"
       ],
       "level": "microtopic"
     },
@@ -7394,28 +9204,43 @@
       "id": "syllabus.gov.trans.3.citizens-charter",
       "label": "Citizens' charter",
       "parent_id": "syllabus.gov.trans.3",
-      "aliases": [],
+      "aliases": [
+        "charter"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.gov.trans.3.service-delivery-participation",
       "label": "Service delivery & participation",
       "parent_id": "syllabus.gov.trans.3",
-      "aliases": [],
+      "aliases": [
+        "delivery",
+        "participation",
+        "decision-making"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.gov.cs.1.civil-service-reform",
       "label": "Civil service reform",
       "parent_id": "syllabus.gov.cs.1",
-      "aliases": [],
+      "aliases": [
+        "generalist",
+        "karmayogi"
+      ],
       "level": "microtopic"
     },
     {
       "id": "syllabus.gov.cs.1.role-ethos-of-bureaucracy",
       "label": "Role & ethos of bureaucracy",
       "parent_id": "syllabus.gov.cs.1",
-      "aliases": [],
+      "aliases": [
+        "bureaucra",
+        "ethos",
+        "perception",
+        "enabler",
+        "neutrality"
+      ],
       "level": "microtopic"
     },
     {
