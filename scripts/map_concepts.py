@@ -1,15 +1,31 @@
 """Generate portable many-to-many concept links; no runtime AI required."""
 import json,re,pathlib,collections,unicodedata
 from difflib import SequenceMatcher
+import csv,hashlib
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 T=json.loads((ROOT/'taxonomy/concepts.json').read_text())
 N={n['id']:n for n in T['nodes']}
 R=collections.defaultdict(list)
+P=collections.defaultdict(list)
+ALIASES=[(n['id'],re.compile(r'(?<!\w)'+re.escape(a.casefold())+r'(?!\w)'),a) for n in N.values() for a in n['aliases']]
+STOP=set('the a an of in to and or is are was were with for on by as which what how why following india indian statement statements given above correct consider regarding about'.split())
 for row in json.loads((ROOT/'taxonomy/reference-mappings.json').read_text()):
-    R[(row['year'],'mains-'+row['paper'].lower(),row['number'])].append(row)
+    if row['paper']=='PRELIMS':P[row['year']].append(row)
+    else:R[(row['year'],'mains-'+row['paper'].lower(),row['number'])].append(row)
 def tokens(s):
     return set(re.findall(r'\w+',unicodedata.normalize('NFKC',s).casefold()))
 def reference_match(q):
+    if q['paper']=='prelims-gs1':
+        a=tokens(q['text'])-STOP
+        scored=[]
+        for row in P[q['year']]:
+            b=tokens(row['summary'])-STOP
+            if len(b)<3:continue
+            overlap=len(a&b)
+            if overlap>=3 and overlap/len(b)>=.8:scored.append((overlap/len(b),overlap,row))
+        scored.sort(key=lambda x:(x[0],x[1]),reverse=True)
+        if scored and (len(scored)==1 or scored[0][0]-scored[1][0]>=.15):return scored[0][2]
+        return None
     candidates=[]
     for row in R.get((q['year'],q['paper'],str(q.get('number'))),[]):
         a,b=tokens(q['text']),tokens(row['summary'])
@@ -20,10 +36,8 @@ def match(q):
     # Stem only: options can be distractors.
     s=q['text'].casefold()
     found={}
-    for n in N.values():
-        for alias in n['aliases']:
-            if re.search(r'(?<!\w)'+re.escape(alias.casefold())+r'(?!\w)',s):
-                found[n['id']]=('stem_alias',alias);break
+    for id,pattern,alias in ALIASES:
+        if id not in found and pattern.search(s):found[id]=('stem_alias',alias)
     # Constitutional article numbers are meaningful only in constitutional context.
     if re.search(r'\bconstitution(?:al)?\b',s) or (q.get('topics') or [''])[0]=='Indian Polity and Governance':
         for m in re.finditer(r'\barticles?\s+(\d+[a-z]?)\b',s):
@@ -32,7 +46,7 @@ def match(q):
     row=reference_match(q)
     if row:
         for id in row['concept_ids']:
-            if id in N:found[id]=('reference_number_marks_text',row['summary'])
+            if id in N:found[id]=(('reference_summary_text' if q['paper']=='prelims-gs1' else 'reference_number_marks_text'),row['summary'])
     return [{'question_id':q['id'],'concept_id':id,'method':method,'evidence':evidence,'status':'candidate','taxonomy_version':T['version']} for id,(method,evidence) in sorted(found.items())]
 def main():
     out=ROOT/'release';out.mkdir(exist_ok=True)
@@ -40,12 +54,29 @@ def main():
     if not src.exists():raise SystemExit('Run build_release.py first')
     links=[];counts=collections.defaultdict(set); related=collections.defaultdict(set)
     for e in T['edges']:related[e['source']].add(e['target'])
+    paper_by_id={};direct=collections.defaultdict(set);methods=collections.Counter()
     for line in src.open():
-        q=json.loads(line);links.extend(match(q))
+        q=json.loads(line);paper_by_id[q['id']]=q['paper'];links.extend(match(q))
+    for link in links:
+        direct[link['concept_id']].add(link['question_id']);methods[link['method']]+=1
+    graph=[]
+    for n in N.values():
+        item={'@id':'urn:upsc:concept:'+n['id'],'@type':'skos:Concept','skos:prefLabel':n['label'],'skos:altLabel':n['aliases']}
+        if n['parent_id']:item['skos:broader']={'@id':'urn:upsc:concept:'+n['parent_id']}
+        for e in T['edges']:
+            if e['source']==n['id']:item.setdefault('skos:'+e['type'],[]).append({'@id':'urn:upsc:concept:'+e['target']})
+        graph.append(item)
+    (out/'concepts.jsonld').write_text(json.dumps({'@context':{'skos':'http://www.w3.org/2004/02/skos/core#'},'@graph':graph},ensure_ascii=False,indent=2)+'\n')
+    (out/'mapping-summary.json').write_text(json.dumps({'methods':dict(methods),'linked_by_paper':dict(collections.Counter(paper_by_id[q] for q in {l['question_id'] for l in links}))},indent=2)+'\n')
     for link in links:
         id=link['concept_id'];qid=link['question_id']
         while id:
             counts[id].add(qid);id=N[id]['parent_id']
+    with (out/'concept-coverage.csv').open('w',newline='') as fp:
+        writer=csv.writer(fp);writer.writerow(['concept_id','label','paper','direct_count','including_descendants'])
+        for id in sorted(N):
+            for paper in sorted(set(paper_by_id.values())):
+                writer.writerow([id,N[id]['label'],paper,sum(paper_by_id[q]==paper for q in direct[id]),sum(paper_by_id[q]==paper for q in counts[id])])
     (out/'concept-links.jsonl').write_text(''.join(json.dumps(l,ensure_ascii=False)+'\n' for l in links))
     (out/'concepts.json').write_text(json.dumps(T,ensure_ascii=False,indent=2)+'\n')
     (out/'concept-coverage.json').write_text(json.dumps({'status':'expanded_candidate','linked_questions':len({l['question_id'] for l in links}),'direct_links':len(links),'counts_including_descendants':{k:len(counts[k]) for k in sorted(N)}},indent=2)+'\n')
