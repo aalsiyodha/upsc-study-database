@@ -3,10 +3,14 @@
 Original contributions owned by the project are available under the following terms.
 
 ## Community use
-Individuals and independent developer projects operated on their own behalf may use, copy, modify, integrate and share the licensed material worldwide, royalty-free, including in free or paid applications. Personal study and independent academic research are also permitted. Attribution is required. Independent developers who monetize their applications are encouraged to notify the maintainer voluntarily; notification is not a condition of this permission. Standalone commercial resale or sublicensing of the database itself, as opposed to using it within an application, requires separate written permission under this license.
+Individuals and independent developer projects acting on their own behalf may use, copy, modify, integrate and share the licensed material worldwide, royalty-free, for personal study, independent academic research and genuinely free, non-commercial applications, with attribution. No prior approval is required for these uses. Independent applications may remain proprietary.
 
-## Institutional and commercial arrangements
-Coaching institutes, companies, educational institutions and other organizations seeking to integrate or deploy the material on their behalf must contact the maintainer for a separate written licensing agreement, except where applicable law or an existing license already permits the use. This includes contractors acting on their behalf. Independent individual developers may charge for their own applications without a separate agreement; ordinary personal use by students or employees is also permitted. Institutional arrangements may include annual licensing fees, revenue sharing, data-sharing partnerships, or a written fee waiver. No fixed pricing is established.
+## Monetization and institutional arrangements
+Before monetizing an application that uses the licensed material, obtain the maintainer's written permission. Monetization includes paid access, subscriptions, advertising, sponsorship in exchange for commercial promotion, paid features using the material, and commercial resale or sublicensing of the database. Merely notifying the maintainer is not sufficient; permission must be granted before monetized use begins. Independent developers are welcome to request a royalty-free commercial arrangement, which may be granted or declined at the maintainer's discretion.
+
+Coaching institutes, companies, educational institutions and other organizations seeking to integrate or deploy the material on their behalf must obtain a separate written licensing agreement, including where contractors act on their behalf. Ordinary personal study by students or employees is permitted. Institutional arrangements may include annual licensing fees, revenue sharing, data-sharing partnerships or a written fee waiver. No fixed pricing is established.
+
+These restrictions apply only to rights granted under this license, not to uses independently permitted by applicable law or an existing valid license.
 
 ## Attribution
 Credit UPSC Study Database by [aalsiyodha](https://github.com/aalsiyodha), link to the [repository](https://github.com/aalsiyodha/upsc-study-database) and this license, and indicate material modifications when sharing licensed material. Independent application code need not be open-sourced. Do not imply endorsement. Recipients must comply with the permissions applicable to their own use.
