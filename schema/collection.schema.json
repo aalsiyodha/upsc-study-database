@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "collection_id",
+    "provider",
+    "title",
+    "origin_kind",
+    "rights"
+  ],
+  "properties": {
+    "collection_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,79}$"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "origin_kind": {
+      "const": "licensed_test_series"
+    },
+    "rights": {
+      "type": "object",
+      "required": [
+        "status",
+        "permission_id",
+        "attribution"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "private_use",
+            "licensed_redistribution"
+          ]
+        },
+        "permission_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

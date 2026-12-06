@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [v1-dataset-hardening]
-    paths: ['scripts/structured_acquire.py','scripts/reconcile_structured.py','scripts/test_structured_hardening.py','sources/structured-sources.json','.github/workflows/structured-hardening.yml']
+    paths: ['scripts/structured_acquire.py','scripts/reconcile_structured.py','scripts/test_structured_hardening.py','scripts/import_licensed_collection.py','scripts/test_licensed_collection.py','schema/**','sources/structured-sources.json','.github/workflows/structured-hardening.yml']
 permissions:
   contents: read
 jobs:
@@ -13,6 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s scripts -p 'test_structured_hardening.py'
+      - run: python3 -m unittest discover -s scripts -p 'test_licensed_collection.py'
       - run: python3 scripts/structured_acquire.py
         env:
           GH_TOKEN: ${{ github.token }}

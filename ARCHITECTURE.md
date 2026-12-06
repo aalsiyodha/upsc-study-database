@@ -14,3 +14,6 @@ Minimal mobile-friendly test generation by year, subject, topic and paper; perso
 
 ## Operations
 Prefer reproducible acquisition scripts and GitHub Actions with concise progress logs, manifest, validation and release gates. Never silently publish a partial or rights-uncertain corpus as complete. Document actual commands once verified.
+
+## Structured-only audit and licensed collections
+Implemented branch-local scripts/structured_acquire.py and reconcile_structured.py; pinned sources and checksums, exact stem/options/context fingerprints, evidence-only correction proposals. Public CI exports aggregate reports only; detailed content remains local. Extended schema separates licensed test series and official PYQs. The permission-gated importer stages under ignored private-imports/ and never auto-publishes. See docs/STRUCTURED_HARDENING.md and docs/TAGGING_AND_COLLECTIONS.md.

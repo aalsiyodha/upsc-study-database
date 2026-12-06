@@ -14,3 +14,6 @@ Compare official PDF extraction vs structured candidate imports; exact question/
 
 ## Entry format
 ID/date; hypothesis; commit and source revision; command/workflow URL; dataset and denominator; metrics; failures; decision; reproducibility notes. Mark planned, running, failed or verified. Never convert a planned run into a completed result without evidence.
+
+## B002 — pinned structured-source audit, 2026-12-06
+Branch v1-dataset-hardening. Hypothesis: alternative machine-readable data can identify exact overlap, conflicts, missing candidates and editorial-year annotation proposals without OCR. Workflow structured-hardening.yml; results pending verification. Exact-only comparisons intentionally underestimate overlap. No source independence or official verification inferred. No text changes applied.

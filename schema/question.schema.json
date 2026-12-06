@@ -90,6 +90,212 @@
       "items": {
         "type": "string"
       }
+    },
+    "exam": {
+      "enum": [
+        "cse",
+        "capf",
+        "cds",
+        "nda",
+        "other"
+      ]
+    },
+    "origin_kind": {
+      "enum": [
+        "official_pyq",
+        "licensed_test_series",
+        "original_practice"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "default": "en"
+    },
+    "booklet_series": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "paper_number": {
+      "type": [
+        "string",
+        "integer",
+        "null"
+      ]
+    },
+    "subject": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "collection_id": {
+      "type": "string"
+    },
+    "provider_question_id": {
+      "type": "string"
+    },
+    "rights": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "private_use",
+            "licensed_redistribution",
+            "public_domain",
+            "other_verified_permission"
+          ]
+        },
+        "permission_id": {
+          "type": "string"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "license_uri": {
+          "type": "string"
+        }
+      }
+    },
+    "facets": {
+      "type": "object",
+      "properties": {
+        "difficulty": {
+          "enum": [
+            "easy",
+            "moderate",
+            "hard",
+            "unknown"
+          ]
+        },
+        "cognitive_skill": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "recall",
+              "comprehension",
+              "application",
+              "analysis",
+              "evaluation",
+              "quantitative_reasoning",
+              "unknown"
+            ]
+          }
+        },
+        "question_format": {
+          "enum": [
+            "single_choice",
+            "multiple_statements",
+            "assertion_reason",
+            "matching",
+            "sequence",
+            "passage_based",
+            "descriptive",
+            "other",
+            "unknown"
+          ]
+        },
+        "knowledge_type": {
+          "enum": [
+            "static",
+            "current_affairs",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "places": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "entity_id": {
+                "type": "string"
+              },
+              "role": {
+                "enum": [
+                  "subject",
+                  "context",
+                  "option",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "syllabus_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "concept_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "estimated_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "tag_assignments": {
+      "type": "array",
+      "items": {
+        "$ref": "tag-assignment.schema.json"
+      }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "origin_kind"
+        ],
+        "properties": {
+          "origin_kind": {
+            "const": "licensed_test_series"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "collection_id",
+          "provider_question_id",
+          "rights"
+        ],
+        "properties": {
+          "rights": {
+            "required": [
+              "permission_id"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }

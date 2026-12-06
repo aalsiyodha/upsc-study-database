@@ -21,3 +21,11 @@ Updated 2026-12-06. Priority order is proposed based on latest project scope.
 
 ## Handover rule
 At every milestone update PROJECT_STATE.md and this checklist; record architecture decisions and experimental outcomes in their respective files. Link evidence and state blockers. Keep files short; archive long logs separately.
+
+## Hardening branch checkpoint
+- [x] Inspect 11 source repositories and pin commits; add structured adapters and aggregate audit workflow.
+- [x] Add conservative annotation candidate review, duplicate and conflict evidence.
+- [x] Extend tag and collection schemas and permission-gated local importer.
+- [ ] Inspect actual acquisition and reconciliation output; correct adapter coverage and add fuzzy retrieval with strict acceptance.
+- [ ] Acquire missing full exports with permission; verify official original booklet/answer keys and review actual question additions/corrections.
+- [ ] Complete Mains/CAPF mapping validation and publish rights-cleared, versioned consumer release.

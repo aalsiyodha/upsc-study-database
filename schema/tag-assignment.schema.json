@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "facet",
+    "value",
+    "method",
+    "status",
+    "source"
+  ],
+  "properties": {
+    "facet": {
+      "enum": [
+        "concept",
+        "syllabus",
+        "subject",
+        "topic",
+        "microtheme",
+        "difficulty",
+        "cognitive_skill",
+        "question_format",
+        "knowledge_type",
+        "place",
+        "entity",
+        "keyword",
+        "estimated_seconds"
+      ]
+    },
+    "value": {
+      "type": [
+        "string",
+        "number"
+      ]
+    },
+    "method": {
+      "enum": [
+        "source_label",
+        "deterministic",
+        "semantic_candidate",
+        "expert_review",
+        "provider",
+        "empirical"
+      ]
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "reviewed",
+        "rejected"
+      ]
+    },
+    "source": {
+      "type": "string"
+    },
+    "taxonomy_version": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "string"
+    },
+    "score": {
+      "type": "number"
+    }
+  }
+}
