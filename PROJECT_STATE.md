@@ -7,3 +7,6 @@ Committed seed taxonomy `taxonomy/concepts.json`, mapper `scripts/map_concepts.p
 
 ## Expanded taxonomy v0.2.0
 315 nodes including 68 imported syllabus regions and 202 imported topic nodes; 870 reference Mains mappings imported. Existing seed IDs preserved. Mapper reconciles by year, paper, number, marks and text overlap, and labels links candidate. Commits 63d2f87dd2728aca16d46d4193eb3c706b000ce1 and 31b2e82e3dc2849bb0bdc91d433ff69363875c1a. Full optionals taxonomy and independent validation remain pending. Check latest release workflow for actual matched counts.
+
+## Objective-paper reconciliation checkpoint
+2026-12-06: Added independent comparison, CAPF 2013–2024 staging, CAPF schema support and official document audit in workflow commit 2d8edd582f28abc86a1895bfa6299412038115bc. CAPF staging records are excluded from public artifact pending source rights and official text review; aggregate coverage is exported. Official answer assignment remains blocked by independently established booklet/question alignment. Literature optionals deferred by user; final release/licensing decision deferred. Latest workflow results must be checked before asserting counts or verification.
