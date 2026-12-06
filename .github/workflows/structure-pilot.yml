@@ -1,0 +1,26 @@
+name: Targeted question structure pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/structure-pilot.yml'
+      - 'scripts/recover_structure.py'
+      - 'sources/structure-papers.json'
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pymupdf==1.26.5 pdfplumber==0.11.7
+      - run: python scripts/build_release.py
+      - run: python scripts/recover_structure.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: structure-review-pilot
+          path: |
+            release/question-structure.jsonl
+            release/structure-review.jsonl
+            release/structure-summary.json
