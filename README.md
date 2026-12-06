@@ -6,7 +6,7 @@
 
 Structured previous-year questions, answer evidence and an extensible concept graph — independent of any particular app or learning platform.
 
-[Explore the data](#data-catalog) · [Integration guide](INTEGRATION.md) · [Taxonomy](TAXONOMY.md) · [For AI agents](llms.txt)
+[Project website](https://aalsiyodha.github.io/upsc-study-database/) · [Explore the data](#data-catalog) · [Integration guide](INTEGRATION.md) · [Taxonomy](TAXONOMY.md) · [For AI agents](llms.txt)
 
 [![Dataset build](https://github.com/aalsiyodha/upsc-study-database/actions/workflows/build-release.yml/badge.svg)](https://github.com/aalsiyodha/upsc-study-database/actions/workflows/build-release.yml)
 ![Format](https://img.shields.io/badge/formats-JSONL%20%7C%20CSV%20%7C%20JSON--LD-475569)
