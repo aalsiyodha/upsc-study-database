@@ -1,10 +1,11 @@
 # UPSC Study Database
-Application-independent candidate corpus for UPSC CSE prelims, CSAT, Mains GS, Essay and non-literature optionals; CAPF inventory separately staged.
+Independent structured question corpus and reusable concept graph for educational applications.
 
-- [Consumer integration](INTEGRATION.md): file contracts, extension rules, test snapshots, scoring safeguards and examples of possible products.
-- [Question schema](schema/question.schema.json): core record contract.
-- [Project state](PROJECT_STATE.md): checkpoint and limitations.
-- [Taxonomy](taxonomy/concepts.json): stable concept IDs, hierarchy and candidate mappings.
-- [Build workflow](.github/workflows/build-release.yml): reproducible candidate artifact.
+- [README](README.md): scope and acquisition.
+- [Integration](INTEGRATION.md): consumer contract and scoring safeguards.
+- [Data dictionary](DATA_DICTIONARY.md): record fields.
+- [Taxonomy](TAXONOMY.md): concepts, mappings and private extensions.
+- [Question schema](schema/question.schema.json): core record schema.
+- [Build workflow](.github/workflows/build-release.yml): generated data artifacts.
 
-Use successful workflow artifacts and pin the commit; inspect manifest and checksums. Never infer official verification from cross-source agreement. Do not treat candidate mappings as ground truth. Keep application and personal progress separate. Final public licensing remains pending.
+Use a successful build artifact and pin its commit. Read generated manifests for coverage and quality; do not hard-code counts. Candidate mappings and source answers are not official verification. Keep personal records, application logic and explanations separate. Observe source rights and notices.
