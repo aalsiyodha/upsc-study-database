@@ -54,7 +54,7 @@ def parse_card(h,stop,year,lang):
     stem='\n'.join(chunks)
     if lang=='hi' and not re.search(r'[\u0900-\u097f]',stem):return None
     if lang=='en' and re.search(r'[\u0900-\u097f]',stem):return None
-    return {'text':stem,'options':[opts[a] for a in 'abcd']}
+    return {'text':stem,'options':[opts[a] for a in 'abcd'],'links':[a.get('href','') for a in card.find_all('a',href=True)]}
 def parse_page(raw,year,lang):
     soup=BeautifulSoup(raw,'html.parser')
     result={};duplicates=set()
@@ -67,17 +67,15 @@ def parse_page(raw,year,lang):
         result[n]=row
     return {k:v for k,v in result.items() if k not in duplicates}
 def source_pairs(year):
+    from urllib.parse import urlparse
+    import hashlib
     base='https://www.minimalistias.com/pyqs/'
     enurl=base+f'prelims/{year}';hiurl=base+f'hindi/prelims/{year}'
     enraw=get(enurl);hiraw=get(hiurl)
     en=parse_page(enraw,year,'en');hi=parse_page(hiraw,year,'hi')
-    # Same source, same paper, same explicit question number, not positional zip.
-    # Both pages must expose the same booklet series, otherwise abstain.
-    es=BeautifulSoup(enraw,'html.parser').get_text(' ',strip=True)
-    hs=BeautifulSoup(hiraw,'html.parser').get_text(' ',strip=True)
-    em=re.search(r'\bSeries\s+([ABCD])\b',es);hm=re.search(r'सीरी[ज़ज़ज]\s*([ABCD])\b',hs)
-    same=bool(em and hm and em[1]==hm[1])
-    import hashlib
-    info={'english_cards':len(en),'hindi_cards':len(hi),'series_match':same,'english_sha256':hashlib.sha256(enraw).hexdigest(),'hindi_sha256':hashlib.sha256(hiraw).hexdigest()}
-    pairs=[dict(year=year,en=en[n]['text'],hi=hi[n]['text'],eo=en[n]['options'],ho=hi[n]['options'],url=hiurl,english_url=enurl,source_number=n,series=em[1],source_method='same_number_same_series_html') for n in sorted(en.keys()&hi.keys())] if same else []
-    return pairs,info
+    # Preserve all candidate pairs; number agreement is a hint, not proof.
+    pairs=[]
+    for n in sorted(en.keys()&hi.keys()):
+        a,b=en[n],hi[n]
+        pairs.append(dict(year=year,en=a['text'],hi=b['text'],eo=a['options'],ho=b['options'],url=hiurl,english_url=enurl,source_number=n,series=None,source_method='parallel_number_candidate',english_links=a['links'],hindi_links=b['links']))
+    return pairs,{'english_cards':len(en),'hindi_cards':len(hi),'number_candidates':len(pairs),'english_sha256':hashlib.sha256(enraw).hexdigest(),'hindi_sha256':hashlib.sha256(hiraw).hexdigest()}

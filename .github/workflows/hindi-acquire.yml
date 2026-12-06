@@ -21,7 +21,9 @@ jobs:
         run: |
           gh api repos/${{ github.repository }}/actions/runs/47681050080 | jq -e '.head_sha == "46868d93ff2b0ea8af52370e90a167d0642d522f" and .conclusion == "success"'
           gh run download 47681050080 -n study-lab-candidate -D release
-      - run: python3 scripts/b004_hindi.py
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install sentence-transformers==3.4.1
+      - run: OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 scripts/b004_hindi.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:

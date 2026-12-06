@@ -61,7 +61,7 @@ def align(q,p):
     a=list(map(enkey,q.get('options',[])));b=list(map(enkey,p['eo']))
     if len(a)!=4 or len(set(a))!=4 or set(a)!=set(b):return None
     perm=[b.index(x) for x in a]
-    return {'question_id':q['id'],'language':'hi','text':p['hi'],'options':[p['ho'][i] for i in perm],'source_url':p['url'],'english_source_url':p.get('english_url',p['url']),'source_number':p.get('source_number'),'source_series':p.get('series'),'source_option_indices':perm,'alignment':'exact_typographic_normalized_english_stem_and_options','status':'candidate_translation_review_required','english_text_sha256':hashlib.sha256(q['text'].encode()).hexdigest()}
+    return {'question_id':q['id'],'language':'hi','text':p['hi'],'options':[p['ho'][i] for i in perm],'source_url':p['url'],'english_source_url':p.get('english_url',p['url']),'source_number':p.get('source_number'),'source_series':p.get('series'),'bilingual_evidence':p.get('bilingual_evidence',{'method':'paired_source_fields'}),'source_option_indices':perm,'alignment':'exact_typographic_normalized_english_stem_and_options','status':'candidate_translation_review_required','english_text_sha256':hashlib.sha256(q['text'].encode()).hexdigest()}
 def main():
     qs=[json.loads(l) for l in (OUT/'questions.jsonl').open()]
     idx=collections.defaultdict(list)
@@ -73,7 +73,7 @@ def main():
         found=[p for x in rs if (p:=pair(x,None,CSV))]
         pairs.extend(found);stats[CSV]={'rows':len(rs),'headers':list(rs[0]) if rs else [],'pairs':len(found),'sha256':hashlib.sha256(raw).hexdigest()}
     except Exception as e:stats[CSV]={'error':str(e)}
-    for y in range(2008,2027):
+    for y in []:
         url=f'https://testmenow.in/pyq/upsc/{y}'
         try:
             raw=get(url);soup=BeautifulSoup(raw,'html.parser');found=[]
@@ -88,6 +88,9 @@ def main():
             found,info=source_pairs(y);pairs.extend(found);stats[url]=dict(info,pairs=len(found))
         except Exception as ex:stats[url]={'error':str(ex)}
         print('HINDI_HTML_SOURCE',url,stats[url],flush=True)
+    from b004_hindi_semantic import verify_parallel
+    pairs,semantic_review=verify_parallel(pairs)
+    review.extend(semantic_review)
     grouped=collections.defaultdict(list)
     for p in pairs:
         hits=[a for q in idx[(p['year'],enkey(p['en']))] if (a:=align(q,p))]
