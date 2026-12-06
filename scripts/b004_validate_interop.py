@@ -32,6 +32,9 @@ def main():
     for q in rows(OUT/'questions.jsonl'):
         es=list(v.iter_errors(q))
         if es:failures.append({'id':q['id'],'errors':[e.message for e in es]})
+    from b004_content_layout import valid
+    invalid_layout=[q['id'] for q in rows(OUT/'questions.jsonl') if q.get('content_blocks') and not valid(q['content_blocks'])]
+    report['content_layout']={'passed':not invalid_layout,'invalid':invalid_layout[:20]}
     report['question_schema']={'passed':not failures,'invalid':len(failures),'examples':failures[:20]}
     h=json.loads((OUT/'paper-hierarchy.json').read_text());qs={q['id'] for q in rows(OUT/'questions.jsonl')}
     child=[i for p in h['parents'] for i in p['child_ids']]

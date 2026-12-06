@@ -1,6 +1,6 @@
 """Frozen authored challenge set, not independent human gold or population accuracy."""
 import json,collections
-from b004_map import ROOT,rows,write,norm
+from b004_map import ROOT,rows,write,norm,lines
 OUT=ROOT/'release'
 def main():
     gold=json.loads((ROOT/'taxonomy/b004-benchmark.json').read_text())

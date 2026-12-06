@@ -9,6 +9,7 @@ on:
       - '.github/workflows/build-release.yml'
       - 'data/**'
       - 'taxonomy/**'
+      - 'schema/**'
       - 'scripts/map_concepts.py'
       - 'scripts/semantic_map.py'
       - 'scripts/build_relationships.py'
@@ -54,6 +55,7 @@ jobs:
       - run: OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 scripts/build_relationships.py
       - run: python3 scripts/validate_relationships.py
       - run: mv release/capf-candidate.jsonl capf-review/
+      - run: python3 scripts/b004_content_layout.py
       - run: python3 scripts/b004_map.py --capf capf-review/capf-candidate.jsonl
       - run: OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 scripts/b004_semantic.py
       - run: python3 scripts/b004_benchmark.py
