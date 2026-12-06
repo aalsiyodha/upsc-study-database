@@ -32,11 +32,22 @@ def reference_match(q):
         if len(a&b)>=3 and len(a&b)/max(1,min(len(a),len(b)))>=.65 and (q.get('marks') is None or str(q['marks'])==str(row['marks'])):
             candidates.append(row)
     return candidates[0] if len(candidates)==1 else None
+def root_of(id):
+    while N[id]['parent_id']:id=N[id]['parent_id']
+    return id
+CROSSWALK={tuple(json.loads(k)):v for k,v in T.get('source_tag_crosswalk',{}).items()}
 def match(q):
     # Stem only: options can be distractors.
     s=q['text'].casefold()
     found={}
+    tags=q.get('topics') or []
+    crosswalk=CROSSWALK.get((q['paper'],tags[0] if tags else '',tags[1] if len(tags)>1 else ''),[])
+    for id in crosswalk:found[id]=('existing_topic_crosswalk',' | '.join(tags))
+    if q['paper']=='prelims-csat':
+        return [{'question_id':q['id'],'concept_id':id,'method':method,'evidence':evidence,'status':'candidate','taxonomy_version':T['version']} for id,(method,evidence) in sorted(found.items())]
+    preferred=root_of(crosswalk[0]) if crosswalk else None
     for id,pattern,alias in ALIASES:
+        if q['paper']=='prelims-gs1' and preferred and root_of(id)!=preferred:continue
         if id not in found and pattern.search(s):found[id]=('stem_alias',alias)
     # Constitutional article numbers are meaningful only in constitutional context.
     if re.search(r'\bconstitution(?:al)?\b',s) or (q.get('topics') or [''])[0]=='Indian Polity and Governance':
@@ -67,7 +78,16 @@ def main():
             if e['source']==n['id']:item.setdefault('skos:'+e['type'],[]).append({'@id':'urn:upsc:concept:'+e['target']})
         graph.append(item)
     (out/'concepts.jsonld').write_text(json.dumps({'@context':{'skos':'http://www.w3.org/2004/02/skos/core#'},'@graph':graph},ensure_ascii=False,indent=2)+'\n')
-    (out/'mapping-summary.json').write_text(json.dumps({'methods':dict(methods),'linked_by_paper':dict(collections.Counter(paper_by_id[q] for q in {l['question_id'] for l in links}))},indent=2)+'\n')
+    linked=collections.defaultdict(set);topic=collections.defaultdict(set);micro=collections.defaultdict(set)
+    for link in links:
+        qid=link['question_id'];p=paper_by_id[qid];n=N[link['concept_id']]
+        linked[p].add(qid)
+        if n.get('level')=='topic' or n.get('level')=='microtopic':topic[p].add(qid)
+        if n.get('level')=='microtopic':micro[p].add(qid)
+    totals=collections.Counter(paper_by_id.values())
+    summary={'methods':dict(methods),'by_paper':{p:{'total':n,'any_link':len(linked[p]),'topic_or_microtopic':len(topic[p]),'microtopic':len(micro[p]),'microtopic_pct':round(100*len(micro[p])/n,2)} for p,n in sorted(totals.items())}}
+    (out/'mapping-summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    print('PAPER_MAPPING_SUMMARY',json.dumps(summary))
     for link in links:
         id=link['concept_id'];qid=link['question_id']
         while id:
