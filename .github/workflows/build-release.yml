@@ -9,6 +9,9 @@ on:
       - 'taxonomy/**'
       - 'scripts/map_concepts.py'
       - 'scripts/semantic_map.py'
+      - 'scripts/build_relationships.py'
+      - 'scripts/validate_relationships.py'
+      - 'scripts/package_assets.py'
       - 'scripts/compare_objective_reference.py'
       - 'scripts/stage_capf.py'
       - 'scripts/check_official_keys.py'
@@ -21,7 +24,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/build_release.py
@@ -33,7 +36,6 @@ jobs:
         with:
           name: capf-review-candidate
           path: release/capf-candidate.jsonl
-      - run: rm -f release/capf-candidate.jsonl
       - name: Install CPU semantic model dependencies
         run: |
           python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
@@ -43,6 +45,14 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
       - run: python3 scripts/check_official_keys.py
       - run: python3 scripts/consolidate_candidate.py
+      - run: OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 scripts/build_relationships.py
+      - run: python3 scripts/validate_relationships.py
+      - run: mv release/capf-candidate.jsonl capf-review/
+      - run: python3 scripts/package_assets.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capf-relationship-review
+          path: capf-review/
       - uses: actions/upload-artifact@v4
         with:
           name: study-lab-candidate
