@@ -1,0 +1,101 @@
+"""Acquire paired Hindi question candidates; exact English stem and options only."""
+import csv,io,re,json,hashlib,collections,unicodedata
+from build_release import ROOT,OUT,get,norm
+from bs4 import BeautifulSoup
+from urllib.parse import quote
+PIN='2b4d9efbc28784abd2399c86e45f408ad2af0c73'
+CSV='https://raw.githubusercontent.com/Oppenhymen/upsc-PYQ-Analysis/'+PIN+'/public/upscpyqs.csv'
+def has_hi(s):return bool(re.search(r'[\u0900-\u097f]',str(s)))
+def field(obj,names):
+    d={re.sub(r'[^a-z0-9]','',str(k).lower()):v for k,v in obj.items()}
+    return next((d[n] for n in names if n in d and d[n]),None)
+def options(v):
+    if isinstance(v,list) and len(v)==4 and all(isinstance(x,str) and x.strip() for x in v):return v
+    if isinstance(v,dict) and set(str(k).upper() for k in v)==set('ABCD'):return [next(x for k,x in v.items() if str(k).upper()==a) for a in 'ABCD']
+    if isinstance(v,str):
+        try:return options(json.loads(v))
+        except (ValueError,TypeError):pass
+    return None
+def pair(obj,year,url):
+    en=field(obj,['questionen','questionenglish','englishquestion','texten','stemen','questiontext','question','stem','text'])
+    hi=field(obj,['questionhi','questionhindi','hindiquestion','texthi','stemhi','hinditext','questiontext hindi'.replace(' ',''),'questionhin'])
+    eo=options(field(obj,['optionsen','optionsenglish','englishoptions','options','choices']))
+    ho=options(field(obj,['optionshi','optionshindi','hindioptions','choiceshi']))
+    if not eo:eo=options([field(obj,[f'option{a}en',f'optionen{a}',f'option{a}']) for a in 'abcd'])
+    if not ho:ho=options([field(obj,[f'option{a}hi',f'option{a}hindi',f'optionhi{a}',f'hindioption{a}']) for a in 'abcd'])
+    if isinstance(en,dict):
+        hi=hi or en.get('hi');en=en.get('en')
+    if not isinstance(en,str) or not isinstance(hi,str) or has_hi(en) or not has_hi(hi) or not eo or not ho:return None
+    if len(set(map(norm,eo)))!=4 or len(set(map(norm,ho)))!=4:return None
+    if not any(has_hi(x) for x in ho):return None
+    try:y=int(field(obj,['year','examyear']) or year)
+    except (ValueError,TypeError):return None
+    if y!=year and year is not None:return None
+    return dict(year=y,en=en,hi=hi,eo=eo,ho=ho,url=url)
+def walk(v,year,url):
+    if isinstance(v,dict):
+        p=pair(v,year,url)
+        if p:yield p
+        for x in v.values():yield from walk(x,year,url)
+    elif isinstance(v,list):
+        for x in v:yield from walk(x,year,url)
+def objects(s):
+    # Parse embedded JSON only, including Next.js streamed JSON strings.
+    dec=json.JSONDecoder()
+    try:yield json.loads(s);return
+    except ValueError:pass
+    for m in re.finditer(r'(?:self\.__next_f\.push\(|(?:window\.)?__INITIAL_STATE__\s*=\s*)',s):
+        try:
+            v,_=dec.raw_decode(s[m.end():].lstrip());yield v
+            if isinstance(v,list):
+                for x in v:
+                    if isinstance(x,str):
+                        for mm in re.finditer(r'(?m)^(?:[0-9a-f]+:)?(?=[{\[])',x):
+                            try:yield dec.raw_decode(x[mm.end():])[0]
+                            except ValueError:pass
+        except ValueError:pass
+def align(q,p):
+    if q['year']!=p['year'] or q['paper']!='prelims-gs1' or q.get('passage') or q.get('shared_stem') or q.get('image_reference') or q.get('layout_review_required'):return None
+    if norm(q['text'])!=norm(p['en']):return None
+    a=list(map(norm,q.get('options',[])));b=list(map(norm,p['eo']))
+    if len(a)!=4 or len(set(a))!=4 or set(a)!=set(b):return None
+    perm=[b.index(x) for x in a]
+    return {'question_id':q['id'],'language':'hi','text':p['hi'],'options':[p['ho'][i] for i in perm],'source_url':p['url'],'source_option_indices':perm,'alignment':'exact_normalized_english_stem_and_options','status':'candidate_translation_review_required','english_text_sha256':hashlib.sha256(q['text'].encode()).hexdigest()}
+def main():
+    qs=[json.loads(l) for l in (OUT/'questions.jsonl').open()]
+    idx=collections.defaultdict(list)
+    for q in qs:
+        if q['paper']=='prelims-gs1':idx[(q['year'],norm(q['text']))].append(q)
+    pairs=[];stats={};review=[]
+    try:
+        raw=get(CSV);rs=list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))))
+        found=[p for x in rs if (p:=pair(x,None,CSV))]
+        pairs.extend(found);stats[CSV]={'rows':len(rs),'headers':list(rs[0]) if rs else [],'pairs':len(found),'sha256':hashlib.sha256(raw).hexdigest()}
+    except Exception as e:stats[CSV]={'error':str(e)}
+    for y in range(2008,2027):
+        url=f'https://testmenow.in/pyq/upsc/{y}'
+        try:
+            raw=get(url);soup=BeautifulSoup(raw,'html.parser');found=[]
+            for s in soup.find_all('script'):
+                for obj in objects(s.string or s.get_text()):found.extend(walk(obj,y,url))
+            pairs.extend(found);stats[url]={'pairs':len(found),'sha256':hashlib.sha256(raw).hexdigest()}
+        except Exception as e:stats[url]={'error':str(e)}
+        print('HINDI_SOURCE',url,stats[url],flush=True)
+    grouped=collections.defaultdict(list)
+    for p in pairs:
+        hits=[a for q in idx[(p['year'],norm(p['en']))] if (a:=align(q,p))]
+        if len(hits)==1:grouped[hits[0]['question_id']].append(hits[0])
+        else:review.append({'year':p['year'],'source_url':p['url'],'reason':'no_unique_exact_match','english_text':p['en'],'hindi_text':p['hi'],'english_options':p['eo'],'hindi_options':p['ho']})
+    out=[]
+    for qid,rs in sorted(grouped.items()):
+        variants={(norm(a['text']),tuple(map(norm,a['options']))) for a in rs}
+        if len(variants)==1:out.append(rs[0])
+        else:review.append({'question_id':qid,'reason':'conflicting_hindi_variants','candidates':rs})
+    assert len(out)==len({a['question_id'] for a in out})
+    dest=ROOT/'hindi-review';dest.mkdir(exist_ok=True)
+    for name,rows in [('hindi-variants.jsonl',out),('hindi-alignment-review.jsonl',review)]:
+        (dest/name).write_text(''.join(json.dumps(a,ensure_ascii=False)+'\n' for a in rows),encoding='utf-8')
+    report={'source_pairs':len(pairs),'aligned_candidates':len(out),'review_items':len(review),'by_year':dict(collections.Counter(q['year'] for a in out for q in [next(q for q in qs if q['id']==a['question_id'])])),'sources':stats,'ocr_used':False,'canonical_mapping_changed':False}
+    (dest/'hindi-summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    print('HINDI_SUMMARY',json.dumps(report,ensure_ascii=False))
+if __name__=='__main__':main()
