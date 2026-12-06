@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "expanded_candidate",
   "nodes": [
     {
@@ -2028,69 +2028,5464 @@
       "label": "India & the world",
       "parent_id": "syllabus.ess.all",
       "aliases": []
+    },
+    {
+      "id": "syllabus.env.bio.1.ecosystem-functions-food-chains",
+      "label": "Ecosystem functions & food chains",
+      "parent_id": "syllabus.env.bio.1",
+      "aliases": [
+        "food chain",
+        "filter feeder",
+        "without soil"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.bio.1.carrying-capacity-fragile-ecosystems",
+      "label": "Carrying capacity & fragile ecosystems",
+      "parent_id": "syllabus.env.bio.1",
+      "aliases": [
+        "carrying capacity"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.bio.1.biodiversity-loss-extinction",
+      "label": "Biodiversity loss & extinction",
+      "parent_id": "syllabus.env.bio.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.bio.1.adaptations-animal-behaviour",
+      "label": "Adaptations & animal behaviour",
+      "parent_id": "syllabus.env.bio.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.bio.2.indian-fauna-behaviour",
+      "label": "Indian fauna & behaviour",
+      "parent_id": "syllabus.env.bio.2",
+      "aliases": [
+        "roll up"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.bio.2.wildlife-protection-act-schedules",
+      "label": "Wildlife Protection Act & schedules",
+      "parent_id": "syllabus.env.bio.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.bio.2.iucn-traffic-invasive-species",
+      "label": "IUCN, TRAFFIC & invasive species",
+      "parent_id": "syllabus.env.bio.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.bio.2.plants-flora",
+      "label": "Plants & flora",
+      "parent_id": "syllabus.env.bio.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.bio.3.protected-areas-tiger-reserves",
+      "label": "Protected areas & tiger reserves",
+      "parent_id": "syllabus.env.bio.3",
+      "aliases": [
+        "national park",
+        "valley of flowers",
+        "cauvery basin",
+        "link between"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.bio.3.wetlands-ramsar",
+      "label": "Wetlands & Ramsar",
+      "parent_id": "syllabus.env.bio.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.bio.3.mangroves-coral-reefs",
+      "label": "Mangroves & coral reefs",
+      "parent_id": "syllabus.env.bio.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.bio.3.biodiversity-governance-cbd-nagoya-bmcs",
+      "label": "Biodiversity governance (CBD, Nagoya, BMCs)",
+      "parent_id": "syllabus.env.bio.3",
+      "aliases": [
+        "biodiversity framework",
+        "biodiversity management",
+        "nature restoration",
+        "community reserve"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.bio.3.forests-conservation-vs-development",
+      "label": "Forests & conservation vs development",
+      "parent_id": "syllabus.env.bio.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.cc.1.greenhouse-gases-global-warming",
+      "label": "Greenhouse gases & global warming",
+      "parent_id": "syllabus.env.cc.1",
+      "aliases": [
+        "global warming",
+        "carbon fertil",
+        "social cost",
+        "data centre"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.cc.1.impacts-on-india-vulnerable-regions",
+      "label": "Impacts on India & vulnerable regions",
+      "parent_id": "syllabus.env.cc.1",
+      "aliases": [
+        "sea level",
+        "food security"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.cc.1.carbon-removal-geoengineering",
+      "label": "Carbon removal & geoengineering",
+      "parent_id": "syllabus.env.cc.1",
+      "aliases": [
+        "air capture",
+        "blue carbon"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.cc.1.adaptation-resilience",
+      "label": "Adaptation & resilience",
+      "parent_id": "syllabus.env.cc.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.cc.2.unfccc-paris-cops",
+      "label": "UNFCCC, Paris & COPs",
+      "parent_id": "syllabus.env.cc.2",
+      "aliases": [
+        "article 6"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.cc.2.india-s-climate-commitments",
+      "label": "India's climate commitments",
+      "parent_id": "syllabus.env.cc.2",
+      "aliases": [
+        "green grid"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.cc.2.carbon-markets-climate-finance",
+      "label": "Carbon markets & climate finance",
+      "parent_id": "syllabus.env.cc.2",
+      "aliases": [
+        "carbon market",
+        "plan vivo",
+        "carbon metric"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.cc.2.global-climate-alliances-initiatives",
+      "label": "Global climate alliances & initiatives",
+      "parent_id": "syllabus.env.cc.2",
+      "aliases": [
+        "100 million"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.pol.1.air-pollution",
+      "label": "Air pollution",
+      "parent_id": "syllabus.env.pol.1",
+      "aliases": [
+        "crop residue",
+        "cloud seeding"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.pol.1.water-pollution-river-cleaning",
+      "label": "Water pollution & river cleaning",
+      "parent_id": "syllabus.env.pol.1",
+      "aliases": [
+        "oil pollution",
+        "oxygen demand"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.pol.1.toxic-chemicals-industrial-pollution",
+      "label": "Toxic chemicals & industrial pollution",
+      "parent_id": "syllabus.env.pol.1",
+      "aliases": [
+        "coal ash"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.pol.2.solid-waste-management",
+      "label": "Solid waste management",
+      "parent_id": "syllabus.env.pol.2",
+      "aliases": [
+        "solid waste"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.pol.2.e-waste-plastics",
+      "label": "E-waste & plastics",
+      "parent_id": "syllabus.env.pol.2",
+      "aliases": [
+        "chewing gum"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.pol.2.circular-economy-reuse",
+      "label": "Circular economy & reuse",
+      "parent_id": "syllabus.env.pol.2",
+      "aliases": [
+        "fly ash"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.pol.3.eia-environmental-clearance",
+      "label": "EIA & environmental clearance",
+      "parent_id": "syllabus.env.pol.3",
+      "aliases": [
+        "river linking"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.pol.3.environmental-laws-bodies",
+      "label": "Environmental laws & bodies",
+      "parent_id": "syllabus.env.pol.3",
+      "aliases": [
+        "pollution control",
+        "forest act"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.pol.3.civil-society-environmental-governance",
+      "label": "Civil society & environmental governance",
+      "parent_id": "syllabus.env.pol.3",
+      "aliases": [
+        "pressure groups"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.pol.4.land-degradation-desertification",
+      "label": "Land degradation & desertification",
+      "parent_id": "syllabus.env.pol.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.pol.4.mining-sand-mining-impacts",
+      "label": "Mining & sand mining impacts",
+      "parent_id": "syllabus.env.pol.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.pol.4.coastal-erosion-aquifers",
+      "label": "Coastal erosion & aquifers",
+      "parent_id": "syllabus.env.pol.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.pol.4.forest-cover-afforestation",
+      "label": "Forest cover & afforestation",
+      "parent_id": "syllabus.env.pol.4",
+      "aliases": [
+        "forest cover"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.pol.4.development-vs-environment",
+      "label": "Development vs environment",
+      "parent_id": "syllabus.env.pol.4",
+      "aliases": [
+        "sustainable growth"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.dm.1.disaster-management-framework-ndma-sendai",
+      "label": "Disaster management framework (NDMA, Sendai)",
+      "parent_id": "syllabus.env.dm.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.dm.1.vulnerability-risk-assessment",
+      "label": "Vulnerability & risk assessment",
+      "parent_id": "syllabus.env.dm.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.dm.1.community-based-disaster-management",
+      "label": "Community-based disaster management",
+      "parent_id": "syllabus.env.dm.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.dm.1.early-warning-preparedness",
+      "label": "Early warning & preparedness",
+      "parent_id": "syllabus.env.dm.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.dm.2.floods-urban-flooding",
+      "label": "Floods & urban flooding",
+      "parent_id": "syllabus.env.dm.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.dm.2.landslides-cloudbursts",
+      "label": "Landslides & cloudbursts",
+      "parent_id": "syllabus.env.dm.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.dm.2.earthquakes-tsunamis",
+      "label": "Earthquakes & tsunamis",
+      "parent_id": "syllabus.env.dm.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.env.dm.2.coastal-hazards",
+      "label": "Coastal hazards",
+      "parent_id": "syllabus.env.dm.2",
+      "aliases": [
+        "coastal erosion"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.gen.1.light-optics-electronics",
+      "label": "Light, optics & electronics",
+      "parent_id": "syllabus.st.gen.1",
+      "aliases": [
+        "blue led"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.gen.1.mechanics-everyday-physics",
+      "label": "Mechanics & everyday physics",
+      "parent_id": "syllabus.st.gen.1",
+      "aliases": [
+        "pressure cooker",
+        "black box"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.gen.1.modern-physics-cosmology",
+      "label": "Modern physics & cosmology",
+      "parent_id": "syllabus.st.gen.1",
+      "aliases": [
+        "event horizon",
+        "neutron star"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.gen.2.chemicals-in-daily-life",
+      "label": "Chemicals in daily life",
+      "parent_id": "syllabus.st.gen.2",
+      "aliases": [
+        "soft drink"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.gen.2.materials-elements",
+      "label": "Materials & elements",
+      "parent_id": "syllabus.st.gen.2",
+      "aliases": [
+        "carbon fibre",
+        "rare earth",
+        "cloud seeding"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.gen.2.water-chemistry-purification",
+      "label": "Water chemistry & purification",
+      "parent_id": "syllabus.st.gen.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.gen.3.human-body-diseases",
+      "label": "Human body & diseases",
+      "parent_id": "syllabus.st.gen.3",
+      "aliases": [
+        "nitric oxide"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.gen.3.microbiology",
+      "label": "Microbiology",
+      "parent_id": "syllabus.st.gen.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.gen.3.cell-biology-plant-biology",
+      "label": "Cell biology & plant biology",
+      "parent_id": "syllabus.st.gen.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.dev.1.innovation-ecosystem",
+      "label": "Innovation ecosystem",
+      "parent_id": "syllabus.st.dev.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.dev.1.indian-scientists-indigenous-tech",
+      "label": "Indian scientists & indigenous tech",
+      "parent_id": "syllabus.st.dev.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.dev.2.missiles-air-defence-aircraft",
+      "label": "Missiles, air defence & aircraft",
+      "parent_id": "syllabus.st.dev.2",
+      "aliases": [
+        "air defence"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.dev.2.drones-military-technology",
+      "label": "Drones & military technology",
+      "parent_id": "syllabus.st.dev.2",
+      "aliases": [
+        "defence hardware"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.dev.2.nuclear-technology-policy",
+      "label": "Nuclear technology & policy",
+      "parent_id": "syllabus.st.dev.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.adv.1.indian-space-missions",
+      "label": "Indian space missions",
+      "parent_id": "syllabus.st.adv.1",
+      "aliases": [
+        "space station",
+        "space science"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.adv.1.satellites-navigation-launch-vehicles",
+      "label": "Satellites, navigation & launch vehicles",
+      "parent_id": "syllabus.st.adv.1",
+      "aliases": [
+        "remote sensing"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.adv.1.space-science-astronomy-missions",
+      "label": "Space science & astronomy missions",
+      "parent_id": "syllabus.st.adv.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.adv.1.space-policy-private-sector",
+      "label": "Space policy & private sector",
+      "parent_id": "syllabus.st.adv.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.adv.2.artificial-intelligence",
+      "label": "Artificial intelligence",
+      "parent_id": "syllabus.st.adv.2",
+      "aliases": [
+        "artificial intelligence",
+        "language model"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.adv.2.quantum-computing-semiconductors",
+      "label": "Quantum computing & semiconductors",
+      "parent_id": "syllabus.st.adv.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.adv.2.blockchain-iot-emerging-digital-tech",
+      "label": "Blockchain, IoT & emerging digital tech",
+      "parent_id": "syllabus.st.adv.2",
+      "aliases": [
+        "internet of things",
+        "digital signature"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.adv.2.data-protection-cloud",
+      "label": "Data protection & cloud",
+      "parent_id": "syllabus.st.adv.2",
+      "aliases": [
+        "data protection"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.adv.3.nanotechnology",
+      "label": "Nanotechnology",
+      "parent_id": "syllabus.st.adv.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.adv.3.robotics-drones-3d-printing",
+      "label": "Robotics, drones & 3D printing",
+      "parent_id": "syllabus.st.adv.3",
+      "aliases": [
+        "3d printing"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.adv.4.genetic-engineering-gene-editing",
+      "label": "Genetic engineering & gene editing",
+      "parent_id": "syllabus.st.adv.4",
+      "aliases": [
+        "rna interference",
+        "synthetic biology"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.adv.4.vaccines-health-biotech",
+      "label": "Vaccines & health biotech",
+      "parent_id": "syllabus.st.adv.4",
+      "aliases": [
+        "stem cell"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.adv.4.agricultural-industrial-biotech",
+      "label": "Agricultural & industrial biotech",
+      "parent_id": "syllabus.st.adv.4",
+      "aliases": [
+        "energy independence",
+        "applied biotechnology"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.adv.5.patents-traditional-knowledge",
+      "label": "Patents & traditional knowledge",
+      "parent_id": "syllabus.st.adv.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.st.adv.5.ipr-policy-gi-trips",
+      "label": "IPR policy, GI & TRIPS",
+      "parent_id": "syllabus.st.adv.5",
+      "aliases": [
+        "geographical indications"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.ext.1.causes-of-lwe-development-deficit",
+      "label": "Causes of LWE: development deficit",
+      "parent_id": "syllabus.sec.ext.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.ext.1.government-strategy-against-lwe",
+      "label": "Government strategy against LWE",
+      "parent_id": "syllabus.sec.ext.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.act.1.terrorism-nature-causes",
+      "label": "Terrorism: nature & causes",
+      "parent_id": "syllabus.sec.act.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.act.1.counter-terror-laws-response",
+      "label": "Counter-terror laws & response",
+      "parent_id": "syllabus.sec.act.1",
+      "aliases": [
+        "hot pursuit",
+        "counter terrorism"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.act.1.external-state-non-state-actors",
+      "label": "External state & non-state actors",
+      "parent_id": "syllabus.sec.act.1",
+      "aliases": [
+        "external state"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.act.2.north-east-insurgency",
+      "label": "North-East insurgency",
+      "parent_id": "syllabus.sec.act.2",
+      "aliases": [
+        "peace accords"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.act.2.jammu-kashmir",
+      "label": "Jammu & Kashmir",
+      "parent_id": "syllabus.sec.act.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.cyb.1.cyber-threats-attacks",
+      "label": "Cyber threats & attacks",
+      "parent_id": "syllabus.sec.cyb.1",
+      "aliases": [
+        "cyber attack",
+        "cross-border cyber"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.cyb.1.cyber-security-policy-institutions",
+      "label": "Cyber security policy & institutions",
+      "parent_id": "syllabus.sec.cyb.1",
+      "aliases": [
+        "digital armed"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.cyb.1.data-protection-privacy",
+      "label": "Data protection & privacy",
+      "parent_id": "syllabus.sec.cyb.1",
+      "aliases": [
+        "data protection"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.cyb.2.radicalisation-social-media",
+      "label": "Radicalisation & social media",
+      "parent_id": "syllabus.sec.cyb.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.cyb.2.fake-news-regulation",
+      "label": "Fake news & regulation",
+      "parent_id": "syllabus.sec.cyb.2",
+      "aliases": [
+        "fake news",
+        "it rules",
+        "social media"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.cyb.3.terror-financing",
+      "label": "Terror financing",
+      "parent_id": "syllabus.sec.cyb.3",
+      "aliases": [
+        "terror funding",
+        "terrorist funding",
+        "no money for terror"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.cyb.3.money-laundering-enforcement",
+      "label": "Money laundering & enforcement",
+      "parent_id": "syllabus.sec.cyb.3",
+      "aliases": [
+        "money laundering",
+        "enforcement directorate"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.bor.1.land-border-management",
+      "label": "Land border management",
+      "parent_id": "syllabus.sec.bor.1",
+      "aliases": [
+        "china and pakistan"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.bor.1.maritime-coastal-security",
+      "label": "Maritime & coastal security",
+      "parent_id": "syllabus.sec.bor.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.bor.2.drugs-narco-terrorism",
+      "label": "Drugs & narco-terrorism",
+      "parent_id": "syllabus.sec.bor.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.bor.2.organised-crime",
+      "label": "Organised crime",
+      "parent_id": "syllabus.sec.bor.2",
+      "aliases": [
+        "organised crime"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.frc.1.central-armed-police-intelligence-agencies",
+      "label": "Central armed police & intelligence agencies",
+      "parent_id": "syllabus.sec.frc.1",
+      "aliases": [
+        "bomb disposal"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.frc.1.armed-forces-structure",
+      "label": "Armed forces structure",
+      "parent_id": "syllabus.sec.frc.1",
+      "aliases": [
+        "chief of defence"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.sec.frc.1.police-home-guards-public-order",
+      "label": "Police, home guards & public order",
+      "parent_id": "syllabus.sec.frc.1",
+      "aliases": [
+        "home guards",
+        "mob violence"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.hi.1.essence-dimensions-of-ethics",
+      "label": "Essence & dimensions of ethics",
+      "parent_id": "syllabus.eth.hi.1",
+      "aliases": [
+        "seek to promote",
+        "ethics contributes"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.hi.1.moral-reasoning-intuition",
+      "label": "Moral reasoning & intuition",
+      "parent_id": "syllabus.eth.hi.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.hi.1.ethics-society-environment",
+      "label": "Ethics, society & environment",
+      "parent_id": "syllabus.eth.hi.1",
+      "aliases": [
+        "environmental ethics",
+        "good life",
+        "shared moral"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.hi.2.human-values-character",
+      "label": "Human values & character",
+      "parent_id": "syllabus.eth.hi.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.hi.2.lessons-from-great-leaders-reformers",
+      "label": "Lessons from great leaders & reformers",
+      "parent_id": "syllabus.eth.hi.2",
+      "aliases": [
+        "guru nanak"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.hi.3.family-parents",
+      "label": "Family & parents",
+      "parent_id": "syllabus.eth.hi.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.hi.3.education-teachers",
+      "label": "Education & teachers",
+      "parent_id": "syllabus.eth.hi.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.att.1.attitude-formation-change",
+      "label": "Attitude formation & change",
+      "parent_id": "syllabus.eth.att.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.att.1.persuasion-social-influence",
+      "label": "Persuasion & social influence",
+      "parent_id": "syllabus.eth.att.1",
+      "aliases": [
+        "social influence"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.att.1.bureaucratic-vs-democratic-attitude",
+      "label": "Bureaucratic vs democratic attitude",
+      "parent_id": "syllabus.eth.att.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.apt.1.integrity-incorruptibility",
+      "label": "Integrity & incorruptibility",
+      "parent_id": "syllabus.eth.apt.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.apt.1.impartiality-non-partisanship",
+      "label": "Impartiality & non-partisanship",
+      "parent_id": "syllabus.eth.apt.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.apt.1.dedication-to-public-service",
+      "label": "Dedication to public service",
+      "parent_id": "syllabus.eth.apt.1",
+      "aliases": [
+        "spirit of service",
+        "form over substance",
+        "values for"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.apt.2.empathy-compassion",
+      "label": "Empathy & compassion",
+      "parent_id": "syllabus.eth.apt.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.apt.2.tolerance",
+      "label": "Tolerance",
+      "parent_id": "syllabus.eth.apt.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.ei.1.emotional-intelligence-in-administration",
+      "label": "Emotional intelligence in administration",
+      "parent_id": "syllabus.eth.ei.1",
+      "aliases": [
+        "emotional intelligence",
+        "emotions work",
+        "administrative practices"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.ei.1.managing-anger-stress-hatred",
+      "label": "Managing anger, stress & hatred",
+      "parent_id": "syllabus.eth.ei.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.thk.1.indian-thinkers-gandhi-vivekananda-kautilya-tagore",
+      "label": "Indian thinkers (Gandhi, Vivekananda, Kautilya, Tagore)",
+      "parent_id": "syllabus.eth.thk.1",
+      "aliases": [
+        "guru nanak",
+        "seven sins"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.thk.1.western-philosophers-socrates-kant-rawls-weber",
+      "label": "Western philosophers (Socrates, Kant, Rawls, Weber)",
+      "parent_id": "syllabus.eth.thk.1",
+      "aliases": [
+        "william james",
+        "potter stewart"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.thk.1.spiritual-universal-quotes",
+      "label": "Spiritual & universal quotes",
+      "parent_id": "syllabus.eth.thk.1",
+      "aliases": [
+        "dalai lama",
+        "afraid of the dark"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.pa.1.ethical-dilemmas-conscience",
+      "label": "Ethical dilemmas & conscience",
+      "parent_id": "syllabus.eth.pa.1",
+      "aliases": [
+        "just and unjust",
+        "remote schools"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.pa.1.law-rules-ethics",
+      "label": "Law, rules & ethics",
+      "parent_id": "syllabus.eth.pa.1",
+      "aliases": [
+        "law and ethics"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.pa.1.conflict-of-interest-undue-influence",
+      "label": "Conflict of interest & undue influence",
+      "parent_id": "syllabus.eth.pa.1",
+      "aliases": [
+        "conflict of interest",
+        "undue influence"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.pa.1.technology-decision-making-ethics",
+      "label": "Technology & decision-making ethics",
+      "parent_id": "syllabus.eth.pa.1",
+      "aliases": [
+        "digital technology",
+        "social media",
+        "online methods"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.pa.2.accountability-good-governance",
+      "label": "Accountability & good governance",
+      "parent_id": "syllabus.eth.pa.2",
+      "aliases": [
+        "social audit",
+        "social capital"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.pa.2.constitutional-morality-justice",
+      "label": "Constitutional morality & justice",
+      "parent_id": "syllabus.eth.pa.2",
+      "aliases": [
+        "constitutional morality",
+        "civil disobedience"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.pa.2.organisational-ethics",
+      "label": "Organisational ethics",
+      "parent_id": "syllabus.eth.pa.2",
+      "aliases": [
+        "form over substance"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.pa.3.corporate-governance-csr",
+      "label": "Corporate governance & CSR",
+      "parent_id": "syllabus.eth.pa.3",
+      "aliases": [
+        "business responsibility"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.pa.3.ethics-in-international-relations",
+      "label": "Ethics in international relations",
+      "parent_id": "syllabus.eth.pa.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.pa.3.ethics-of-international-aid-funding",
+      "label": "Ethics of international aid & funding",
+      "parent_id": "syllabus.eth.pa.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.prob.1.probity-principles-of-public-life",
+      "label": "Probity & principles of public life",
+      "parent_id": "syllabus.eth.prob.1",
+      "aliases": [
+        "public life",
+        "public servant"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.prob.1.codes-of-ethics-conduct",
+      "label": "Codes of ethics & conduct",
+      "parent_id": "syllabus.eth.prob.1",
+      "aliases": [
+        "short notes",
+        "work culture",
+        "integrity and ethical competence",
+        "administrative reforms"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.prob.1.integrity-in-institutions",
+      "label": "Integrity in institutions",
+      "parent_id": "syllabus.eth.prob.1",
+      "aliases": [
+        "values for"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.prob.2.corruption-causes-remedies",
+      "label": "Corruption: causes & remedies",
+      "parent_id": "syllabus.eth.prob.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.prob.2.utilisation-of-public-funds",
+      "label": "Utilisation of public funds",
+      "parent_id": "syllabus.eth.prob.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.prob.2.whistle-blower-protection",
+      "label": "Whistle-blower protection",
+      "parent_id": "syllabus.eth.prob.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.prob.3.rti-transparency",
+      "label": "RTI & transparency",
+      "parent_id": "syllabus.eth.prob.3",
+      "aliases": [
+        "official secrets"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.prob.3.citizens-charter-service-delivery",
+      "label": "Citizens' charter & service delivery",
+      "parent_id": "syllabus.eth.prob.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eth.prob.3.work-culture-capacity-building",
+      "label": "Work culture & capacity building",
+      "parent_id": "syllabus.eth.prob.3",
+      "aliases": [
+        "female public servants",
+        "work culture"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.1.rules-vs-compassion-in-welfare-delivery",
+      "label": "Rules vs compassion in welfare delivery",
+      "parent_id": "syllabus.case.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.1.political-pressure-on-officers",
+      "label": "Political pressure on officers",
+      "parent_id": "syllabus.case.1",
+      "aliases": [
+        "withdraw a report"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.1.procurement-procedural-integrity",
+      "label": "Procurement & procedural integrity",
+      "parent_id": "syllabus.case.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.1.administrative-decisions-under-pressure",
+      "label": "Administrative decisions under pressure",
+      "parent_id": "syllabus.case.1",
+      "aliases": [
+        "bona fide",
+        "water crisis",
+        "ai predictive",
+        "flying squad"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.2.mafia-crime-official-collusion",
+      "label": "Mafia, crime & official collusion",
+      "parent_id": "syllabus.case.2",
+      "aliases": [
+        "bribery network"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.2.whistle-blowing-speaking-up",
+      "label": "Whistle-blowing & speaking up",
+      "parent_id": "syllabus.case.2",
+      "aliases": [
+        "toxic waste"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.2.bribery-vested-interests",
+      "label": "Bribery & vested interests",
+      "parent_id": "syllabus.case.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.3.product-safety-consumer-ethics",
+      "label": "Product safety & consumer ethics",
+      "parent_id": "syllabus.case.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.3.business-integrity-competition",
+      "label": "Business integrity & competition",
+      "parent_id": "syllabus.case.3",
+      "aliases": [
+        "bid documents"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.3.workplace-ethics-employee-welfare",
+      "label": "Workplace ethics & employee welfare",
+      "parent_id": "syllabus.case.3",
+      "aliases": [
+        "hr head",
+        "sexual harassment"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.3.corporate-responsibility-to-society-environment",
+      "label": "Corporate responsibility to society & environment",
+      "parent_id": "syllabus.case.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.4.disaster-response-rescue",
+      "label": "Disaster response & rescue",
+      "parent_id": "syllabus.case.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.4.social-conflict-caste-gender",
+      "label": "Social conflict, caste & gender",
+      "parent_id": "syllabus.case.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.4.development-displacement-environment",
+      "label": "Development, displacement & environment",
+      "parent_id": "syllabus.case.4",
+      "aliases": [
+        "building collapses",
+        "waste facility"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.4.security-humanitarian-dilemmas",
+      "label": "Security & humanitarian dilemmas",
+      "parent_id": "syllabus.case.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.5.family-vs-duty",
+      "label": "Family vs duty",
+      "parent_id": "syllabus.case.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.case.5.personal-integrity-at-work",
+      "label": "Personal integrity at work",
+      "parent_id": "syllabus.case.5",
+      "aliases": [
+        "flying squad"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.1a.happiness-contentment",
+      "label": "Happiness & contentment",
+      "parent_id": "syllabus.ess.1a",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.1a.self-inner-life",
+      "label": "Self & inner life",
+      "parent_id": "syllabus.ess.1a",
+      "aliases": [
+        "good life"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.1b.truth-reality",
+      "label": "Truth & reality",
+      "parent_id": "syllabus.ess.1b",
+      "aliases": [
+        "real is rational",
+        "values are not"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.1b.thought-creativity-ideas",
+      "label": "Thought, creativity & ideas",
+      "parent_id": "syllabus.ess.1b",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.1c.courage-action",
+      "label": "Courage & action",
+      "parent_id": "syllabus.ess.1c",
+      "aliases": [
+        "ship in harbour",
+        "cost of being wrong"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.1c.character-choice",
+      "label": "Character & choice",
+      "parent_id": "syllabus.ess.1c",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.1d.change-impermanence",
+      "label": "Change & impermanence",
+      "parent_id": "syllabus.ess.1d",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.1d.experience-time",
+      "label": "Experience & time",
+      "parent_id": "syllabus.ess.1d",
+      "aliases": [
+        "years teach"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.2.gender-society",
+      "label": "Gender & society",
+      "parent_id": "syllabus.ess.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.2.morality-social-values",
+      "label": "Morality & social values",
+      "parent_id": "syllabus.ess.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.2.youth-technology-in-society",
+      "label": "Youth & technology in society",
+      "parent_id": "syllabus.ess.2",
+      "aliases": [
+        "social media"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.3.leadership-institutions",
+      "label": "Leadership & institutions",
+      "parent_id": "syllabus.ess.3",
+      "aliases": [
+        "hard decisions",
+        "best practices"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.3.democracy-rights-media",
+      "label": "Democracy, rights & media",
+      "parent_id": "syllabus.ess.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.3.federalism-fiscal-relations",
+      "label": "Federalism & fiscal relations",
+      "parent_id": "syllabus.ess.3",
+      "aliases": [
+        "fiscal ties"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.4.technology-society",
+      "label": "Technology & society",
+      "parent_id": "syllabus.ess.4",
+      "aliases": [
+        "social media"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.4.growth-poverty-inclusion",
+      "label": "Growth, poverty & inclusion",
+      "parent_id": "syllabus.ess.4",
+      "aliases": [
+        "social justice"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.4.agriculture-livelihoods",
+      "label": "Agriculture & livelihoods",
+      "parent_id": "syllabus.ess.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.5.forests-nature",
+      "label": "Forests & nature",
+      "parent_id": "syllabus.ess.5",
+      "aliases": [
+        "natural laws"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.5.climate-change",
+      "label": "Climate change",
+      "parent_id": "syllabus.ess.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.6.education",
+      "label": "Education",
+      "parent_id": "syllabus.ess.6",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.6.history-civilisation",
+      "label": "History & civilisation",
+      "parent_id": "syllabus.ess.6",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.6.knowledge-research",
+      "label": "Knowledge & research",
+      "parent_id": "syllabus.ess.6",
+      "aliases": [
+        "empires of the mind",
+        "health care"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.7.geopolitics-conflict",
+      "label": "Geopolitics & conflict",
+      "parent_id": "syllabus.ess.7",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ess.7.south-asia-technology-in-ir",
+      "label": "South Asia & technology in IR",
+      "parent_id": "syllabus.ess.7",
+      "aliases": [
+        "south asian"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.1.earth-s-interior-magnetism",
+      "label": "Earth's interior & magnetism",
+      "parent_id": "syllabus.geo.phys.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.1.plate-tectonics-continental-drift",
+      "label": "Plate tectonics & continental drift",
+      "parent_id": "syllabus.geo.phys.1",
+      "aliases": [
+        "continental drift",
+        "continents and ocean"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.1.rocks-minerals",
+      "label": "Rocks & minerals",
+      "parent_id": "syllabus.geo.phys.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.1.landforms-geomorphic-processes",
+      "label": "Landforms & geomorphic processes",
+      "parent_id": "syllabus.geo.phys.1",
+      "aliases": [
+        "mountain ranges"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.2.atmosphere-structure-composition",
+      "label": "Atmosphere: structure & composition",
+      "parent_id": "syllabus.geo.phys.2",
+      "aliases": [
+        "water vapour"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.2.insolation-heat-budget",
+      "label": "Insolation & heat budget",
+      "parent_id": "syllabus.geo.phys.2",
+      "aliases": [
+        "temperature contrast"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.2.pressure-belts-winds-coriolis",
+      "label": "Pressure belts, winds & Coriolis",
+      "parent_id": "syllabus.geo.phys.2",
+      "aliases": [
+        "jet stream"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.2.air-masses-fronts-humidity",
+      "label": "Air masses, fronts & humidity",
+      "parent_id": "syllabus.geo.phys.2",
+      "aliases": [
+        "air mass"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.2.climate-types-classification",
+      "label": "Climate types & classification",
+      "parent_id": "syllabus.geo.phys.2",
+      "aliases": [
+        "climate type",
+        "monsoon climate",
+        "identifying a climate",
+        "mountain ranges"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.3.ocean-currents-water-masses",
+      "label": "Ocean currents & water masses",
+      "parent_id": "syllabus.geo.phys.3",
+      "aliases": [
+        "water masses",
+        "trade winds"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.3.temperature-salinity",
+      "label": "Temperature & salinity",
+      "parent_id": "syllabus.geo.phys.3",
+      "aliases": [
+        "ocean mean",
+        "sea surface"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.3.coral-reefs-marine-life",
+      "label": "Coral reefs & marine life",
+      "parent_id": "syllabus.geo.phys.3",
+      "aliases": [
+        "marine life"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.3.ocean-relief-tides",
+      "label": "Ocean relief & tides",
+      "parent_id": "syllabus.geo.phys.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.4.soils-formation-types",
+      "label": "Soils: formation & types",
+      "parent_id": "syllabus.geo.phys.4",
+      "aliases": [
+        "black cotton"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.4.biomes-natural-vegetation",
+      "label": "Biomes & natural vegetation",
+      "parent_id": "syllabus.geo.phys.4",
+      "aliases": [
+        "rain forest"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.4.forest-types-of-india",
+      "label": "Forest types of India",
+      "parent_id": "syllabus.geo.phys.4",
+      "aliases": [
+        "forest type"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.5.earth-s-motions-seasons-time",
+      "label": "Earth's motions, seasons & time",
+      "parent_id": "syllabus.geo.phys.5",
+      "aliases": [
+        "21 june",
+        "time zone",
+        "date line"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.5.solar-system-planetary-science",
+      "label": "Solar system & planetary science",
+      "parent_id": "syllabus.geo.phys.5",
+      "aliases": [
+        "solar flare"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.phys.5.stars-the-universe",
+      "label": "Stars & the universe",
+      "parent_id": "syllabus.geo.phys.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.haz.1.earthquakes-causes-seismic-waves",
+      "label": "Earthquakes: causes & seismic waves",
+      "parent_id": "syllabus.geo.haz.1",
+      "aliases": [
+        "p waves"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.haz.1.tsunamis",
+      "label": "Tsunamis",
+      "parent_id": "syllabus.geo.haz.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.haz.1.earthquake-preparedness-in-india",
+      "label": "Earthquake preparedness in India",
+      "parent_id": "syllabus.geo.haz.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.haz.2.volcanism-types-distribution",
+      "label": "Volcanism: types & distribution",
+      "parent_id": "syllabus.geo.haz.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.haz.2.volcanic-products-impacts",
+      "label": "Volcanic products & impacts",
+      "parent_id": "syllabus.geo.haz.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.haz.3.tropical-cyclones",
+      "label": "Tropical cyclones",
+      "parent_id": "syllabus.geo.haz.3",
+      "aliases": [
+        "sea surface"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.haz.3.cloudbursts-extreme-rainfall",
+      "label": "Cloudbursts & extreme rainfall",
+      "parent_id": "syllabus.geo.haz.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.haz.3.tornadoes-heat-extremes",
+      "label": "Tornadoes & heat extremes",
+      "parent_id": "syllabus.geo.haz.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.haz.3.weather-warning-systems",
+      "label": "Weather warning systems",
+      "parent_id": "syllabus.geo.haz.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.haz.4.glaciers-ice-caps",
+      "label": "Glaciers & ice caps",
+      "parent_id": "syllabus.geo.haz.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.haz.4.landslides-mountain-hazards",
+      "label": "Landslides & mountain hazards",
+      "parent_id": "syllabus.geo.haz.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.haz.4.sea-level-rise-island-nations",
+      "label": "Sea level rise & island nations",
+      "parent_id": "syllabus.geo.haz.4",
+      "aliases": [
+        "sea level"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.haz.4.shrinking-water-bodies",
+      "label": "Shrinking water bodies",
+      "parent_id": "syllabus.geo.haz.4",
+      "aliases": [
+        "dried up",
+        "water bodies"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.haz.5.el-nino-la-nina",
+      "label": "El Nino & La Nina",
+      "parent_id": "syllabus.geo.haz.5",
+      "aliases": [
+        "el nino",
+        "la nina"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.haz.5.indian-ocean-dipole",
+      "label": "Indian Ocean Dipole",
+      "parent_id": "syllabus.geo.haz.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.ind.1.himalaya-northern-mountains",
+      "label": "Himalaya & northern mountains",
+      "parent_id": "syllabus.geo.ind.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.ind.1.peninsular-plateau-hill-ranges",
+      "label": "Peninsular plateau & hill ranges",
+      "parent_id": "syllabus.geo.ind.1",
+      "aliases": [
+        "deccan trap"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.ind.1.coasts-islands-marshes",
+      "label": "Coasts, islands & marshes",
+      "parent_id": "syllabus.geo.ind.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.ind.1.physiography-economic-activity",
+      "label": "Physiography & economic activity",
+      "parent_id": "syllabus.geo.ind.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.ind.2.himalayan-rivers",
+      "label": "Himalayan rivers",
+      "parent_id": "syllabus.geo.ind.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.ind.2.peninsular-rivers",
+      "label": "Peninsular rivers",
+      "parent_id": "syllabus.geo.ind.2",
+      "aliases": [
+        "eastern ghats"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.ind.2.lakes-reservoirs",
+      "label": "Lakes & reservoirs",
+      "parent_id": "syllabus.geo.ind.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.ind.2.river-basins-settlement",
+      "label": "River basins & settlement",
+      "parent_id": "syllabus.geo.ind.2",
+      "aliases": [
+        "vedic and modern"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.ind.3.monsoon-mechanism",
+      "label": "Monsoon mechanism",
+      "parent_id": "syllabus.geo.ind.3",
+      "aliases": [
+        "ocean mean"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.ind.3.regional-climates-of-india",
+      "label": "Regional climates of India",
+      "parent_id": "syllabus.geo.ind.3",
+      "aliases": [
+        "climate of"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.ind.4.world-map-countries-seas-borders",
+      "label": "World map: countries, seas & borders",
+      "parent_id": "syllabus.geo.ind.4",
+      "aliases": [
+        "north sea",
+        "lake turkana"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.ind.4.straits-canals-chokepoints",
+      "label": "Straits, canals & chokepoints",
+      "parent_id": "syllabus.geo.ind.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.ind.4.india-map-places-states",
+      "label": "India map: places & States",
+      "parent_id": "syllabus.geo.ind.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.1.fossil-fuels-coal-oil-gas",
+      "label": "Fossil fuels: coal, oil & gas",
+      "parent_id": "syllabus.geo.res.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.1.metallic-critical-minerals",
+      "label": "Metallic & critical minerals",
+      "parent_id": "syllabus.geo.res.1",
+      "aliases": [
+        "rare earth"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.1.mining-law-governance",
+      "label": "Mining law & governance",
+      "parent_id": "syllabus.geo.res.1",
+      "aliases": [
+        "minor mineral"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.1.renewable-energy-resources",
+      "label": "Renewable energy resources",
+      "parent_id": "syllabus.geo.res.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.1.plantation-forest-resources",
+      "label": "Plantation & forest resources",
+      "parent_id": "syllabus.geo.res.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.2.water-scarcity-stress",
+      "label": "Water scarcity & stress",
+      "parent_id": "syllabus.geo.res.2",
+      "aliases": [
+        "distribution of water"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.2.groundwater-depletion",
+      "label": "Groundwater depletion",
+      "parent_id": "syllabus.geo.res.2",
+      "aliases": [
+        "seawater intrusion"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.2.watershed-water-management",
+      "label": "Watershed & water management",
+      "parent_id": "syllabus.geo.res.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.2.river-linking-transboundary-water",
+      "label": "River linking & transboundary water",
+      "parent_id": "syllabus.geo.res.2",
+      "aliases": [
+        "river linking",
+        "indus water",
+        "south asia"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.2.water-technology",
+      "label": "Water technology",
+      "parent_id": "syllabus.geo.res.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.3.industrial-location-factors",
+      "label": "Industrial location factors",
+      "parent_id": "syllabus.geo.res.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.3.resource-based-regional-industry",
+      "label": "Resource-based & regional industry",
+      "parent_id": "syllabus.geo.res.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.3.it-tertiary-sector-hubs",
+      "label": "IT & tertiary sector hubs",
+      "parent_id": "syllabus.geo.res.3",
+      "aliases": [
+        "it industr"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.4.population-distribution-density",
+      "label": "Population distribution & density",
+      "parent_id": "syllabus.geo.res.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.4.transport-trade-routes",
+      "label": "Transport & trade routes",
+      "parent_id": "syllabus.geo.res.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.4.land-use-planning-gis",
+      "label": "Land use & planning (GIS)",
+      "parent_id": "syllabus.geo.res.4",
+      "aliases": [
+        "land use"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.geo.res.4.primary-activities",
+      "label": "Primary activities",
+      "parent_id": "syllabus.geo.res.4",
+      "aliases": [
+        "primary activ"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.div.1.caste-continuity-change",
+      "label": "Caste: continuity & change",
+      "parent_id": "syllabus.soc.div.1",
+      "aliases": [
+        "caste identity"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.div.1.dalit-assertion-anti-caste-movements",
+      "label": "Dalit assertion & anti-caste movements",
+      "parent_id": "syllabus.soc.div.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.div.1.sects-religious-groups",
+      "label": "Sects & religious groups",
+      "parent_id": "syllabus.soc.div.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.div.1.inter-caste-inter-religious-marriage",
+      "label": "Inter-caste & inter-religious marriage",
+      "parent_id": "syllabus.soc.div.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.div.2.tribal-identity-society",
+      "label": "Tribal identity & society",
+      "parent_id": "syllabus.soc.div.2",
+      "aliases": [
+        "sex ratio",
+        "single category"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.div.2.constitutional-safeguards-fifth-sixth-schedule",
+      "label": "Constitutional safeguards: Fifth/Sixth Schedule",
+      "parent_id": "syllabus.soc.div.2",
+      "aliases": [
+        "scheduled area"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.div.2.forest-rights-land",
+      "label": "Forest rights & land",
+      "parent_id": "syllabus.soc.div.2",
+      "aliases": [
+        "forest rights"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.div.2.pvtgs-tribal-development",
+      "label": "PVTGs & tribal development",
+      "parent_id": "syllabus.soc.div.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.div.3.changing-family",
+      "label": "Changing family",
+      "parent_id": "syllabus.soc.div.3",
+      "aliases": [
+        "work from home"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.div.3.marriage-kinship",
+      "label": "Marriage & kinship",
+      "parent_id": "syllabus.soc.div.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.div.4.unity-in-diversity",
+      "label": "Unity in diversity",
+      "parent_id": "syllabus.soc.div.4",
+      "aliases": [
+        "small india",
+        "cultural units"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.div.4.continuity-change-in-values",
+      "label": "Continuity & change in values",
+      "parent_id": "syllabus.soc.div.4",
+      "aliases": [
+        "traditional values"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.div.4.sports-awards-cultural-current-affairs",
+      "label": "Sports, awards & cultural current affairs",
+      "parent_id": "syllabus.soc.div.4",
+      "aliases": [
+        "kho kho",
+        "grand slam"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.women.1.women-s-political-representation",
+      "label": "Women's political representation",
+      "parent_id": "syllabus.soc.women.1",
+      "aliases": [
+        "nari shakti"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.women.1.women-s-movements-organisations",
+      "label": "Women's movements & organisations",
+      "parent_id": "syllabus.soc.women.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.women.2.gender-equality-empowerment",
+      "label": "Gender equality & empowerment",
+      "parent_id": "syllabus.soc.women.2",
+      "aliases": [
+        "social capital"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.women.2.women-the-economy",
+      "label": "Women & the economy",
+      "parent_id": "syllabus.soc.women.2",
+      "aliases": [
+        "care economy"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.women.2.violence-safety-mental-health",
+      "label": "Violence, safety & mental health",
+      "parent_id": "syllabus.soc.women.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.women.2.globalisation-migration-women",
+      "label": "Globalisation, migration & women",
+      "parent_id": "syllabus.soc.women.2",
+      "aliases": [
+        "time and space"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.pop.1.population-growth-policy",
+      "label": "Population growth & policy",
+      "parent_id": "syllabus.soc.pop.1",
+      "aliases": [
+        "population growth",
+        "population education",
+        "poverty is",
+        "cause of poverty",
+        "empowering women"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.pop.1.demographic-transition-ageing",
+      "label": "Demographic transition & ageing",
+      "parent_id": "syllabus.soc.pop.1",
+      "aliases": [
+        "life expectancy"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.pop.1.fertility-demographic-measures",
+      "label": "Fertility & demographic measures",
+      "parent_id": "syllabus.soc.pop.1",
+      "aliases": [
+        "birth rate"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.pop.2.poverty-deprivation",
+      "label": "Poverty & deprivation",
+      "parent_id": "syllabus.soc.pop.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.pop.2.human-development-regional-disparity",
+      "label": "Human development & regional disparity",
+      "parent_id": "syllabus.soc.pop.2",
+      "aliases": [
+        "human development",
+        "regional disparity"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.pop.2.development-vs-environment",
+      "label": "Development vs environment",
+      "parent_id": "syllabus.soc.pop.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.pop.3.urbanisation-its-problems",
+      "label": "Urbanisation & its problems",
+      "parent_id": "syllabus.soc.pop.3",
+      "aliases": [
+        "urban life",
+        "tier 2",
+        "right to the city",
+        "tree city"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.pop.3.migration",
+      "label": "Migration",
+      "parent_id": "syllabus.soc.pop.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.pop.3.smart-cities-rural-urban-linkage",
+      "label": "Smart cities & rural-urban linkage",
+      "parent_id": "syllabus.soc.pop.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.pop.3.urban-economy-transport",
+      "label": "Urban economy & transport",
+      "parent_id": "syllabus.soc.pop.3",
+      "aliases": [
+        "it hub",
+        "it industr",
+        "mass transport"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.glob.1.globalisation-culture-identity",
+      "label": "Globalisation & culture/identity",
+      "parent_id": "syllabus.soc.glob.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.glob.1.consumerism-lifestyle",
+      "label": "Consumerism & lifestyle",
+      "parent_id": "syllabus.soc.glob.1",
+      "aliases": [
+        "fast food",
+        "middle class"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.glob.1.globalisation-women-communities",
+      "label": "Globalisation, women & communities",
+      "parent_id": "syllabus.soc.glob.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.glob.1.de-globalisation-nationalism",
+      "label": "De-globalisation & nationalism",
+      "parent_id": "syllabus.soc.glob.1",
+      "aliases": [
+        "sovereign nationalism"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.glob.2.social-media-digital-society",
+      "label": "Social media & digital society",
+      "parent_id": "syllabus.soc.glob.2",
+      "aliases": [
+        "social media"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.glob.2.new-technology-society",
+      "label": "New technology & society",
+      "parent_id": "syllabus.soc.glob.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.emp.1.affirmative-action-social-justice",
+      "label": "Affirmative action & social justice",
+      "parent_id": "syllabus.soc.emp.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.emp.1.marginalised-groups-inclusion",
+      "label": "Marginalised groups & inclusion",
+      "parent_id": "syllabus.soc.emp.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.emp.2.communalism-causes-forms",
+      "label": "Communalism: causes & forms",
+      "parent_id": "syllabus.soc.emp.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.emp.2.mob-violence",
+      "label": "Mob violence",
+      "parent_id": "syllabus.soc.emp.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.emp.3.regionalism-sub-nationalism",
+      "label": "Regionalism & sub-nationalism",
+      "parent_id": "syllabus.soc.emp.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.emp.3.regional-disparity",
+      "label": "Regional disparity",
+      "parent_id": "syllabus.soc.emp.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.emp.3.ethnic-conflict",
+      "label": "Ethnic conflict",
+      "parent_id": "syllabus.soc.emp.3",
+      "aliases": [
+        "ethnic conflict"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.emp.4.indian-secularism",
+      "label": "Indian secularism",
+      "parent_id": "syllabus.soc.emp.4",
+      "aliases": [
+        "cultural practices",
+        "indian form"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.soc.emp.4.comparative-secularism",
+      "label": "Comparative secularism",
+      "parent_id": "syllabus.soc.emp.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.1.stone-age-early-humans",
+      "label": "Stone Age & early humans",
+      "parent_id": "syllabus.his.anc.1",
+      "aliases": [
+        "rock cut"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.1.harappan-sites-town-planning",
+      "label": "Harappan sites & town planning",
+      "parent_id": "syllabus.his.anc.1",
+      "aliases": [
+        "water harvesting"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.1.harappan-art-crafts-trade",
+      "label": "Harappan art, crafts & trade",
+      "parent_id": "syllabus.his.anc.1",
+      "aliases": [
+        "dancing girl"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.1.continuity-of-indian-civilisation",
+      "label": "Continuity of Indian civilisation",
+      "parent_id": "syllabus.his.anc.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.1.geography-sources-of-ancient-india",
+      "label": "Geography & sources of ancient India",
+      "parent_id": "syllabus.his.anc.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.2.rig-vedic-society-economy",
+      "label": "Rig Vedic society & economy",
+      "parent_id": "syllabus.his.anc.2",
+      "aliases": [
+        "rig vedic",
+        "coat of mail"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.2.later-vedic-changes",
+      "label": "Later Vedic changes",
+      "parent_id": "syllabus.his.anc.2",
+      "aliases": [
+        "later vedic"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.2.vedic-religion-philosophy",
+      "label": "Vedic religion & philosophy",
+      "parent_id": "syllabus.his.anc.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.2.vedic-geography-rivers",
+      "label": "Vedic geography & rivers",
+      "parent_id": "syllabus.his.anc.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.3.mahajanapadas-magadha",
+      "label": "Mahajanapadas & Magadha",
+      "parent_id": "syllabus.his.anc.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.3.mauryan-state-administration",
+      "label": "Mauryan state & administration",
+      "parent_id": "syllabus.his.anc.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.3.ashoka-s-dhamma-inscriptions",
+      "label": "Ashoka's dhamma & inscriptions",
+      "parent_id": "syllabus.his.anc.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.3.early-coins-economy",
+      "label": "Early coins & economy",
+      "parent_id": "syllabus.his.anc.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.4.buddhism-teachings-life-of-buddha",
+      "label": "Buddhism: teachings & life of Buddha",
+      "parent_id": "syllabus.his.anc.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.4.buddhist-sects-councils",
+      "label": "Buddhist sects & councils",
+      "parent_id": "syllabus.his.anc.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.4.stupas-buddhist-sites",
+      "label": "Stupas & Buddhist sites",
+      "parent_id": "syllabus.his.anc.4",
+      "aliases": [
+        "empty seat"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.4.jainism",
+      "label": "Jainism",
+      "parent_id": "syllabus.his.anc.4",
+      "aliases": [
+        "forms of existence"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.4.ajivikas-other-sects",
+      "label": "Ajivikas & other sects",
+      "parent_id": "syllabus.his.anc.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.5.post-mauryan-kingdoms-shungas-kushanas-satavahanas",
+      "label": "Post-Mauryan kingdoms (Shungas, Kushanas, Satavahanas)",
+      "parent_id": "syllabus.his.anc.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.5.gupta-polity-culture",
+      "label": "Gupta polity & culture",
+      "parent_id": "syllabus.his.anc.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.5.gupta-economy-land-society",
+      "label": "Gupta economy, land & society",
+      "parent_id": "syllabus.his.anc.5",
+      "aliases": [
+        "forced labour"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.5.harsha-post-gupta-kingdoms",
+      "label": "Harsha & post-Gupta kingdoms",
+      "parent_id": "syllabus.his.anc.5",
+      "aliases": [
+        "between the guptas"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.6.sangam-age-literature",
+      "label": "Sangam age & literature",
+      "parent_id": "syllabus.his.anc.6",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.6.pallavas",
+      "label": "Pallavas",
+      "parent_id": "syllabus.his.anc.6",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.6.cholas",
+      "label": "Cholas",
+      "parent_id": "syllabus.his.anc.6",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.6.chalukyas-rashtrakutas",
+      "label": "Chalukyas & Rashtrakutas",
+      "parent_id": "syllabus.his.anc.6",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.anc.6.ancient-places-geography",
+      "label": "Ancient places & geography",
+      "parent_id": "syllabus.his.anc.6",
+      "aliases": [
+        "present states"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.1.sultanate-dynasties-conquests",
+      "label": "Sultanate dynasties & conquests",
+      "parent_id": "syllabus.his.med.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.1.iqta-revenue-administration",
+      "label": "Iqta & revenue administration",
+      "parent_id": "syllabus.his.med.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.1.technology-society-under-the-sultanate",
+      "label": "Technology & society under the Sultanate",
+      "parent_id": "syllabus.his.med.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.2.akbar-mughal-religious-policy",
+      "label": "Akbar & Mughal religious policy",
+      "parent_id": "syllabus.his.med.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.2.mansabdari-jagirdari-revenue",
+      "label": "Mansabdari, jagirdari & revenue",
+      "parent_id": "syllabus.his.med.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.2.mughal-provincial-units",
+      "label": "Mughal provincial units",
+      "parent_id": "syllabus.his.med.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.2.later-mughals-decline",
+      "label": "Later Mughals & decline",
+      "parent_id": "syllabus.his.med.2",
+      "aliases": [
+        "later mughal"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.3.vijayanagara-empire",
+      "label": "Vijayanagara empire",
+      "parent_id": "syllabus.his.med.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.3.deccan-bahmani-kingdoms",
+      "label": "Deccan & Bahmani kingdoms",
+      "parent_id": "syllabus.his.med.3",
+      "aliases": [
+        "adil shah"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.3.kakatiyas-hoysalas-yadavas",
+      "label": "Kakatiyas, Hoysalas, Yadavas",
+      "parent_id": "syllabus.his.med.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.3.regional-kingdoms-portuguese-contact",
+      "label": "Regional kingdoms & Portuguese contact",
+      "parent_id": "syllabus.his.med.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.4.bhakti-saints-literature",
+      "label": "Bhakti saints & literature",
+      "parent_id": "syllabus.his.med.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.4.sufi-orders",
+      "label": "Sufi orders",
+      "parent_id": "syllabus.his.med.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.4.religious-syncretism",
+      "label": "Religious syncretism",
+      "parent_id": "syllabus.his.med.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.5.marathas",
+      "label": "Marathas",
+      "parent_id": "syllabus.his.med.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.5.successor-states-awadh-hyderabad-bengal-mysore",
+      "label": "Successor states (Awadh, Hyderabad, Bengal, Mysore)",
+      "parent_id": "syllabus.his.med.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.5.sikhs-rajputs",
+      "label": "Sikhs & Rajputs",
+      "parent_id": "syllabus.his.med.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.6.medieval-economy-technology",
+      "label": "Medieval economy & technology",
+      "parent_id": "syllabus.his.med.6",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.6.foreign-travellers-accounts",
+      "label": "Foreign travellers' accounts",
+      "parent_id": "syllabus.his.med.6",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.med.6.europeans-new-crops",
+      "label": "Europeans & new crops",
+      "parent_id": "syllabus.his.med.6",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.1.temple-architecture-nagara-dravida-vesara",
+      "label": "Temple architecture: Nagara, Dravida, Vesara",
+      "parent_id": "syllabus.his.cul.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.1.rock-cut-caves",
+      "label": "Rock-cut caves",
+      "parent_id": "syllabus.his.cul.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.1.stupas-buddhist-architecture",
+      "label": "Stupas & Buddhist architecture",
+      "parent_id": "syllabus.his.cul.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.1.temple-sculpture-social-life",
+      "label": "Temple sculpture & social life",
+      "parent_id": "syllabus.his.cul.1",
+      "aliases": [
+        "social life"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.2.indo-islamic-architecture",
+      "label": "Indo-Islamic architecture",
+      "parent_id": "syllabus.his.cul.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.2.colonial-architecture",
+      "label": "Colonial architecture",
+      "parent_id": "syllabus.his.cul.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.3.prehistoric-rock-art",
+      "label": "Prehistoric rock art",
+      "parent_id": "syllabus.his.cul.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.3.sculpture-mauryan-to-medieval",
+      "label": "Sculpture: Mauryan to medieval",
+      "parent_id": "syllabus.his.cul.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.3.mural-cave-painting",
+      "label": "Mural & cave painting",
+      "parent_id": "syllabus.his.cul.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.3.miniature-painting-schools",
+      "label": "Miniature painting schools",
+      "parent_id": "syllabus.his.cul.3",
+      "aliases": [
+        "bani thani"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.4.classical-music-hindustani-carnatic",
+      "label": "Classical music: Hindustani & Carnatic",
+      "parent_id": "syllabus.his.cul.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.4.classical-folk-dance",
+      "label": "Classical & folk dance",
+      "parent_id": "syllabus.his.cul.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.4.theatre-puppetry",
+      "label": "Theatre & puppetry",
+      "parent_id": "syllabus.his.cul.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.5.sanskrit-classical-literature",
+      "label": "Sanskrit & classical literature",
+      "parent_id": "syllabus.his.cul.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.5.philosophy-schools-upanishads-darshanas",
+      "label": "Philosophy schools (Upanishads, darshanas)",
+      "parent_id": "syllabus.his.cul.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.5.science-mathematics-in-ancient-india",
+      "label": "Science & mathematics in ancient India",
+      "parent_id": "syllabus.his.cul.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.5.bhakti-regional-literature",
+      "label": "Bhakti & regional literature",
+      "parent_id": "syllabus.his.cul.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.6.festivals-community-traditions",
+      "label": "Festivals & community traditions",
+      "parent_id": "syllabus.his.cul.6",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.6.crafts-textiles-gi",
+      "label": "Crafts, textiles & GI",
+      "parent_id": "syllabus.his.cul.6",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.6.unesco-heritage-sites",
+      "label": "UNESCO heritage sites",
+      "parent_id": "syllabus.his.cul.6",
+      "aliases": [
+        "world heritage"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.cul.6.symbols-in-art-mythology",
+      "label": "Symbols in art & mythology",
+      "parent_id": "syllabus.his.cul.6",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.1.eic-expansion-wars",
+      "label": "EIC expansion & wars",
+      "parent_id": "syllabus.his.mod.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.1.land-revenue-settlements",
+      "label": "Land revenue settlements",
+      "parent_id": "syllabus.his.mod.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.1.charter-acts-administration",
+      "label": "Charter Acts & administration",
+      "parent_id": "syllabus.his.mod.1",
+      "aliases": [
+        "governor general"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.1.colonial-terms-institutions",
+      "label": "Colonial terms & institutions",
+      "parent_id": "syllabus.his.mod.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.2.drain-of-wealth-de-industrialisation",
+      "label": "Drain of wealth & de-industrialisation",
+      "parent_id": "syllabus.his.mod.2",
+      "aliases": [
+        "industrial revolution"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.2.commercialisation-of-agriculture",
+      "label": "Commercialisation of agriculture",
+      "parent_id": "syllabus.his.mod.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.2.colonial-finance-currency",
+      "label": "Colonial finance & currency",
+      "parent_id": "syllabus.his.mod.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.3.bengal-renaissance-brahmo-samaj",
+      "label": "Bengal renaissance & Brahmo Samaj",
+      "parent_id": "syllabus.his.mod.3",
+      "aliases": [
+        "ram mohan",
+        "young bengal"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.3.reform-for-women",
+      "label": "Reform for women",
+      "parent_id": "syllabus.his.mod.3",
+      "aliases": [
+        "female school"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.3.caste-reform-subaltern-movements",
+      "label": "Caste reform & subaltern movements",
+      "parent_id": "syllabus.his.mod.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.3.arya-samaj-other-movements",
+      "label": "Arya Samaj & other movements",
+      "parent_id": "syllabus.his.mod.3",
+      "aliases": [
+        "arya samaj"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.4.revolt-of-1857",
+      "label": "Revolt of 1857",
+      "parent_id": "syllabus.his.mod.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.4.tribal-uprisings",
+      "label": "Tribal uprisings",
+      "parent_id": "syllabus.his.mod.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.4.peasant-movements",
+      "label": "Peasant movements",
+      "parent_id": "syllabus.his.mod.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.5.colonial-education-policy",
+      "label": "Colonial education policy",
+      "parent_id": "syllabus.his.mod.5",
+      "aliases": [
+        "fort william"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.5.press-public-opinion",
+      "label": "Press & public opinion",
+      "parent_id": "syllabus.his.mod.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.5.labour-laws-early-labour-movement",
+      "label": "Labour laws & early labour movement",
+      "parent_id": "syllabus.his.mod.5",
+      "aliases": [
+        "factories act"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.mod.5.archaeology-oriental-scholarship",
+      "label": "Archaeology & oriental scholarship",
+      "parent_id": "syllabus.his.mod.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.1.moderates-early-inc",
+      "label": "Moderates & early INC",
+      "parent_id": "syllabus.his.fs.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.1.extremists-swadeshi",
+      "label": "Extremists & Swadeshi",
+      "parent_id": "syllabus.his.fs.1",
+      "aliases": [
+        "desher katha"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.1.home-rule-revolutionary-nationalism",
+      "label": "Home Rule & revolutionary nationalism",
+      "parent_id": "syllabus.his.fs.1",
+      "aliases": [
+        "home rule"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.2.gandhi-s-arrival-early-satyagrahas",
+      "label": "Gandhi's arrival & early satyagrahas",
+      "parent_id": "syllabus.his.fs.2",
+      "aliases": [
+        "war conference"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.2.non-cooperation-khilafat",
+      "label": "Non-Cooperation & Khilafat",
+      "parent_id": "syllabus.his.fs.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.2.civil-disobedience-round-tables",
+      "label": "Civil Disobedience & Round Tables",
+      "parent_id": "syllabus.his.fs.2",
+      "aliases": [
+        "civil disobedience",
+        "round table"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.2.quit-india",
+      "label": "Quit India",
+      "parent_id": "syllabus.his.fs.2",
+      "aliases": [
+        "quit india",
+        "8 august"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.2.gandhi-s-legacy-constructive-programme",
+      "label": "Gandhi's legacy & constructive programme",
+      "parent_id": "syllabus.his.fs.2",
+      "aliases": [
+        "without mahatma"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.3.revolutionaries",
+      "label": "Revolutionaries",
+      "parent_id": "syllabus.his.fs.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.3.subhas-bose-ina",
+      "label": "Subhas Bose & INA",
+      "parent_id": "syllabus.his.fs.3",
+      "aliases": [
+        "forward bloc"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.4.constitutional-reforms-1909-1919-1935",
+      "label": "Constitutional reforms (1909, 1919, 1935)",
+      "parent_id": "syllabus.his.fs.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.4.transfer-of-power-partition",
+      "label": "Transfer of power & Partition",
+      "parent_id": "syllabus.his.fs.4",
+      "aliases": [
+        "transfer of power"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.4.labour-trade-laws-of-the-era",
+      "label": "Labour & trade laws of the era",
+      "parent_id": "syllabus.his.fs.4",
+      "aliases": [
+        "trade disputes"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.4.leaders-institutions",
+      "label": "Leaders & institutions",
+      "parent_id": "syllabus.his.fs.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.5.women-in-the-struggle",
+      "label": "Women in the struggle",
+      "parent_id": "syllabus.his.fs.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.5.dalit-non-brahmin-movements",
+      "label": "Dalit & non-Brahmin movements",
+      "parent_id": "syllabus.his.fs.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.5.peasants-workers-voices",
+      "label": "Peasants, workers & voices",
+      "parent_id": "syllabus.his.fs.5",
+      "aliases": [
+        "many voices"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.fs.5.tagore-gandhi-ideas-of-nation",
+      "label": "Tagore, Gandhi & ideas of nation",
+      "parent_id": "syllabus.his.fs.5",
+      "aliases": [
+        "songs from prison"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.post.1.integration-of-princely-states",
+      "label": "Integration of princely states",
+      "parent_id": "syllabus.his.post.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.post.1.linguistic-reorganisation",
+      "label": "Linguistic reorganisation",
+      "parent_id": "syllabus.his.post.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.post.2.planning-economic-consolidation",
+      "label": "Planning & economic consolidation",
+      "parent_id": "syllabus.his.post.2",
+      "aliases": [
+        "regional imbalance"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.post.2.political-parties-trade-unions",
+      "label": "Political parties & trade unions",
+      "parent_id": "syllabus.his.post.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.post.2.foreign-policy-non-alignment",
+      "label": "Foreign policy & non-alignment",
+      "parent_id": "syllabus.his.post.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.post.2.post-independence-chronology",
+      "label": "Post-independence chronology",
+      "parent_id": "syllabus.his.post.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.world.1.industrial-revolution-in-britain",
+      "label": "Industrial Revolution in Britain",
+      "parent_id": "syllabus.his.world.1",
+      "aliases": [
+        "industrial revolution"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.world.1.railways-global-spread-of-industry",
+      "label": "Railways & global spread of industry",
+      "parent_id": "syllabus.his.world.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.world.2.american-french-revolutions",
+      "label": "American & French revolutions",
+      "parent_id": "syllabus.his.world.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.world.2.russian-revolution",
+      "label": "Russian Revolution",
+      "parent_id": "syllabus.his.world.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.world.3.world-war-i",
+      "label": "World War I",
+      "parent_id": "syllabus.his.world.3",
+      "aliases": [
+        "first world war",
+        "balance of power"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.world.3.inter-war-period-fascism",
+      "label": "Inter-war period & fascism",
+      "parent_id": "syllabus.his.world.3",
+      "aliases": [
+        "between the two",
+        "democratic state"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.world.3.world-war-ii",
+      "label": "World War II",
+      "parent_id": "syllabus.his.world.3",
+      "aliases": [
+        "second world"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.world.4.colonisation-of-asia-africa",
+      "label": "Colonisation of Asia & Africa",
+      "parent_id": "syllabus.his.world.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.world.4.decolonisation",
+      "label": "Decolonisation",
+      "parent_id": "syllabus.his.world.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.world.5.communism-socialism",
+      "label": "Communism & socialism",
+      "parent_id": "syllabus.his.world.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.world.5.capitalism-liberalism",
+      "label": "Capitalism & liberalism",
+      "parent_id": "syllabus.his.world.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.world.6.nationalism-unification-of-nations",
+      "label": "Nationalism & unification of nations",
+      "parent_id": "syllabus.his.world.6",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.world.6.cold-war-bipolar-world",
+      "label": "Cold War & bipolar world",
+      "parent_id": "syllabus.his.world.6",
+      "aliases": [
+        "cold war"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.his.world.6.redrawal-of-boundaries",
+      "label": "Redrawal of boundaries",
+      "parent_id": "syllabus.his.world.6",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.nb.1.border-strategic-rivalry",
+      "label": "Border & strategic rivalry",
+      "parent_id": "syllabus.ir.nb.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.nb.1.economic-dependence-supply-chains",
+      "label": "Economic dependence & supply chains",
+      "parent_id": "syllabus.ir.nb.1",
+      "aliases": [
+        "supply chain"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.nb.1.china-in-south-asia-bri",
+      "label": "China in South Asia (BRI)",
+      "parent_id": "syllabus.ir.nb.1",
+      "aliases": [
+        "south asia"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.nb.2.pakistan-terrorism-ties",
+      "label": "Pakistan: terrorism & ties",
+      "parent_id": "syllabus.ir.nb.2",
+      "aliases": [
+        "soft power"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.nb.2.indus-waters",
+      "label": "Indus waters",
+      "parent_id": "syllabus.ir.nb.2",
+      "aliases": [
+        "indus water"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.nb.2.afghanistan",
+      "label": "Afghanistan",
+      "parent_id": "syllabus.ir.nb.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.nb.3.sri-lanka-maldives",
+      "label": "Sri Lanka & Maldives",
+      "parent_id": "syllabus.ir.nb.3",
+      "aliases": [
+        "sri lanka"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.nb.3.bangladesh-nepal-bhutan",
+      "label": "Bangladesh, Nepal & Bhutan",
+      "parent_id": "syllabus.ir.nb.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.nb.3.myanmar",
+      "label": "Myanmar",
+      "parent_id": "syllabus.ir.nb.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.nb.3.water-connectivity-in-south-asia",
+      "label": "Water & connectivity in South Asia",
+      "parent_id": "syllabus.ir.nb.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.grp.1.saarc-bimstec",
+      "label": "SAARC & BIMSTEC",
+      "parent_id": "syllabus.ir.grp.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.grp.1.asean-act-east",
+      "label": "ASEAN & Act East",
+      "parent_id": "syllabus.ir.grp.1",
+      "aliases": [
+        "look east"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.grp.1.indian-ocean-region",
+      "label": "Indian Ocean Region",
+      "parent_id": "syllabus.ir.grp.1",
+      "aliases": [
+        "indian ocean"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.grp.1.asia-pacific-forums",
+      "label": "Asia-Pacific forums",
+      "parent_id": "syllabus.ir.grp.1",
+      "aliases": [
+        "asia pacific"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.grp.2.brics-sco",
+      "label": "BRICS & SCO",
+      "parent_id": "syllabus.ir.grp.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.grp.2.quad-aukus-i2u2-indo-pacific",
+      "label": "Quad, AUKUS, I2U2 & Indo-Pacific",
+      "parent_id": "syllabus.ir.grp.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.grp.2.g20-minilaterals",
+      "label": "G20 & minilaterals",
+      "parent_id": "syllabus.ir.grp.2",
+      "aliases": [
+        "minerals security",
+        "ai action summit"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.grp.2.india-the-global-south",
+      "label": "India & the Global South",
+      "parent_id": "syllabus.ir.grp.2",
+      "aliases": [
+        "global south"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.grp.3.trade-agreements",
+      "label": "Trade agreements",
+      "parent_id": "syllabus.ir.grp.3",
+      "aliases": [
+        "trade and investment"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.grp.3.connectivity-corridors",
+      "label": "Connectivity corridors",
+      "parent_id": "syllabus.ir.grp.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.pow.1.usa",
+      "label": "USA",
+      "parent_id": "syllabus.ir.pow.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.pow.1.russia-ukraine",
+      "label": "Russia & Ukraine",
+      "parent_id": "syllabus.ir.pow.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.pow.1.europe-eu",
+      "label": "Europe & EU",
+      "parent_id": "syllabus.ir.pow.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.pow.2.west-asia-energy",
+      "label": "West Asia & energy",
+      "parent_id": "syllabus.ir.pow.2",
+      "aliases": [
+        "west asia"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.pow.2.africa",
+      "label": "Africa",
+      "parent_id": "syllabus.ir.pow.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.pow.2.central-asia",
+      "label": "Central Asia",
+      "parent_id": "syllabus.ir.pow.2",
+      "aliases": [
+        "central asia"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.pow.2.japan-indo-pacific",
+      "label": "Japan & Indo-Pacific",
+      "parent_id": "syllabus.ir.pow.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.pow.2.global-conflict-hotspots",
+      "label": "Global conflict hotspots",
+      "parent_id": "syllabus.ir.pow.2",
+      "aliases": [
+        "regions in the news"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.pow.3.diaspora-s-economic-political-role",
+      "label": "Diaspora's economic & political role",
+      "parent_id": "syllabus.ir.pow.3",
+      "aliases": [
+        "living bridge"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.pow.3.migration-governance",
+      "label": "Migration governance",
+      "parent_id": "syllabus.ir.pow.3",
+      "aliases": [
+        "abu dhabi"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.inst.1.un-security-council-reform",
+      "label": "UN Security Council & reform",
+      "parent_id": "syllabus.ir.inst.1",
+      "aliases": [
+        "security council",
+        "counter terrorism"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.inst.1.un-agencies-programmes",
+      "label": "UN agencies & programmes",
+      "parent_id": "syllabus.ir.inst.1",
+      "aliases": [
+        "international years"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.inst.1.un-conventions-compacts",
+      "label": "UN conventions & compacts",
+      "parent_id": "syllabus.ir.inst.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.inst.1.peacekeeping",
+      "label": "Peacekeeping",
+      "parent_id": "syllabus.ir.inst.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.inst.2.wto-trade",
+      "label": "WTO & trade",
+      "parent_id": "syllabus.ir.inst.2",
+      "aliases": [
+        "trade facilitation",
+        "agreement on agriculture"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.inst.2.imf-world-bank-development-banks",
+      "label": "IMF, World Bank & development banks",
+      "parent_id": "syllabus.ir.inst.2",
+      "aliases": [
+        "world bank",
+        "infrastructure facility"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.inst.2.global-indices-reports",
+      "label": "Global indices & reports",
+      "parent_id": "syllabus.ir.inst.2",
+      "aliases": [
+        "gender gap",
+        "rule of law"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.ir.inst.2.nuclear-maritime-other-bodies",
+      "label": "Nuclear, maritime & other bodies",
+      "parent_id": "syllabus.ir.inst.2",
+      "aliases": [
+        "climate policy"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.grow.1.gdp-growth-national-accounts",
+      "label": "GDP, growth & national accounts",
+      "parent_id": "syllabus.eco.grow.1",
+      "aliases": [
+        "purchasing power"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.grow.1.basic-economic-concepts",
+      "label": "Basic economic concepts",
+      "parent_id": "syllabus.eco.grow.1",
+      "aliases": [
+        "opportunity cost"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.grow.1.digital-economy",
+      "label": "Digital economy",
+      "parent_id": "syllabus.eco.grow.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.grow.2.five-year-plans-planning",
+      "label": "Five-Year Plans & planning",
+      "parent_id": "syllabus.eco.grow.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.grow.2.capital-formation-resource-mobilisation",
+      "label": "Capital formation & resource mobilisation",
+      "parent_id": "syllabus.eco.grow.2",
+      "aliases": [
+        "capital formation"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.grow.3.unemployment-jobless-growth",
+      "label": "Unemployment & jobless growth",
+      "parent_id": "syllabus.eco.grow.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.grow.3.labour-laws-codes",
+      "label": "Labour laws & codes",
+      "parent_id": "syllabus.eco.grow.3",
+      "aliases": [
+        "labour code",
+        "standing orders",
+        "casual workers"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.grow.3.informal-sector-new-forms-of-work",
+      "label": "Informal sector & new forms of work",
+      "parent_id": "syllabus.eco.grow.3",
+      "aliases": [
+        "care economy"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.incl.1.inclusive-growth-meaning-challenges",
+      "label": "Inclusive growth: meaning & challenges",
+      "parent_id": "syllabus.eco.incl.1",
+      "aliases": [
+        "inclusive growth"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.incl.1.inequality-human-development",
+      "label": "Inequality & human development",
+      "parent_id": "syllabus.eco.incl.1",
+      "aliases": [
+        "human development"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.incl.1.social-sector-spending",
+      "label": "Social sector spending",
+      "parent_id": "syllabus.eco.incl.1",
+      "aliases": [
+        "public expenditure",
+        "infrastructure investment"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.incl.2.financial-inclusion",
+      "label": "Financial inclusion",
+      "parent_id": "syllabus.eco.incl.2",
+      "aliases": [
+        "financial inclusion",
+        "fi index",
+        "lead bank"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.incl.2.payments-infrastructure-credit-access",
+      "label": "Payments infrastructure & credit access",
+      "parent_id": "syllabus.eco.incl.2",
+      "aliases": [
+        "kisan credit"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.fisc.1.budget-deficits",
+      "label": "Budget & deficits",
+      "parent_id": "syllabus.eco.fisc.1",
+      "aliases": [
+        "non-financial debt"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.fisc.1.frbm-fiscal-rules",
+      "label": "FRBM & fiscal rules",
+      "parent_id": "syllabus.eco.fisc.1",
+      "aliases": [
+        "macro economic framework",
+        "stability and growth"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.fisc.1.public-expenditure-management",
+      "label": "Public expenditure management",
+      "parent_id": "syllabus.eco.fisc.1",
+      "aliases": [
+        "public expenditure",
+        "gender budgeting",
+        "fiscal health",
+        "money bill"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.fisc.2.gst",
+      "label": "GST",
+      "parent_id": "syllabus.eco.fisc.2",
+      "aliases": [
+        "indirect taxes"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.fisc.2.direct-taxes-digital-taxation",
+      "label": "Direct taxes & digital taxation",
+      "parent_id": "syllabus.eco.fisc.2",
+      "aliases": [
+        "black money",
+        "tax treatment"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.mon.1.monetary-policy-mpc",
+      "label": "Monetary policy & MPC",
+      "parent_id": "syllabus.eco.mon.1",
+      "aliases": [
+        "monetary policy"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.mon.1.inflation",
+      "label": "Inflation",
+      "parent_id": "syllabus.eco.mon.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.mon.1.money-supply-money-multiplier",
+      "label": "Money supply & money multiplier",
+      "parent_id": "syllabus.eco.mon.1",
+      "aliases": [
+        "money multiplier",
+        "money supply",
+        "legal tender",
+        "cash deposit"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.mon.1.rbi-functions-autonomy",
+      "label": "RBI functions & autonomy",
+      "parent_id": "syllabus.eco.mon.1",
+      "aliases": [
+        "rbi governor",
+        "lender of last",
+        "sources of income"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.mon.2.banking-structure-regulation",
+      "label": "Banking structure & regulation",
+      "parent_id": "syllabus.eco.mon.2",
+      "aliases": [
+        "capital adequacy",
+        "small finance",
+        "cooperative bank",
+        "foreign banks",
+        "banks board"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.mon.2.npas-stressed-assets",
+      "label": "NPAs & stressed assets",
+      "parent_id": "syllabus.eco.mon.2",
+      "aliases": [
+        "interest coverage"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.mon.2.digital-payments-cbdc",
+      "label": "Digital payments & CBDC",
+      "parent_id": "syllabus.eco.mon.2",
+      "aliases": [
+        "digital rupee",
+        "merchant discount",
+        "digital currenc",
+        "data localisation"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.mon.2.bond-money-markets",
+      "label": "Bond & money markets",
+      "parent_id": "syllabus.eco.mon.2",
+      "aliases": [
+        "government securities",
+        "commercial paper",
+        "call money"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.mon.2.capital-markets-investment-funds",
+      "label": "Capital markets & investment funds",
+      "parent_id": "syllabus.eco.mon.2",
+      "aliases": [
+        "capital market",
+        "alternative investment",
+        "financial instruments"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.mon.2.insurance-pensions",
+      "label": "Insurance & pensions",
+      "parent_id": "syllabus.eco.mon.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.mon.2.financial-crime-property-law",
+      "label": "Financial crime & property law",
+      "parent_id": "syllabus.eco.mon.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.ext.1.balance-of-payments-trade",
+      "label": "Balance of payments & trade",
+      "parent_id": "syllabus.eco.ext.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.ext.1.exchange-rate-currency",
+      "label": "Exchange rate & currency",
+      "parent_id": "syllabus.eco.ext.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.ext.1.external-debt-crisis-resilience",
+      "label": "External debt & crisis resilience",
+      "parent_id": "syllabus.eco.ext.1",
+      "aliases": [
+        "external debt"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.ext.1.gold-commodities",
+      "label": "Gold & commodities",
+      "parent_id": "syllabus.eco.ext.1",
+      "aliases": [
+        "edible oil",
+        "vegetable oils"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.ext.2.fdi",
+      "label": "FDI",
+      "parent_id": "syllabus.eco.ext.2",
+      "aliases": [
+        "foreign direct"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.ext.2.portfolio-flows",
+      "label": "Portfolio flows",
+      "parent_id": "syllabus.eco.ext.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.ind.1.1991-reforms-their-effects",
+      "label": "1991 reforms & their effects",
+      "parent_id": "syllabus.eco.ind.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.ind.1.nationalisation-public-sector",
+      "label": "Nationalisation & public sector",
+      "parent_id": "syllabus.eco.ind.1",
+      "aliases": [
+        "coal sector"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.ind.2.industrial-policy-make-in-india",
+      "label": "Industrial policy & Make in India",
+      "parent_id": "syllabus.eco.ind.2",
+      "aliases": [
+        "make in india",
+        "industrial policy",
+        "ease of doing"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.ind.2.msmes-startups",
+      "label": "MSMEs & startups",
+      "parent_id": "syllabus.eco.ind.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.ind.2.sezs-export-led-manufacturing",
+      "label": "SEZs & export-led manufacturing",
+      "parent_id": "syllabus.eco.ind.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.ind.2.strategic-industries-semiconductors",
+      "label": "Strategic industries: semiconductors",
+      "parent_id": "syllabus.eco.ind.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.ind.2.corporate-regulation-csr",
+      "label": "Corporate regulation & CSR",
+      "parent_id": "syllabus.eco.ind.2",
+      "aliases": [
+        "quality council",
+        "business responsibility"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.ind.2.e-commerce",
+      "label": "E-commerce",
+      "parent_id": "syllabus.eco.ind.2",
+      "aliases": [
+        "digital commerce"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.infra.1.renewable-energy-solar-wind",
+      "label": "Renewable energy: solar & wind",
+      "parent_id": "syllabus.eco.infra.1",
+      "aliases": [
+        "green grid"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.infra.1.hydrogen-biofuels-new-fuels",
+      "label": "Hydrogen, biofuels & new fuels",
+      "parent_id": "syllabus.eco.infra.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.infra.1.energy-security-oil-gas",
+      "label": "Energy security, oil & gas",
+      "parent_id": "syllabus.eco.infra.1",
+      "aliases": [
+        "energy security",
+        "west asia",
+        "energy policy"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.infra.1.coal-thermal-power",
+      "label": "Coal & thermal power",
+      "parent_id": "syllabus.eco.infra.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.infra.1.nuclear-fusion-energy",
+      "label": "Nuclear & fusion energy",
+      "parent_id": "syllabus.eco.infra.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.infra.1.electric-mobility-storage",
+      "label": "Electric mobility & storage",
+      "parent_id": "syllabus.eco.infra.1",
+      "aliases": [
+        "electric vehicle",
+        "fuel cell"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.infra.2.roads-highways-logistics",
+      "label": "Roads, highways & logistics",
+      "parent_id": "syllabus.eco.infra.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.infra.2.railways-urban-transport",
+      "label": "Railways & urban transport",
+      "parent_id": "syllabus.eco.infra.2",
+      "aliases": [
+        "mass transport"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.infra.2.ports-shipping",
+      "label": "Ports & shipping",
+      "parent_id": "syllabus.eco.infra.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.infra.2.airports-aviation",
+      "label": "Airports & aviation",
+      "parent_id": "syllabus.eco.infra.2",
+      "aliases": [
+        "air connectivity"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.infra.2.cross-border-connectivity",
+      "label": "Cross-border connectivity",
+      "parent_id": "syllabus.eco.infra.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.inv.1.public-private-partnership",
+      "label": "Public-private partnership",
+      "parent_id": "syllabus.eco.inv.1",
+      "aliases": [
+        "public private"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.inv.1.infrastructure-funds-finance",
+      "label": "Infrastructure funds & finance",
+      "parent_id": "syllabus.eco.inv.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.land.1.land-reforms-ceiling-tenancy-abolition",
+      "label": "Land reforms: ceiling, tenancy & abolition",
+      "parent_id": "syllabus.eco.land.1",
+      "aliases": [
+        "land reform"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.eco.land.1.land-holdings-leasing-records",
+      "label": "Land holdings, leasing & records",
+      "parent_id": "syllabus.eco.land.1",
+      "aliases": [
+        "contract farming"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.1.cropping-patterns-diversification",
+      "label": "Cropping patterns & diversification",
+      "parent_id": "syllabus.agr.crop.1",
+      "aliases": [
+        "high value",
+        "area under"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.1.food-crops-cereals-pulses-millets",
+      "label": "Food crops: cereals, pulses, millets",
+      "parent_id": "syllabus.agr.crop.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.1.commercial-plantation-crops",
+      "label": "Commercial & plantation crops",
+      "parent_id": "syllabus.agr.crop.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.1.farming-systems",
+      "label": "Farming systems",
+      "parent_id": "syllabus.agr.crop.1",
+      "aliases": [
+        "integrated farming"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.1.agricultural-revolutions-self-sufficiency",
+      "label": "Agricultural revolutions & self-sufficiency",
+      "parent_id": "syllabus.agr.crop.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.2.irrigation-systems-efficiency",
+      "label": "Irrigation systems & efficiency",
+      "parent_id": "syllabus.agr.crop.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.2.watershed-rainfed-farming",
+      "label": "Watershed & rainfed farming",
+      "parent_id": "syllabus.agr.crop.2",
+      "aliases": [
+        "water conservation"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.2.groundwater-for-agriculture",
+      "label": "Groundwater for agriculture",
+      "parent_id": "syllabus.agr.crop.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.3.agricultural-marketing-e-nam",
+      "label": "Agricultural marketing & e-NAM",
+      "parent_id": "syllabus.agr.crop.3",
+      "aliases": [
+        "agriculture market"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.3.supply-chains-storage",
+      "label": "Supply chains & storage",
+      "parent_id": "syllabus.agr.crop.3",
+      "aliases": [
+        "supply chain"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.3.farmer-collectives-contract-farming",
+      "label": "Farmer collectives & contract farming",
+      "parent_id": "syllabus.agr.crop.3",
+      "aliases": [
+        "small farmer",
+        "contract farming"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.3.quality-standards",
+      "label": "Quality standards",
+      "parent_id": "syllabus.agr.crop.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.4.digital-e-technology-for-farmers",
+      "label": "Digital & e-technology for farmers",
+      "parent_id": "syllabus.agr.crop.4",
+      "aliases": [
+        "100 million"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.4.biotech-nanotech-in-agriculture",
+      "label": "Biotech & nanotech in agriculture",
+      "parent_id": "syllabus.agr.crop.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.4.sustainable-organic-farming",
+      "label": "Sustainable & organic farming",
+      "parent_id": "syllabus.agr.crop.4",
+      "aliases": [
+        "conservation agriculture",
+        "zero tillage"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.crop.4.soil-health-climate-smart-farming",
+      "label": "Soil health & climate-smart farming",
+      "parent_id": "syllabus.agr.crop.4",
+      "aliases": [
+        "soil health"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.sub.1.msp-procurement",
+      "label": "MSP & procurement",
+      "parent_id": "syllabus.agr.sub.1",
+      "aliases": [
+        "minimum support"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.sub.1.input-price-subsidies",
+      "label": "Input & price subsidies",
+      "parent_id": "syllabus.agr.sub.1",
+      "aliases": [
+        "public investment"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.sub.1.crop-insurance-farm-credit",
+      "label": "Crop insurance & farm credit",
+      "parent_id": "syllabus.agr.sub.1",
+      "aliases": [
+        "kisan credit"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.sub.1.agri-trade-wto",
+      "label": "Agri trade & WTO",
+      "parent_id": "syllabus.agr.sub.1",
+      "aliases": [
+        "edible oil",
+        "vegetable oils"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.sub.2.public-distribution-system",
+      "label": "Public Distribution System",
+      "parent_id": "syllabus.agr.sub.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.sub.2.food-security-nfsa",
+      "label": "Food security & NFSA",
+      "parent_id": "syllabus.agr.sub.2",
+      "aliases": [
+        "food security",
+        "national food security"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.sub.2.buffer-stocks-fci",
+      "label": "Buffer stocks & FCI",
+      "parent_id": "syllabus.agr.sub.2",
+      "aliases": [
+        "price of rice"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.sub.3.livestock-dairy",
+      "label": "Livestock & dairy",
+      "parent_id": "syllabus.agr.sub.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.sub.3.fisheries-aquaculture",
+      "label": "Fisheries & aquaculture",
+      "parent_id": "syllabus.agr.sub.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.sub.3.technology-missions",
+      "label": "Technology missions",
+      "parent_id": "syllabus.agr.sub.3",
+      "aliases": [
+        "technology mission"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.fp.1.scope-significance-of-food-processing",
+      "label": "Scope & significance of food processing",
+      "parent_id": "syllabus.agr.fp.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.fp.1.constraints-marketing-supply-chain-units",
+      "label": "Constraints: marketing, supply chain, units",
+      "parent_id": "syllabus.agr.fp.1",
+      "aliases": [
+        "supply chain",
+        "small processing"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.agr.fp.1.policy-location-of-food-processing",
+      "label": "Policy & location of food processing",
+      "parent_id": "syllabus.agr.fp.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.1.government-of-india-acts-colonial-roots",
+      "label": "Government of India Acts & colonial roots",
+      "parent_id": "syllabus.pol.const.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.1.constituent-assembly-making",
+      "label": "Constituent Assembly & making",
+      "parent_id": "syllabus.pol.const.1",
+      "aliases": [
+        "constitution day"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.1.citizenship",
+      "label": "Citizenship",
+      "parent_id": "syllabus.pol.const.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.2.preamble-its-ideals",
+      "label": "Preamble & its ideals",
+      "parent_id": "syllabus.pol.const.2",
+      "aliases": [
+        "economic liberty",
+        "mind of",
+        "name of the constitution"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.2.basic-structure-doctrine",
+      "label": "Basic structure doctrine",
+      "parent_id": "syllabus.pol.const.2",
+      "aliases": [
+        "basic structure",
+        "amending power"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.2.constitutional-morality",
+      "label": "Constitutional morality",
+      "parent_id": "syllabus.pol.const.2",
+      "aliases": [
+        "constitutional morality"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.2.rule-of-law-idea-of-the-state",
+      "label": "Rule of law & idea of the State",
+      "parent_id": "syllabus.pol.const.2",
+      "aliases": [
+        "rule of law",
+        "constitutional government",
+        "universal declaration"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.3.right-to-equality-arts-14-18",
+      "label": "Right to equality (Arts 14-18)",
+      "parent_id": "syllabus.pol.const.3",
+      "aliases": [
+        "article 14",
+        "bharat ratna"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.3.right-to-freedom-art-19",
+      "label": "Right to freedom (Art 19)",
+      "parent_id": "syllabus.pol.const.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.3.article-21-life-liberty-privacy",
+      "label": "Article 21: life, liberty, privacy",
+      "parent_id": "syllabus.pol.const.3",
+      "aliases": [
+        "article 21",
+        "due process"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.3.right-against-exploitation-others",
+      "label": "Right against exploitation & others",
+      "parent_id": "syllabus.pol.const.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.3.rights-theory-article-13",
+      "label": "Rights theory & Article 13",
+      "parent_id": "syllabus.pol.const.3",
+      "aliases": [
+        "law under",
+        "gender justice",
+        "rights as"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.4.directive-principles",
+      "label": "Directive Principles",
+      "parent_id": "syllabus.pol.const.4",
+      "aliases": [
+        "part iv",
+        "welfare state",
+        "concentration of wealth"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.4.uniform-civil-code",
+      "label": "Uniform Civil Code",
+      "parent_id": "syllabus.pol.const.4",
+      "aliases": [
+        "uniform civil"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.4.fundamental-duties",
+      "label": "Fundamental Duties",
+      "parent_id": "syllabus.pol.const.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.5.amendment-procedure",
+      "label": "Amendment procedure",
+      "parent_id": "syllabus.pol.const.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.5.schedules-5th-6th-9th",
+      "label": "Schedules (5th, 6th, 9th)",
+      "parent_id": "syllabus.pol.const.5",
+      "aliases": [
+        "scheduled area"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.5.special-provisions-j-k-ladakh-others",
+      "label": "Special provisions: J&K, Ladakh & others",
+      "parent_id": "syllabus.pol.const.5",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.const.5.emergency-other-provisions",
+      "label": "Emergency & other provisions",
+      "parent_id": "syllabus.pol.const.5",
+      "aliases": [
+        "parts of the constitution",
+        "high courts"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.fed.1.centre-state-legislative-administrative-relations",
+      "label": "Centre-State legislative & administrative relations",
+      "parent_id": "syllabus.pol.fed.1",
+      "aliases": [
+        "union and state",
+        "federal supremacy",
+        "internal disturbance"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.fed.1.cooperative-competitive-federalism",
+      "label": "Cooperative & competitive federalism",
+      "parent_id": "syllabus.pol.fed.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.fed.1.asymmetric-federalism-special-regions",
+      "label": "Asymmetric federalism & special regions",
+      "parent_id": "syllabus.pol.fed.1",
+      "aliases": [
+        "north eastern"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.fed.1.inter-state-bodies-councils",
+      "label": "Inter-State bodies & councils",
+      "parent_id": "syllabus.pol.fed.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.fed.1.regional-parties-state-autonomy",
+      "label": "Regional parties & State autonomy",
+      "parent_id": "syllabus.pol.fed.1",
+      "aliases": [
+        "regional parties"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.fed.2.finance-commission",
+      "label": "Finance Commission",
+      "parent_id": "syllabus.pol.fed.2",
+      "aliases": [
+        "finance commission"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.fed.2.gst-gst-council",
+      "label": "GST & GST Council",
+      "parent_id": "syllabus.pol.fed.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.fed.2.state-finances-fiscal-health",
+      "label": "State finances & fiscal health",
+      "parent_id": "syllabus.pol.fed.2",
+      "aliases": [
+        "fiscal health",
+        "financial relations"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.fed.3.governor-s-role-discretion",
+      "label": "Governor's role & discretion",
+      "parent_id": "syllabus.pol.fed.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.fed.3.president-s-rule-art-356",
+      "label": "President's Rule (Art 356)",
+      "parent_id": "syllabus.pol.fed.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.fed.4.panchayati-raj",
+      "label": "Panchayati Raj",
+      "parent_id": "syllabus.pol.fed.4",
+      "aliases": [
+        "gram swaraj"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.fed.4.urban-local-bodies",
+      "label": "Urban local bodies",
+      "parent_id": "syllabus.pol.fed.4",
+      "aliases": [
+        "urban local"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.fed.4.women-s-reservation-in-local-bodies",
+      "label": "Women's reservation in local bodies",
+      "parent_id": "syllabus.pol.fed.4",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.fed.4.decentralisation-local-governance",
+      "label": "Decentralisation & local governance",
+      "parent_id": "syllabus.pol.fed.4",
+      "aliases": [
+        "local self",
+        "local bodies"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.sep.1.checks-balances",
+      "label": "Checks & balances",
+      "parent_id": "syllabus.pol.sep.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.sep.1.ordinance-power",
+      "label": "Ordinance power",
+      "parent_id": "syllabus.pol.sep.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.sep.2.tribunals",
+      "label": "Tribunals",
+      "parent_id": "syllabus.pol.sep.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.sep.2.adr-lok-adalats-arbitration",
+      "label": "ADR: Lok Adalats & arbitration",
+      "parent_id": "syllabus.pol.sep.2",
+      "aliases": [
+        "lok adalat"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.sep.2.legal-aid",
+      "label": "Legal aid",
+      "parent_id": "syllabus.pol.sep.2",
+      "aliases": [
+        "legal aid",
+        "legal services"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.sep.2.criminal-justice-procedure",
+      "label": "Criminal justice & procedure",
+      "parent_id": "syllabus.pol.sep.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.comp.1.comparative-executives-legislatures",
+      "label": "Comparative executives & legislatures",
+      "parent_id": "syllabus.pol.comp.1",
+      "aliases": [
+        "parliamentary sovereignty",
+        "prime minister"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.comp.1.comparative-rights-secularism",
+      "label": "Comparative rights & secularism",
+      "parent_id": "syllabus.pol.comp.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.comp.1.comparative-judiciaries",
+      "label": "Comparative judiciaries",
+      "parent_id": "syllabus.pol.comp.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.parl.1.lok-sabha-rajya-sabha-structure",
+      "label": "Lok Sabha & Rajya Sabha structure",
+      "parent_id": "syllabus.pol.parl.1",
+      "aliases": [
+        "rajya sabha",
+        "lok sabha",
+        "joint session",
+        "leader of the opposition"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.parl.1.presiding-officers",
+      "label": "Presiding officers",
+      "parent_id": "syllabus.pol.parl.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.parl.1.state-legislatures-councils",
+      "label": "State legislatures & councils",
+      "parent_id": "syllabus.pol.parl.1",
+      "aliases": [
+        "legislative council",
+        "state legislature"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.parl.1.disqualification-office-of-profit",
+      "label": "Disqualification & office of profit",
+      "parent_id": "syllabus.pol.parl.1",
+      "aliases": [
+        "office of profit"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.parl.2.law-making-bills",
+      "label": "Law-making & bills",
+      "parent_id": "syllabus.pol.parl.2",
+      "aliases": [
+        "private member",
+        "unfair means"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.parl.2.parliamentary-committees",
+      "label": "Parliamentary committees",
+      "parent_id": "syllabus.pol.parl.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.parl.2.financial-control-money-bills",
+      "label": "Financial control & Money Bills",
+      "parent_id": "syllabus.pol.parl.2",
+      "aliases": [
+        "money bill",
+        "finance bill"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.parl.2.executive-accountability-questions",
+      "label": "Executive accountability & questions",
+      "parent_id": "syllabus.pol.parl.2",
+      "aliases": [
+        "council of ministers"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.parl.3.anti-defection-law",
+      "label": "Anti-defection law",
+      "parent_id": "syllabus.pol.parl.3",
+      "aliases": [
+        "tenth schedule"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.parl.3.decline-of-parliament",
+      "label": "Decline of Parliament",
+      "parent_id": "syllabus.pol.parl.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.exe.1.president-election-powers",
+      "label": "President: election & powers",
+      "parent_id": "syllabus.pol.exe.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.exe.1.prime-minister-cabinet",
+      "label": "Prime Minister & Cabinet",
+      "parent_id": "syllabus.pol.exe.1",
+      "aliases": [
+        "prime minister",
+        "parliamentary system",
+        "parliamentary form"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.exe.1.vice-president",
+      "label": "Vice-President",
+      "parent_id": "syllabus.pol.exe.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.exe.1.ministers-ministries",
+      "label": "Ministers & ministries",
+      "parent_id": "syllabus.pol.exe.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.exe.2.appointments-collegium",
+      "label": "Appointments & collegium",
+      "parent_id": "syllabus.pol.exe.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.exe.2.judicial-independence-accountability",
+      "label": "Judicial independence & accountability",
+      "parent_id": "syllabus.pol.exe.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.exe.2.writs-jurisdiction",
+      "label": "Writs & jurisdiction",
+      "parent_id": "syllabus.pol.exe.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.exe.3.judicial-review",
+      "label": "Judicial review",
+      "parent_id": "syllabus.pol.exe.3",
+      "aliases": [
+        "judicial review",
+        "high courts"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.exe.3.judicial-activism-pil-judicial-legislation",
+      "label": "Judicial activism, PIL & judicial legislation",
+      "parent_id": "syllabus.pol.exe.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.exe.4.pressure-groups-lobbies",
+      "label": "Pressure groups & lobbies",
+      "parent_id": "syllabus.pol.exe.4",
+      "aliases": [
+        "business associations"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.exe.4.farmers-social-movements",
+      "label": "Farmers' & social movements",
+      "parent_id": "syllabus.pol.exe.4",
+      "aliases": [
+        "environmental pressure"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.rpa.1.elections-eci-conduct",
+      "label": "Elections & ECI conduct",
+      "parent_id": "syllabus.pol.rpa.1",
+      "aliases": [
+        "model code",
+        "electoral college",
+        "nari shakti",
+        "value of"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.rpa.1.electoral-reforms-simultaneous-polls",
+      "label": "Electoral reforms & simultaneous polls",
+      "parent_id": "syllabus.pol.rpa.1",
+      "aliases": [
+        "one nation"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.rpa.1.disqualification-election-disputes",
+      "label": "Disqualification & election disputes",
+      "parent_id": "syllabus.pol.rpa.1",
+      "aliases": [
+        "corrupt practices"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.rpa.2.party-system",
+      "label": "Party system",
+      "parent_id": "syllabus.pol.rpa.2",
+      "aliases": [
+        "party system"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.rpa.2.political-funding",
+      "label": "Political funding",
+      "parent_id": "syllabus.pol.rpa.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.bodies.1.election-commission",
+      "label": "Election Commission",
+      "parent_id": "syllabus.pol.bodies.1",
+      "aliases": [
+        "election commission"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.bodies.1.cag-attorney-general",
+      "label": "CAG & Attorney General",
+      "parent_id": "syllabus.pol.bodies.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.bodies.1.commissions-for-sc-st-bc",
+      "label": "Commissions for SC, ST, BC",
+      "parent_id": "syllabus.pol.bodies.1",
+      "aliases": [
+        "backward classes"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.bodies.2.regulators-their-independence",
+      "label": "Regulators & their independence",
+      "parent_id": "syllabus.pol.bodies.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.bodies.2.human-rights-social-justice-commissions",
+      "label": "Human rights & social justice commissions",
+      "parent_id": "syllabus.pol.bodies.2",
+      "aliases": [
+        "human rights"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.bodies.2.anti-corruption-bodies-lokpal-ed",
+      "label": "Anti-corruption bodies (Lokpal, ED)",
+      "parent_id": "syllabus.pol.bodies.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.pol.bodies.2.quasi-judicial-environment-bodies",
+      "label": "Quasi-judicial & environment bodies",
+      "parent_id": "syllabus.pol.bodies.2",
+      "aliases": [
+        "green tribunal"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.pol.1.policy-design-implementation-gaps",
+      "label": "Policy design & implementation gaps",
+      "parent_id": "syllabus.gov.pol.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.pol.1.delivery-reforms-dbt-gati-shakti",
+      "label": "Delivery reforms (DBT, Gati Shakti)",
+      "parent_id": "syllabus.gov.pol.1",
+      "aliases": [
+        "direct benefit"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.pol.2.niti-aayog-planning",
+      "label": "NITI Aayog & planning",
+      "parent_id": "syllabus.gov.pol.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.pol.2.cooperative-federalism-in-schemes",
+      "label": "Cooperative federalism in schemes",
+      "parent_id": "syllabus.gov.pol.2",
+      "aliases": [
+        "centrally sponsored"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.dev.1.ngos-foreign-funding",
+      "label": "NGOs & foreign funding",
+      "parent_id": "syllabus.gov.dev.1",
+      "aliases": [
+        "foreign funding",
+        "environmental protection"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.dev.1.civil-society-non-state-actors",
+      "label": "Civil society & non-state actors",
+      "parent_id": "syllabus.gov.dev.1",
+      "aliases": [
+        "civil society",
+        "social capital"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.dev.1.partnerships-donors-charities",
+      "label": "Partnerships, donors & charities",
+      "parent_id": "syllabus.gov.dev.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.dev.2.self-help-groups",
+      "label": "Self-help groups",
+      "parent_id": "syllabus.gov.dev.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.dev.2.cooperatives",
+      "label": "Cooperatives",
+      "parent_id": "syllabus.gov.dev.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.vul.1.sc-st-welfare-reservations",
+      "label": "SC/ST welfare & reservations",
+      "parent_id": "syllabus.gov.vul.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.vul.1.obcs-backward-class-commissions",
+      "label": "OBCs & backward class commissions",
+      "parent_id": "syllabus.gov.vul.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.vul.1.welfare-scheme-performance",
+      "label": "Welfare scheme performance",
+      "parent_id": "syllabus.gov.vul.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.vul.2.women-laws-institutions",
+      "label": "Women: laws & institutions",
+      "parent_id": "syllabus.gov.vul.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.vul.2.children-policy-protection",
+      "label": "Children: policy & protection",
+      "parent_id": "syllabus.gov.vul.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.vul.3.persons-with-disabilities",
+      "label": "Persons with disabilities",
+      "parent_id": "syllabus.gov.vul.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.vul.3.elderly-unorganised-workers-pensions",
+      "label": "Elderly, unorganised workers & pensions",
+      "parent_id": "syllabus.gov.vul.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.vul.3.transgender-persons-minorities",
+      "label": "Transgender persons & minorities",
+      "parent_id": "syllabus.gov.vul.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.vul.3.legal-aid-access",
+      "label": "Legal aid & access",
+      "parent_id": "syllabus.gov.vul.3",
+      "aliases": [
+        "legal aid"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.soc.1.public-health-system-uhc",
+      "label": "Public health system & UHC",
+      "parent_id": "syllabus.gov.soc.1",
+      "aliases": [
+        "public health",
+        "primary health",
+        "private sector"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.soc.1.maternal-child-health",
+      "label": "Maternal & child health",
+      "parent_id": "syllabus.gov.soc.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.soc.1.nutrition-food-safety",
+      "label": "Nutrition & food safety",
+      "parent_id": "syllabus.gov.soc.1",
+      "aliases": [
+        "food safety",
+        "fast food"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.soc.1.water-sanitation-environmental-health",
+      "label": "Water, sanitation & environmental health",
+      "parent_id": "syllabus.gov.soc.1",
+      "aliases": [
+        "climate and health"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.soc.1.ageing-emerging-health-challenges",
+      "label": "Ageing & emerging health challenges",
+      "parent_id": "syllabus.gov.soc.1",
+      "aliases": [
+        "life expectancy"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.soc.2.school-education-rte",
+      "label": "School education & RTE",
+      "parent_id": "syllabus.gov.soc.2",
+      "aliases": [
+        "primary education"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.soc.2.higher-education",
+      "label": "Higher education",
+      "parent_id": "syllabus.gov.soc.2",
+      "aliases": [
+        "foreign educational"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.soc.2.examinations-education-policy",
+      "label": "Examinations & education policy",
+      "parent_id": "syllabus.gov.soc.2",
+      "aliases": [
+        "welfare obligation"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.soc.3.skilling-vocational-training",
+      "label": "Skilling & vocational training",
+      "parent_id": "syllabus.gov.soc.3",
+      "aliases": [
+        "prior learning",
+        "earn while"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.soc.3.human-resource-development",
+      "label": "Human resource development",
+      "parent_id": "syllabus.gov.soc.3",
+      "aliases": [
+        "human resource",
+        "human capital",
+        "demographic dividend",
+        "human development"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.soc.3.employment-career-services",
+      "label": "Employment & career services",
+      "parent_id": "syllabus.gov.soc.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.pov.1.poverty-measurement-trends",
+      "label": "Poverty measurement & trends",
+      "parent_id": "syllabus.gov.pov.1",
+      "aliases": [
+        "poverty estimates",
+        "poverty line"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.pov.1.hunger-malnutrition",
+      "label": "Hunger & malnutrition",
+      "parent_id": "syllabus.gov.pov.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.pov.1.anti-poverty-programmes",
+      "label": "Anti-poverty programmes",
+      "parent_id": "syllabus.gov.pov.1",
+      "aliases": [
+        "inflation and unemployment"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.trans.1.transparency-public-morality",
+      "label": "Transparency & public morality",
+      "parent_id": "syllabus.gov.trans.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.trans.1.whistleblowers-corporate-accountability",
+      "label": "Whistleblowers & corporate accountability",
+      "parent_id": "syllabus.gov.trans.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.trans.2.e-governance-models-issues",
+      "label": "e-Governance models & issues",
+      "parent_id": "syllabus.gov.trans.2",
+      "aliases": [
+        "good governance"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.trans.2.aadhaar-digital-identity",
+      "label": "Aadhaar & digital identity",
+      "parent_id": "syllabus.gov.trans.2",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.trans.2.digital-india-digital-economy",
+      "label": "Digital India & digital economy",
+      "parent_id": "syllabus.gov.trans.2",
+      "aliases": [
+        "digital india",
+        "digital illiteracy",
+        "digital commerce"
+      ],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.trans.3.citizens-charter",
+      "label": "Citizens' charter",
+      "parent_id": "syllabus.gov.trans.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.trans.3.service-delivery-participation",
+      "label": "Service delivery & participation",
+      "parent_id": "syllabus.gov.trans.3",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.cs.1.civil-service-reform",
+      "label": "Civil service reform",
+      "parent_id": "syllabus.gov.cs.1",
+      "aliases": [],
+      "level": "microtopic"
+    },
+    {
+      "id": "syllabus.gov.cs.1.role-ethos-of-bureaucracy",
+      "label": "Role & ethos of bureaucracy",
+      "parent_id": "syllabus.gov.cs.1",
+      "aliases": [],
+      "level": "microtopic"
     }
   ],
   "edges": [
     {
       "source": "in.const.art.52",
       "target": "pol.union.president",
-      "type": "related_to"
+      "type": "related"
     },
     {
       "source": "in.const.art.54",
       "target": "pol.union.president",
-      "type": "related_to"
+      "type": "related"
     },
     {
       "source": "in.const.art.63",
       "target": "pol.union.vp",
-      "type": "related_to"
+      "type": "related"
     },
     {
       "source": "in.const.art.74",
       "target": "pol.union.pm",
-      "type": "related_to"
+      "type": "related"
     },
     {
       "source": "in.const.art.74",
       "target": "pol.union.president",
-      "type": "related_to"
+      "type": "related"
     },
     {
       "source": "in.const.art.74",
       "target": "pol.union.com",
-      "type": "related_to"
+      "type": "related"
     },
     {
       "source": "in.const.art.75",
       "target": "pol.union.pm",
-      "type": "related_to"
+      "type": "related"
     },
     {
       "source": "in.const.art.75",
       "target": "pol.union.com",
-      "type": "related_to"
+      "type": "related"
     },
     {
       "source": "in.const.art.76",
       "target": "pol.union.ag",
-      "type": "related_to"
+      "type": "related"
     },
     {
       "source": "in.const.art.78",
       "target": "pol.union.pm",
-      "type": "related_to"
+      "type": "related"
     },
     {
       "source": "in.const.art.78",
       "target": "pol.union.president",
-      "type": "related_to"
+      "type": "related"
     },
     {
       "source": "in.const.art.110",
       "target": "pol.parliament.money",
-      "type": "related_to"
+      "type": "related"
+    },
+    {
+      "source": "pol.union.pm",
+      "target": "syllabus.pol.exe.1",
+      "type": "closeMatch"
+    },
+    {
+      "source": "pol.union.president",
+      "target": "syllabus.pol.exe.1",
+      "type": "closeMatch"
+    },
+    {
+      "source": "pol.union.com",
+      "target": "syllabus.pol.exe.1",
+      "type": "closeMatch"
+    },
+    {
+      "source": "hist.medieval.mughal",
+      "target": "syllabus.his.med.2",
+      "type": "closeMatch"
+    },
+    {
+      "source": "hist.ancient.harappa",
+      "target": "syllabus.his.anc.1",
+      "type": "closeMatch"
     }
   ],
-  "source_revision": "8189dd8bce8295111110570d738bb72965b681ba"
+  "source_revision": "8189dd8bce8295111110570d738bb72965b681ba",
+  "standard": "SKOS-compatible JSON"
 }
