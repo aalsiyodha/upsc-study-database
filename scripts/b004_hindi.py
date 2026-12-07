@@ -59,9 +59,9 @@ def align(q,p):
     if q['year']!=p['year'] or q['paper']!='prelims-gs1' or q.get('passage') or q.get('shared_stem') or q.get('image_reference') or q.get('layout_review_required'):return None
     if enkey(q['text'])!=enkey(p['en']):return None
     a=list(map(enkey,q.get('options',[])));b=list(map(enkey,p['eo']))
-    if len(a)!=4 or len(set(a))!=4 or set(a)!=set(b):return None
+    if len(a)!=4 or len(set(a))!=4 or a!=b:return None
     perm=[b.index(x) for x in a]
-    return {'question_id':q['id'],'language':'hi','text':p['hi'],'options':[p['ho'][i] for i in perm],'source_url':p['url'],'english_source_url':p.get('english_url',p['url']),'source_number':p.get('source_number'),'source_series':p.get('series'),'bilingual_evidence':p.get('bilingual_evidence',{'method':'paired_source_fields'}),'source_option_indices':perm,'alignment':'exact_typographic_normalized_english_stem_and_options','status':'candidate_translation_review_required','english_text_sha256':hashlib.sha256(q['text'].encode()).hexdigest()}
+    return {'question_id':q['id'],'language':'hi','text':p['hi'],'options':list(p['ho']),'source_url':p['url'],'english_source_url':p.get('english_url',p['url']),'source_number':p.get('source_number'),'source_series':p.get('series'),'bilingual_evidence':p.get('bilingual_evidence',{'method':'paired_source_fields'}),'source_option_indices':perm,'alignment':'exact_typographic_normalized_english_stem_and_options','status':'candidate_translation_review_required','english_text_sha256':hashlib.sha256(q['text'].encode()).hexdigest()}
 def main():
     qs=[json.loads(l) for l in (OUT/'questions.jsonl').open()]
     idx=collections.defaultdict(list)
@@ -100,7 +100,7 @@ def main():
         hit,ev=canonical_candidates(year_qs[p['year']],p)
         if hit:
             q,perm=hit
-            a={'question_id':q['id'],'language':'hi','text':p['hi'],'options':[p['ho'][i] for i in perm],'source_url':p['url'],'english_source_url':p.get('english_url',p['url']),'source_number':p.get('source_number'),'bilingual_evidence':p.get('bilingual_evidence',{'method':'paired_source_fields'}),'source_option_indices':list(perm),'canonical_evidence':ev,'alignment':'v6_fuzzy_stem_exact_or_code_options','status':'candidate_translation_review_required','english_text_sha256':hashlib.sha256(q['text'].encode()).hexdigest()}
+            a={'question_id':q['id'],'language':'hi','text':p['hi'],'options':[p['ho'][i] for i in perm],'source_url':p['url'],'english_source_url':p.get('english_url',p['url']),'source_number':p.get('source_number'),'bilingual_evidence':p.get('bilingual_evidence',{'method':'paired_source_fields'}),'source_option_indices':list(perm),'canonical_evidence':ev,'alignment':'v6_1_ordered_fuzzy_stem_exact_or_code_options','status':'candidate_translation_review_required','english_text_sha256':hashlib.sha256(q['text'].encode()).hexdigest()}
             grouped[q['id']].append(a)
         else:review.append({'year':p['year'],'source_url':p['url'],'reason':ev['reason'],'canonical_evidence':ev,'english_text':p['en'],'hindi_text':p['hi'],'english_options':p['eo'],'hindi_options':p['ho']})
     out=[]
@@ -109,10 +109,11 @@ def main():
         if len(variants)==1:out.append(rs[0])
         else:review.append({'question_id':qid,'reason':'conflicting_hindi_variants','candidates':rs})
     assert len(out)==len({a['question_id'] for a in out})
+    assert all(a['source_option_indices']==[0,1,2,3] and a['bilingual_evidence'].get('option_permutation',[0,1,2,3])==[0,1,2,3] for a in out)
     dest=ROOT/'hindi-review';dest.mkdir(exist_ok=True)
     for name,rows in [('hindi-variants.jsonl',out),('hindi-alignment-review.jsonl',review)]:
         (dest/name).write_text(''.join(json.dumps(a,ensure_ascii=False)+'\n' for a in rows),encoding='utf-8')
-    report={'version':6,'rejection_reasons':dict(collections.Counter(x['reason'] for x in review)),'canonical_option_methods':dict(collections.Counter(x['canonical_evidence']['option_method'] for x in out)),'source_pairs':len(pairs),'aligned_candidates':len(out),'review_items':len(review),'by_year':dict(collections.Counter(q['year'] for a in out for q in [next(q for q in qs if q['id']==a['question_id'])])),'sources':stats,'ocr_used':False,'canonical_mapping_changed':False}
+    report={'version':'6.1','rejection_reasons':dict(collections.Counter(x['reason'] for x in review)),'canonical_option_methods':dict(collections.Counter(x['canonical_evidence']['option_method'] for x in out)),'source_pairs':len(pairs),'aligned_candidates':len(out),'review_items':len(review),'by_year':dict(collections.Counter(q['year'] for a in out for q in [next(q for q in qs if q['id']==a['question_id'])])),'sources':stats,'ocr_used':False,'canonical_mapping_changed':False}
     (dest/'hindi-summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
     print('HINDI_SUMMARY',json.dumps(report,ensure_ascii=False))
     if not out:raise SystemExit('No aligned Hindi candidates: acquisition incomplete')

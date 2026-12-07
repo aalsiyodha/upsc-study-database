@@ -13,6 +13,9 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - run: pip install beautifulsoup4==4.13.4
       - run: python3 -m unittest discover -s scripts -p test_b004_hindi.py
       - name: Fetch pinned validated English corpus
@@ -21,9 +24,31 @@ jobs:
         run: |
           gh api repos/${{ github.repository }}/actions/runs/47681050080 | jq -e '.head_sha == "46868d93ff2b0ea8af52370e90a167d0642d522f" and .conclusion == "success"'
           gh run download 47681050080 -n study-lab-candidate -D release
-      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install sentence-transformers==3.4.1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+          key: hindi-ml-${{ runner.os }}-py311-v1
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install sentence-transformers==3.4.1 numpy==1.26.4 scikit-learn==1.6.1 transformers==4.49.0
       - run: OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 scripts/b004_hindi.py
+      - name: Compare against V6 candidate baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47751452561 -n hindi-alignment-candidates -D "$RUNNER_TEMP/v6"
+          python - <<'PY'
+          import json,os,pathlib
+          def read(p):
+              return {r['question_id']:r for l in pathlib.Path(p).read_text().splitlines() if (r:=json.loads(l))}
+          a=read(os.environ['RUNNER_TEMP']+'/v6/hindi-variants.jsonl')
+          b=read('hindi-review/hindi-variants.jsonl')
+          both=a.keys()&b.keys()
+          result={'baseline':len(a),'v61':len(b),'retained':len(both),'new':len(b.keys()-a.keys()),'lost_ids':sorted(a.keys()-b.keys()),'changed_content_ids':sorted(k for k in both if (a[k]['text'],a[k]['options'])!=(b[k]['text'],b[k]['options']))}
+          pathlib.Path('hindi-review/v6-regression.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print('V61_REGRESSION',json.dumps(result))
+          PY
       - if: always()
         uses: actions/upload-artifact@v4
         with:

@@ -46,7 +46,7 @@ def parse_card(h,stop,year,lang):
         elif not opts:
             if el.name=='li' and el.find_parent('ol'):
                 siblings=el.find_parent('ol').find_all('li',recursive=False)
-                if el in siblings and not re.match(r'^\s*\d{1,2}[.)]\s+',s):s=f'{siblings.index(el)+1}. {s}'
+                if el in siblings and not re.match(r'^\s*\(?(?:\d{1,2}|[IVXivx]{1,4})[.)]\s+',s):s=f'{siblings.index(el)+1}. {s}'
             # Subject/difficulty chip: skip only a short prefix with explicit difficulty.
             if not chunks and len(s)<100 and re.search(r'\b(?:Easy|Medium|Hard)\s*$|(?:आसान|मध्यम|कठिन)\s*$',s):continue
             chunks.append(s)

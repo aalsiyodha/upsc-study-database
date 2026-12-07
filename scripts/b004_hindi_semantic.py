@@ -1,6 +1,6 @@
 """V6 full-pool bilingual retrieval. No question-number assumption."""
 import collections,itertools
-from b004_hindi_match import key,nums,option_perm,code
+from b004_hindi_match import key,nums,option_perm,ordered_options,code,statement_norm
 def verify_parallel(pairs):
     import numpy as np
     from sentence_transformers import SentenceTransformer
@@ -42,10 +42,16 @@ def verify_parallel(pairs):
             fm=v-float(score[i,order[1]]) if len(hs)>1 else 0.
             rm=v-float(score[rev[1],j]) if len(es)>1 else 0.
             perm,method,avg,floor,gap=evidence[i,j]
-            numeric=nums(p['en'])==nums(h['hi'])
-            ev={'method':'full_pool_mutual_nearest_v6','option_method':method,'stem_cosine':round(float(stem[i,j]),4),'option_mean':round(avg,4),'option_min':round(floor,4),'option_margin':round(gap,4),'forward_margin':round(fm,4),'reverse_margin':round(rm,4),'english_number':p['source_number'],'hindi_number':h['source_number'],'option_permutation':list(perm),'numeric_consistent':numeric}
-            if int(rev[0])==i and stem[i,j]>=.65 and fm>=.045 and rm>=.045 and floor>=.42 and gap>=.035 and numeric:
-                out.append(dict(p,hi=h['hi'],ho=[h['ho'][k] for k in perm],hindi_links=h['hindi_links'],bilingual_evidence=ev));accepted+=1
+            numeric=nums(statement_norm(p['en']))==nums(statement_norm(h['hi']))
+            ev={'method':'full_pool_mutual_nearest_v6_1','option_method':method,'stem_cosine':round(float(stem[i,j]),4),'option_mean':round(avg,4),'option_min':round(floor,4),'option_margin':round(gap,4),'forward_margin':round(fm,4),'reverse_margin':round(rm,4),'english_number':p['source_number'],'hindi_number':h['source_number'],'option_permutation':list(perm),'numeric_consistent':numeric}
+            # No option reordering. Same source number is corroboration, never sufficient alone.
+            identity=tuple(perm)==(0,1,2,3)
+            strict=int(rev[0])==i and stem[i,j]>=.65 and fm>=.045 and rm>=.045 and floor>=.42 and gap>=.035 and numeric and identity
+            corroborated=int(rev[0])==i and p['source_number']==h['source_number'] and stem[i,j]>=.72 and fm>=.045 and rm>=.045 and floor>=.48 and avg>=.60 and numeric and identity
+            ev['same_source_number']=p['source_number']==h['source_number']
+            ev['acceptance_path']='strict' if strict else 'parallel_number_corroborated' if corroborated else 'rejected'
+            if strict or corroborated:
+                out.append(dict(p,hi=h['hi'],ho=h['ho'],hindi_links=h['hindi_links'],bilingual_evidence=ev));accepted+=1
             else:review.append({'year':year,'reason':'bilingual_semantic_ambiguity','english_text':p['en'],'hindi_text':h['hi'],'english_options':p['eo'],'hindi_options':h['ho'],'evidence':ev})
         print('BILINGUAL_V6_YEAR',year,'english',len(es),'hindi',len(hs),'accepted',accepted,flush=True)
     return out,review

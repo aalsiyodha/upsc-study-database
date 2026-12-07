@@ -1,10 +1,10 @@
 import unittest
 from b004_hindi import pair,align
 class HindiTest(unittest.TestCase):
- def test_shuffle(self):
+ def test_reject_reordered_options(self):
     p=pair(dict(question='Which?',question_hi='कौन?',options=['A','B','C','D'],options_hi=['क','ख','ग','घ'],year=2024),2024,'https://example.org')
     q=dict(id='q',year=2024,paper='prelims-gs1',text='Which?',options=['D','B','A','C'])
-    self.assertEqual(align(q,p)['options'],['घ','ख','क','ग'])
+    self.assertIsNone(align(q,p))
     q['text']='Different?';self.assertIsNone(align(q,p))
  def test_missing(self):
     self.assertIsNone(pair({'question':'English'},2024,'https://example.org'))
@@ -42,3 +42,14 @@ class HindiTest(unittest.TestCase):
  def test_v6_numbering(self):
     from b004_hindi_match import key
     self.assertEqual(key('1. 1. Example'),key('1. Example'))
+
+ def test_v61_roman(self):
+    from b004_hindi_match import key,code,ordered_options
+    self.assertEqual(key('1. I. First\n2. II. Second'),key('I. First\nII. Second'))
+    self.assertEqual(code('I and II only'),code('केवल १ और २'))
+    self.assertEqual(code('All the three'),code('तीनों'))
+    self.assertIsNone(ordered_options(['A','B','C','D'],['B','A','C','D']))
+ def test_v61_canonical_order(self):
+    from b004_hindi_match import canonical_candidates
+    q=dict(id='q',year=2025,paper='prelims-gs1',text='Which of these statements is correct?',options=['A','B','C','D'])
+    self.assertIsNone(canonical_candidates([q],dict(year=2025,en=q['text'],eo=['B','A','C','D']))[0])
