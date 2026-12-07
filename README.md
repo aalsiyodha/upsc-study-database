@@ -11,7 +11,7 @@ Structured previous-year questions, answer evidence and an extensible concept gr
 [![Dataset build](https://github.com/aalsiyodha/upsc-study-database/actions/workflows/build-release.yml/badge.svg)](https://github.com/aalsiyodha/upsc-study-database/actions/workflows/build-release.yml)
 ![Format](https://img.shields.io/badge/formats-JSONL%20%7C%20CSV%20%7C%20JSON--LD-475569)
 ![Taxonomy](https://img.shields.io/badge/taxonomy-SKOS-475569)
-[![Original data license](https://img.shields.io/badge/original%20data-CC%20BY%204.0-475569)](LICENSE.md)
+[![Community license](https://img.shields.io/badge/license-community%20%26%20institutional-475569)](LICENSE.md)
 
 </div>
 
@@ -47,21 +47,27 @@ flowchart TD
 
 Coverage evolves with each build. Kashmiri literature and compulsory language papers are outside the current scope; literature coverage is incomplete. Consult the generated inventory for exact coverage.
 
-## Version 0.0.5 — consolidated candidate
+## ConceptMap — the database mapping engine
 
-The validated baseline includes 35,756 question records, 7,605 taxonomy concepts and 38,526 candidate associations. [RC1 build](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47811975637) · [Six-file package](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47812290717) · [Validation](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47812761439) · [RC2 review overlays](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47816901621). RC2 contains 650 proposed co-occurrence relationships and 674 structurally checked but unreviewed Hindi variants; neither is silently promoted into the canonical package. Further Hindi acquisition is deferred. These are candidate artifacts, not redistribution clearance; Actions artifacts expire.
+ConceptMap is the existing offline syllabus mapping and cross-reference pipeline: lexical and semantic retrieval, canonical concept IDs, hierarchy, alias reconciliation and evidence-bearing candidate mappings. It is independent of student-facing adaptive learning. [Engine guide](ENGINE.md).
+
+## Version 0.0.5 — validated main snapshot
+
+The [verified main build](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47818559014) passed all 41 steps on 7 December 2026: 35,756 question records, 1,296 papers, 7,605 taxonomy concepts, 38,526 candidate associations, 27,504 mapped records (76.9%) and 25,969 microtopic-mapped records (72.6%). The six-file package is 6.44 MB compressed; coverage is not accuracy. [RC1 build](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47811975637) · [Six-file package](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47812290717) · [Validation](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47812761439) · [RC2 review overlays](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47816901621). RC2 contains 650 proposed co-occurrence relationships and 674 structurally checked but unreviewed Hindi variants; neither is silently promoted into the canonical package. Further Hindi acquisition is deferred. These are candidate artifacts, not redistribution clearance; Actions artifacts expire.
 
 New integrations can use the six-file `c002-consumer-candidate` package: `questions.jsonl`, `taxonomy.json`, `question-mappings.jsonl`, `knowledge-graph.jsonl`, `papers.json`, `manifest.json`. Legacy consumers retain the original `study-lab-candidate` artifact. See [consumer contract](docs/C003-C004.md). Independent semantic accuracy and application runtime compatibility remain unverified.
 
 ## Quick start
 
-**1. Get the data.** Open the [latest build workflows](https://github.com/aalsiyodha/upsc-study-database/actions/workflows/build-release.yml), choose a successful run and download the `study-lab-candidate` artifact. CAPF review records are separately available as `capf-review-candidate` where produced.
+**1. Get the data.** Open the [validated main build](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47818559014) and download `c002-consumer-candidate` for new integrations or `study-lab-candidate` for legacy/evidence. CAPF review records are separately available as `capf-review-candidate` where produced.
 
-**2. Verify and pin.** Record the build commit and validate the file hashes in `resources.json`.
+**2. Verify and pin.** Record the build commit and validate the file hashes in `manifest.json` (six-file package) or `resources.json` (legacy).
 
 **3. Build your own application.** Join questions to concept associations using their IDs. Select an answer policy appropriate to your product. The [integration guide](INTEGRATION.md) describes the consumer contract and safeguards.
 
-## Data catalog
+## Data catalog — legacy/evidence resources
+
+The six-file interface above is preferred for new integrations.
 
 | Resource | What it provides |
 | :--- | :--- |
@@ -76,7 +82,7 @@ New integrations can use the six-file `c002-consumer-candidate` package: `questi
 | `answer-review.jsonl` | Answer discrepancies requiring review |
 | `manifest.json` / `resources.json` | Dataset metadata and integrity hashes |
 
-All inventory and quality statistics are generated by the pipeline, not maintained manually in this README.
+Snapshot figures above refer only to the pinned validated build; consult generated manifests for subsequent revisions.
 
 ## A reusable vocabulary
 
@@ -101,7 +107,8 @@ This is an illustrative downstream extension, not a record from the corpus. Priv
 | [Data dictionary](DATA_DICTIONARY.md) | Data engineers and researchers |
 | [Taxonomy](TAXONOMY.md) | Curriculum designers and classification systems |
 | [Question schema](schema/question.schema.json) | Validation and ingestion |
-| [LLM-readable overview](llms.txt) | AI coding agents |
+| [LLM-readable overview](llms.txt) / [Detailed guide](llms-full.txt) | AI coding agents |
+| [ConceptMap engine](ENGINE.md) | Mapping and retrieval developers |
 | [Third-party notices](THIRD_PARTY_NOTICES.md) | Source attribution and rights |
 
 ## Quality and provenance
