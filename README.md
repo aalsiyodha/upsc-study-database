@@ -4,7 +4,7 @@
 
 **A shared foundation for UPSC learning applications.**
 
-Structured previous-year questions, answer evidence and an extensible concept graph — independent of any particular app or learning platform.
+Structured previous-year questions, answer evidence and an extensible concept graph : independent of any particular app or learning platform.
 
 [Project website](https://aalsiyodha.github.io/upsc-study-database/) · [Explore the data](#data-catalog) · [Integration guide](INTEGRATION.md) · [Taxonomy](TAXONOMY.md) · [For AI agents](llms.txt)
 
