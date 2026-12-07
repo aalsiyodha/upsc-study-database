@@ -1,0 +1,22 @@
+# UPSC Study Database — AI integration reference
+Version 0.0.5 candidate; verified December 7, 2026.
+Source commit 564169ae192dfc1b2e26872cb0f77d03e5310d6b
+Build https://github.com/aalsiyodha/upsc-study-database/actions/runs/47818559014
+RC2 overlays https://github.com/aalsiyodha/upsc-study-database/actions/runs/47816901621
+
+## Scope and statistics
+35,756 CSE question records, 1,296 papers, 7,605 concepts, 38,526 links, 27,504 mapped, 25,969 microtopic mapped. GS Prelims 1,643, CSAT 1,189, Mains GS/Essay 956; 25 non-literature optional and 22 literature subjects with partial coverage. Kashmiri and compulsory language papers outside current scope. Hindi GS 674 candidates share existing IDs; no additional canonical questions. CAPF separate restricted review.
+
+## Six-file package
+Download c002-consumer-candidate from the pinned successful run. Verify manifest.resources[name].sha256 and bytes for five payload files. questions.jsonl retains original fields and adds hierarchy; taxonomy.json includes nodes and redirects; question-mappings.jsonl contains question_id, concept_id, methods and candidate status; knowledge-graph.jsonl contains source,target,type,status (17 explicit edges); papers.json contains papers, parents and contexts; manifest.json has version, dataset_revision, source_revision and counts. JSONL = one JSON object per line. Resolve redirects, index IDs, validate references, avoid full client downloads, pin revisions and retain historical attempts.
+Legacy study-lab-candidate includes practice/scoring subsets, full evidence and diagnostics. Never mix revisions without checking identity and content.
+
+## ConceptMap
+Offline lexical, semantic, hierarchy, alias reconciliation, canonical linking and cross-reference pipeline. See ENGINE.md for scripts and scope. 76.9% concept coverage and 72.6% microtopic coverage are not precision. Independent mapping accuracy and application runtime compatibility unverified. Use abstention and preserve original source tags. Candidate rankings not calibrated probabilities.
+RC2 rc2-hardening-report includes 650 co-occurrence proposals and unmapped review queue; rc2-hindi-review includes 674 structurally aligned variants. Separate candidate overlays, not base package. No further Hindi acquisition planned in this version.
+
+## Safety and rights
+Use scoring_eligible conservatively, preserve answer status, options, source and context; exclude conflicts and missing context. Mains is descriptive. No official completeness claim. Review layout/numbering/marks flags. Custom community and institutional license (LICENSE.md), not a new CC BY grant; previous valid grants unaffected. Source rights separate; no CAPF redistribution. No publication clearance implied by Actions access. Artifacts expire. No downstream student data or proprietary adaptive algorithms belong in this repository.
+
+## References
+README.md, ENGINE.md, INTEGRATION.md, DATA_DICTIONARY.md, TAXONOMY.md, schema/question.schema.json, docs/C003-C004.md, docs/RC1-FREEZE.md, THIRD_PARTY_NOTICES.md, LICENSE.md.
