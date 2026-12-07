@@ -1,11 +1,11 @@
 # UPSC Study Database
 
-> Application-independent UPSC question corpus and ConceptMap, its general-purpose syllabus mapping and cross-reference engine. v0.0.5 structurally validated candidate, not an official or fully reviewed corpus.
+> Application-independent UPSC question corpus and ConceptMap™, its general-purpose syllabus mapping and cross-reference engine. v0.0.5 structurally validated candidate, not an official or fully reviewed corpus.
 
 ## Integration
 - [Verified main build 47818559014](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47818559014): pin commit 564169ae192dfc1b2e26872cb0f77d03e5310d6b; download c002-consumer-candidate for new integrations or study-lab-candidate for legacy/evidence.
 - [Integration guide](INTEGRATION.md): six-file contract and scoring safeguards.
-- [ConceptMap engine](ENGINE.md): methodology and limits.
+- [ConceptMap™ engine](ENGINE.md): methodology and limits.
 - [Data dictionary](DATA_DICTIONARY.md): fields.
 - [Taxonomy](TAXONOMY.md): canonical IDs and extensions.
 - [Question schema](schema/question.schema.json): core record.
