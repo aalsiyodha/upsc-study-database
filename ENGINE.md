@@ -1,6 +1,6 @@
-# ConceptMap — UPSC Study Database mapping engine
+# ConceptMap™ — UPSC Study Database mapping engine
 
-ConceptMap is the descriptive name for the existing general-purpose offline mapping and cross-reference pipeline. It is not a new model, separate service, adaptive learning engine or independently certified classifier.
+ConceptMap™ is the descriptive name for the existing general-purpose offline mapping and cross-reference pipeline. It is not a new model, separate service, adaptive learning engine or independently certified classifier.
 
 ## Pipeline
 Source reconciliation and preserved IDs → syllabus hierarchy and aliases → lexical retrieval and subject/paper-constrained semantic ranking → conservative candidate selection → canonical redirects → question/concept links and cross-reference indexes → structural validation and versioned export.
@@ -12,4 +12,6 @@ Main build [47818559014](https://github.com/aalsiyodha/upsc-study-database/actio
 
 Coverage is not accuracy. The small authored challenge (30 positives, two negatives) yielded semantic top-1 9/30 and hybrid top-5 21/30; no independent gold or learning effectiveness claim. Co-occurrence is not equivalence or prerequisite. Use source rights and review safeguards.
 
-ConceptMap is application-independent; personal learning, private pedagogy, adaptive recommendations and commercial entitlements belong in downstream products. See [integration](INTEGRATION.md), [taxonomy](TAXONOMY.md) and [license](LICENSE.md).
+ConceptMap™ is application-independent; personal learning, private pedagogy, adaptive recommendations and commercial entitlements belong in downstream products. See [integration](INTEGRATION.md), [taxonomy](TAXONOMY.md) and [license](LICENSE.md).
+
+ConceptMap™ is the project’s descriptive engine branding; the ™ symbol does not indicate registered trademark status.
