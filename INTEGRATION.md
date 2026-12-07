@@ -1,5 +1,15 @@
-# Consumer integration
-This is an application-independent candidate dataset. Download the study-lab-candidate artifact from a successful build-release workflow, pin its commit and verify resources.json checksums. Do not assume all records are official or cleared for redistribution.
+# Consumer integration — v0.0.5
+Use the [verified main build](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47818559014), pin `564169ae192dfc1b2e26872cb0f77d03e5310d6b` and download `c002-consumer-candidate` for new integrations. Verify the five payload hashes and byte sizes in `manifest.json`. For legacy and full evidence use `study-lab-candidate` with `resources.json`. Both are candidate artifacts.
+
+## Six-file contract
+- `questions.jsonl`: preserved records plus `hierarchy` reference.
+- `taxonomy.json`: canonical `nodes` and `redirects`.
+- `question-mappings.jsonl`: question_id, concept_id, methods, candidate status.
+- `knowledge-graph.jsonl`: source, target, type, candidate status (17 explicit edges).
+- `papers.json`: papers, parents, contexts.
+- `manifest.json`: version, revision, counts, payload hashes.
+
+Resolve redirects, validate references, keep revision-pinned attempts and load partitions rather than the entire corpus on each page. For conservative scoring use eligibility fields and legacy scoring subset; no change to historical scores. [RC2 review overlays](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47816901621) separately contain 650 proposed co-occurrences and 674 Hindi candidates, not in the base export. Verify identity/content against the pinned corpus before use. See [ConceptMap](ENGINE.md).
 
 ## Minimum application
 Load questions.jsonl for browsing; use scoring-questions.jsonl for provisional scored practice. Keep question IDs, dataset hash, ordered options, scoring rules and answer snapshots with every attempt. Never score a conflict, missing answer, missing passage or image-dependent question. Clearly label cross-source answers as non-official. Use concept-links.jsonl for candidate topic filters; retain original subject/paper labels and allow correction. Mains questions are descriptive, not automatically scored.
@@ -23,7 +33,7 @@ Use namespaced IDs (e.g. org.example:question:123 and org.example:concept:abc); 
 Custom PYQ tests, subject/year filters, printable tests, mistake revision, weak-topic analysis, Mains practice, longitudinal trends, and independent coaching question banks. None is mandatory.
 
 ## Rights and limitations
-Final licensing remains pending. Existing upstream licence notices must be retained; the availability of a source does not imply redistribution permission. Literature optionals deferred. No guarantee of full official question or answer coverage.
+Current custom community/institutional license is in LICENSE.md; source-specific redistribution review remains pending. Existing upstream licence notices must be retained; the availability of a source does not imply redistribution permission. 22 literature optional subjects are included with partial coverage; Kashmiri and compulsory languages are excluded. No guarantee of full official question or answer coverage.
 
 ## Final candidate consumer profiles
 `practice-questions.jsonl` contains source-answer practice questions excluding flagged conflicts and known missing context. It is not an official-key-verified subset; display source-answer status. `scoring-questions.jsonl` remains the conservative corroborated subset. `paper-inventory.json` reports exact counts by paper. Numbered-reference audit and missing-reference files are comparison evidence, not proof that unmatched questions are genuinely absent. Do not assume 2026 keys are final. The database does not prescribe product features, storage backend, licensing of private extensions, or OMR integration.
