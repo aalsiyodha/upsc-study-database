@@ -1,5 +1,5 @@
 # Architecture
-Current status (7 December 2026): v0.0.5 main build passed 41/41 steps. ConceptMap is the implemented offline general-purpose mapping pipeline; see [engine guide](ENGINE.md) and [integration contract](INTEGRATION.md). Six-file consumer and legacy/evidence exports coexist. RC2 overlays remain separate; downstream adaptive logic is outside this project. Historical checkpoints below describe earlier states.
+Current status (7 December 2026): v0.0.5 main build passed 41/41 steps. ConceptMap™ is the implemented offline general-purpose mapping pipeline; see [engine guide](ENGINE.md) and [integration contract](INTEGRATION.md). Six-file consumer and legacy/evidence exports coexist. RC2 overlays remain separate; downstream adaptive logic is outside this project. Historical checkpoints below describe earlier states.
 
 ## Database
 Canonical JSON using schema/question.schema.json; source registry data/sources.json; coverage data/coverage.json. Existing question fields include id, year, paper, text, source, verification, options, answer status, marks and topics.
