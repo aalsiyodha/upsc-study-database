@@ -8,7 +8,23 @@ def norm(s):
 def key(q):
     return (q['year'],q['paper'],norm(q.get('subject','')) if not q.get('options') else '',str(q.get('paper_number','')) if not q.get('options') else '',norm(q.get('passage') or ''),norm(q.get('shared_stem') or ''),norm(q['text']),tuple(sorted(norm(o) for o in q.get('options',[]))))
 def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'StudyDatabase/1.0'}),timeout=45) as f:return f.read()
+    # Retry transient transport failures and throttling, not permanent HTTP errors.
+    import time, http.client, urllib.error
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'StudyDatabase/1.0'}),timeout=45) as f:
+                return f.read()
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == 4:
+                raise
+            retry_after=exc.headers.get('Retry-After','')
+            delay=min(60,max(2**attempt,int(retry_after))) if retry_after.isdigit() else 2**attempt
+        except (urllib.error.URLError, OSError, http.client.HTTPException) as exc:
+            if attempt == 4:
+                raise
+            delay=2**attempt
+        print('FETCH_RETRY',attempt+1,url,delay,flush=True)
+        time.sleep(delay)
 def reference():
     base='https://api.github.com/repos/mailmeatdarshan/UPSC---TestBook'
     sha=json.loads(get(base+'/commits/main'))['sha']
