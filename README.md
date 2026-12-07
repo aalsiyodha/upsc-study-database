@@ -36,6 +36,10 @@ flowchart TD
 | :--- | :--- | :--- |
 | Structured stems, options, years, papers and marks | Subjects, topics, microtopics and related concepts | Source references, answer corroboration and review status |
 
+## Built on this foundation
+
+[**UPSC Study Lab**](https://upscstudylab.pages.dev/) is a free personal PYQ practice application built on the database foundation. It supports Prelims tests, printable papers, Mains practice and progress review. Migration to the full v0.0.5 corpus and advanced ConceptMap™ integration is not yet confirmed.
+
 ## Examination coverage
 
 | Examination | Included scope |
@@ -47,9 +51,9 @@ flowchart TD
 
 Coverage evolves with each build. Kashmiri literature and compulsory language papers are outside the current scope; literature coverage is incomplete. Consult the generated inventory for exact coverage.
 
-## ConceptMap — the database mapping engine
+## ConceptMap™ — the database mapping engine
 
-ConceptMap is the existing offline syllabus mapping and cross-reference pipeline: lexical and semantic retrieval, canonical concept IDs, hierarchy, alias reconciliation and evidence-bearing candidate mappings. It is independent of student-facing adaptive learning. [Engine guide](ENGINE.md).
+ConceptMap™ is the existing offline syllabus mapping and cross-reference pipeline: lexical and semantic retrieval, canonical concept IDs, hierarchy, alias reconciliation and evidence-bearing candidate mappings. It is independent of student-facing adaptive learning. [Engine guide](ENGINE.md).
 
 ## Version 0.0.5 — validated main snapshot
 
@@ -108,7 +112,7 @@ This is an illustrative downstream extension, not a record from the corpus. Priv
 | [Taxonomy](TAXONOMY.md) | Curriculum designers and classification systems |
 | [Question schema](schema/question.schema.json) | Validation and ingestion |
 | [LLM-readable overview](llms.txt) / [Detailed guide](llms-full.txt) | AI coding agents |
-| [ConceptMap engine](ENGINE.md) | Mapping and retrieval developers |
+| [ConceptMap™ engine](ENGINE.md) | Mapping and retrieval developers |
 | [Third-party notices](THIRD_PARTY_NOTICES.md) | Source attribution and rights |
 
 ## Quality and provenance
