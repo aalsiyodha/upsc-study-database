@@ -9,7 +9,7 @@ Use the [verified main build](https://github.com/aalsiyodha/upsc-study-database/
 - `papers.json`: papers, parents, contexts.
 - `manifest.json`: version, revision, counts, payload hashes.
 
-Resolve redirects, validate references, keep revision-pinned attempts and load partitions rather than the entire corpus on each page. For conservative scoring use eligibility fields and legacy scoring subset; no change to historical scores. [RC2 review overlays](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47816901621) separately contain 650 proposed co-occurrences and 674 Hindi candidates, not in the base export. Verify identity/content against the pinned corpus before use. See [ConceptMap](ENGINE.md).
+Resolve redirects, validate references, keep revision-pinned attempts and load partitions rather than the entire corpus on each page. For conservative scoring use eligibility fields and legacy scoring subset; no change to historical scores. [RC2 review overlays](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47816901621) separately contain 650 proposed co-occurrences and 674 Hindi candidates, not in the base export. Verify identity/content against the pinned corpus before use. See [ConceptMap™](ENGINE.md).
 
 ## Minimum application
 Load questions.jsonl for browsing; use scoring-questions.jsonl for provisional scored practice. Keep question IDs, dataset hash, ordered options, scoring rules and answer snapshots with every attempt. Never score a conflict, missing answer, missing passage or image-dependent question. Clearly label cross-source answers as non-official. Use concept-links.jsonl for candidate topic filters; retain original subject/paper labels and allow correction. Mains questions are descriptive, not automatically scored.
