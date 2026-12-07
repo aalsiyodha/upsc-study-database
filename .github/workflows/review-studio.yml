@@ -31,6 +31,9 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: review-studio-${{ github.run_id }}-${{ github.run_attempt }}
           path: review-studio
       - uses: actions/deploy-pages@v4
         id: deploy
+        with:
+          artifact_name: review-studio-${{ github.run_id }}-${{ github.run_attempt }}

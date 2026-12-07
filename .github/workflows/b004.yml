@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m pip install beautifulsoup4==4.13.4
       - run: python3 -m unittest discover -s scripts -p 'test_b004*.py'
       - name: Prepare offline corpus
         run: |
