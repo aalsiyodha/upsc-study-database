@@ -46,7 +46,7 @@ def parse_card(h,stop,year,lang):
         elif not opts:
             if el.name=='li' and el.find_parent('ol'):
                 siblings=el.find_parent('ol').find_all('li',recursive=False)
-                if el in siblings:s=f'{siblings.index(el)+1}. {s}'
+                if el in siblings and not re.match(r'^\s*\d{1,2}[.)]\s+',s):s=f'{siblings.index(el)+1}. {s}'
             # Subject/difficulty chip: skip only a short prefix with explicit difficulty.
             if not chunks and len(s)<100 and re.search(r'\b(?:Easy|Medium|Hard)\s*$|(?:आसान|मध्यम|कठिन)\s*$',s):continue
             chunks.append(s)
@@ -75,7 +75,8 @@ def source_pairs(year):
     en=parse_page(enraw,year,'en');hi=parse_page(hiraw,year,'hi')
     # Preserve all candidate pairs; number agreement is a hint, not proof.
     pairs=[]
-    for n in sorted(en.keys()&hi.keys()):
-        a,b=en[n],hi[n]
-        pairs.append(dict(year=year,en=a['text'],hi=b['text'],eo=a['options'],ho=b['options'],url=hiurl,english_url=enurl,source_number=n,series=None,source_method='parallel_number_candidate',english_links=a['links'],hindi_links=b['links']))
-    return pairs,{'english_cards':len(en),'hindi_cards':len(hi),'number_candidates':len(pairs),'english_sha256':hashlib.sha256(enraw).hexdigest(),'hindi_sha256':hashlib.sha256(hiraw).hexdigest()}
+    for n,a in sorted(en.items()):
+        pairs.append(dict(year=year,en=a['text'],eo=a['options'],english_url=enurl,url=hiurl,source_number=n,source_method='english_card',english_links=a['links']))
+    for n,b in sorted(hi.items()):
+        pairs.append(dict(year=year,hi=b['text'],ho=b['options'],url=hiurl,source_number=n,source_method='hindi_card',hindi_links=b['links']))
+    return pairs,{'english_cards':len(en),'hindi_cards':len(hi),'number_candidates':len(en.keys()&hi.keys()),'english_sha256':hashlib.sha256(enraw).hexdigest(),'hindi_sha256':hashlib.sha256(hiraw).hexdigest()}

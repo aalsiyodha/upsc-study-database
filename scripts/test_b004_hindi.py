@@ -20,3 +20,25 @@ class HindiTest(unittest.TestCase):
     self.assertEqual(x['options'],['One','Two','Three','Four'])
     self.assertIn('1. First statement',x['text'])
     self.assertNotIn('Do not import',x['text'])
+
+ def test_v6_codes(self):
+    from b004_hindi_match import option_perm
+    a=['1 only','2 only','Both 1 and 2','Neither 1 nor 2']
+    b=['न तो १ न ही २','केवल २','१ और २ दोनों','केवल १']
+    self.assertEqual(option_perm(a,b),((3,1,2,0),'deterministic_answer_code'))
+    self.assertIsNone(option_perm(a,['केवल ३',*b[1:]]))
+ def test_v6_fuzzy_and_negation(self):
+    from b004_hindi_match import canonical_candidates
+    t='Which of the following conservation organisations are responsible for the protection of endangered species?'
+    q=dict(id='q',year=2024,paper='prelims-gs1',text=t,options=['A','B','C','D'])
+    p=dict(year=2024,en=t.replace('organisations','organizations'),eo=q['options'])
+    self.assertIsNotNone(canonical_candidates([q],p)[0])
+    self.assertIsNone(canonical_candidates([q],dict(p,en=t.replace('are responsible','are not responsible')))[0])
+    self.assertIsNone(canonical_candidates([q,dict(q,id='q2')],p)[0])
+ def test_v6_unicode(self):
+    from b004_hindi_match import key,nums
+    self.assertNotEqual(key('दिन'),key('दान'))
+    self.assertEqual(nums('वर्ष २०२४'),nums('year 2024'))
+ def test_v6_numbering(self):
+    from b004_hindi_match import key
+    self.assertEqual(key('1. 1. Example'),key('1. Example'))
