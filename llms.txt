@@ -1,13 +1,16 @@
 # UPSC Study Database
-Independent structured question corpus and reusable concept graph for educational applications.
 
-- [README](README.md): scope and acquisition.
-- [Integration](INTEGRATION.md): consumer contract and scoring safeguards.
-- [Data dictionary](DATA_DICTIONARY.md): record fields.
-- [Taxonomy](TAXONOMY.md): concepts, mappings and private extensions.
-- [Question schema](schema/question.schema.json): core record schema.
-- [Build workflow](.github/workflows/build-release.yml): generated data artifacts.
+> Application-independent UPSC question corpus and ConceptMap, its general-purpose syllabus mapping and cross-reference engine. v0.0.5 structurally validated candidate, not an official or fully reviewed corpus.
 
-Use a successful build artifact and pin its commit. Read generated manifests for coverage and quality; do not hard-code counts. Candidate mappings and source answers are not official verification. Keep personal records, application logic and explanations separate. Observe source rights and notices.
+## Integration
+- [Verified main build 47818559014](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47818559014): pin commit 564169ae192dfc1b2e26872cb0f77d03e5310d6b; download c002-consumer-candidate for new integrations or study-lab-candidate for legacy/evidence.
+- [Integration guide](INTEGRATION.md): six-file contract and scoring safeguards.
+- [ConceptMap engine](ENGINE.md): methodology and limits.
+- [Data dictionary](DATA_DICTIONARY.md): fields.
+- [Taxonomy](TAXONOMY.md): canonical IDs and extensions.
+- [Question schema](schema/question.schema.json): core record.
+- [RC2 review overlays](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47816901621): separate Hindi and graph candidates, not in base export.
+- [Detailed AI guide](llms-full.txt)
+- [License](LICENSE.md) and [source notices](THIRD_PARTY_NOTICES.md).
 
-Original project data and documentation: CC BY 4.0, subject to ownership and third-party rights; see LICENSE.md. Credit UPSC Study Database by aalsiyodha.
+Verify manifest hashes; preserve IDs and historical scoring snapshots. Candidate coverage is not accuracy. Do not treat Hindi candidates as verified translations or co-occurrence as prerequisites. Keep CAPF restricted and personal learning logic downstream. Use the custom community/institutional license; previous valid grants and third-party rights remain unaffected. Artifacts expire; retain authorized copies.
