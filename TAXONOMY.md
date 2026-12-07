@@ -1,6 +1,6 @@
-# Taxonomy and extensions — ConceptMap
+# Taxonomy and extensions — ConceptMap™
 
-Verified v0.0.5 snapshot: 7,605 canonical concepts, 38,526 candidate links, 17 explicit graph edges. 650 additional co-occurrence proposals remain separate. `taxonomy.json` contains canonical nodes and redirects; preserve IDs and resolve redirects before joins. See [ConceptMap](ENGINE.md).
+Verified v0.0.5 snapshot: 7,605 canonical concepts, 38,526 candidate links, 17 explicit graph edges. 650 additional co-occurrence proposals remain separate. `taxonomy.json` contains canonical nodes and redirects; preserve IDs and resolve redirects before joins. See [ConceptMap™](ENGINE.md).
 
 The canonical concept graph uses stable identifiers, hierarchy and SKOS-compatible relationships. JSON and JSON-LD exports allow consumers to traverse concepts without a proprietary backend. A question can have several concept associations. Parent relationships permit broad subject and topic queries; direct links permit targeted practice.
 
