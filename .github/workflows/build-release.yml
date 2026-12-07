@@ -1,8 +1,10 @@
-name: Build Study Lab candidate dataset
+name: C001 B004 consolidation candidate
 on:
   workflow_dispatch:
   push:
+    branches: [v0.0.5-consolidation]
     paths:
+      - 'docs/C001.md'
       - 'scripts/b004*'
       - 'scripts/test_b004*'
       - 'scripts/build_release.py'
