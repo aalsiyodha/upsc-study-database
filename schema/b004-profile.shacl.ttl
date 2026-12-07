@@ -1,0 +1,15 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <urn:upsc:shape:> .
+ex:Concept a sh:NodeShape ; sh:targetClass skos:Concept ;
+ sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:uniqueLang true ; sh:disjoint skos:altLabel ] ;
+ sh:property [ sh:path skos:inScheme ; sh:minCount 1 ; sh:class skos:ConceptScheme ] ;
+ sh:property [ sh:path skos:broader ; sh:class skos:Concept ] .
+ex:Dataset a sh:NodeShape ; sh:targetClass dcat:Dataset ;
+ sh:property [ sh:path dct:title ; sh:minCount 1 ] ;
+ sh:property [ sh:path dcat:distribution ; sh:minCount 1 ; sh:class dcat:Distribution ] .
+ex:Distribution a sh:NodeShape ; sh:targetClass dcat:Distribution ;
+ sh:property [ sh:path dct:title ; sh:minCount 1 ] ;
+ sh:property [ sh:path dcat:byteSize ; sh:minCount 1 ] .

@@ -1,0 +1,354 @@
+[
+  {
+    "question": {
+      "id": "fixture-0",
+      "paper": "mains-gs2",
+      "paper_number": null,
+      "subject": null,
+      "text": "How can courts invalidate legislation that conflicts with constitutional guarantees?"
+    },
+    "scope": "gs2",
+    "expected_label": "judicial review"
+  },
+  {
+    "question": {
+      "id": "fixture-1",
+      "paper": "mains-gs2",
+      "paper_number": null,
+      "subject": null,
+      "text": "Explain the distribution of authority between the Union and constituent states."
+    },
+    "scope": "gs2",
+    "expected_label": "federalism"
+  },
+  {
+    "question": {
+      "id": "fixture-2",
+      "paper": "mains-gs3",
+      "paper_number": null,
+      "subject": null,
+      "text": "How can farmers be assured a floor price for their produce?"
+    },
+    "scope": "gs3",
+    "expected_label": "minimum support price"
+  },
+  {
+    "question": {
+      "id": "fixture-3",
+      "paper": "mains-gs3",
+      "paper_number": null,
+      "subject": null,
+      "text": "Discuss the protection of species and their natural habitats."
+    },
+    "scope": "gs3",
+    "expected_label": "biodiversity conservation"
+  },
+  {
+    "question": {
+      "id": "fixture-4",
+      "paper": "mains-gs4",
+      "paper_number": null,
+      "subject": null,
+      "text": "An officer's private financial stake may impair an official decision. Identify the ethical issue."
+    },
+    "scope": "gs4",
+    "expected_label": "conflict of interest"
+  },
+  {
+    "question": {
+      "id": "fixture-5",
+      "paper": "mains-gs4",
+      "paper_number": null,
+      "subject": null,
+      "text": "Why should officials treat citizens without favour or prejudice?"
+    },
+    "scope": "gs4",
+    "expected_label": "impartiality"
+  },
+  {
+    "question": {
+      "id": "fixture-6",
+      "paper": "mains-gs1",
+      "paper_number": null,
+      "subject": null,
+      "text": "Explain the seasonal reversal of winds over the Indian subcontinent."
+    },
+    "scope": "gs1",
+    "expected_label": "monsoon"
+  },
+  {
+    "question": {
+      "id": "fixture-7",
+      "paper": "prelims-csat",
+      "paper_number": null,
+      "subject": null,
+      "text": "A and B can finish a task in six and twelve days respectively. How long together?"
+    },
+    "scope": "csat",
+    "expected_label": "time and work"
+  },
+  {
+    "question": {
+      "id": "fixture-8",
+      "paper": "prelims-csat",
+      "paper_number": null,
+      "subject": null,
+      "text": "A train travels 120 km in two hours. Find its velocity."
+    },
+    "scope": "csat",
+    "expected_label": "speed and distance"
+  },
+  {
+    "question": {
+      "id": "fixture-9",
+      "paper": "prelims-csat",
+      "paper_number": null,
+      "subject": null,
+      "text": "What is the smallest positive integer divisible by 12 and 18?"
+    },
+    "scope": "csat",
+    "expected_label": "least common multiple"
+  },
+  {
+    "question": {
+      "id": "cse-2026-botany-1-11a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "botany",
+      "text": "Explain how green plants convert light energy into carbohydrates."
+    },
+    "scope": "opt.botany",
+    "expected_label": "photosynthesis"
+  },
+  {
+    "question": {
+      "id": "cse-2026-botany-1-12a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "botany",
+      "text": "Describe the fusion of one male gamete with the egg and another with the polar nuclei."
+    },
+    "scope": "opt.botany",
+    "expected_label": "double fertilization"
+  },
+  {
+    "question": {
+      "id": "cse-2026-zoology-1-13a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "zoology",
+      "text": "Explain how organisms maintain the concentration of salts and water in body fluids."
+    },
+    "scope": "opt.zoology",
+    "expected_label": "osmoregulation"
+  },
+  {
+    "question": {
+      "id": "cse-2026-zoology-1-14a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "zoology",
+      "text": "How do heritable traits increasing reproductive success spread in a population?"
+    },
+    "scope": "opt.zoology",
+    "expected_label": "natural selection"
+  },
+  {
+    "question": {
+      "id": "cse-2026-physics-1-15a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "physics",
+      "text": "Describe the splitting of atomic spectral lines in an external magnetic field."
+    },
+    "scope": "opt.physics",
+    "expected_label": "Zeeman effect"
+  },
+  {
+    "question": {
+      "id": "cse-2026-physics-1-16a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "physics",
+      "text": "Explain the energy distribution of indistinguishable particles obeying the exclusion principle."
+    },
+    "scope": "opt.physics",
+    "expected_label": "Fermi Dirac"
+  },
+  {
+    "question": {
+      "id": "cse-2026-civil-engg-1-17a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "civil-engg",
+      "text": "Determine the upward pressure beneath a dam due to water flowing through porous soil."
+    },
+    "scope": "opt.civil-engg",
+    "expected_label": "seepage"
+  },
+  {
+    "question": {
+      "id": "cse-2026-civil-engg-1-18a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "civil-engg",
+      "text": "Explain the sudden transition from supercritical to subcritical flow in an open channel."
+    },
+    "scope": "opt.civil-engg",
+    "expected_label": "hydraulic jump"
+  },
+  {
+    "question": {
+      "id": "cse-2026-mech-engg-1-19a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "mech-engg",
+      "text": "Discuss the loss of mechanical energy through repeated loading of a metal specimen."
+    },
+    "scope": "opt.mech-engg",
+    "expected_label": "fatigue"
+  },
+  {
+    "question": {
+      "id": "cse-2026-mech-engg-1-20a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "mech-engg",
+      "text": "Explain the ideal reversible cycle operating between two thermal reservoirs."
+    },
+    "scope": "opt.mech-engg",
+    "expected_label": "Carnot cycle"
+  },
+  {
+    "question": {
+      "id": "cse-2026-elec-engg-1-21a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "elec-engg",
+      "text": "Describe a graphical method for assessing closed loop stability as gain varies."
+    },
+    "scope": "opt.elec-engg",
+    "expected_label": "root locus"
+  },
+  {
+    "question": {
+      "id": "cse-2026-elec-engg-1-22a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "elec-engg",
+      "text": "Explain conversion of alternating current into direct current using semiconductor switches."
+    },
+    "scope": "opt.elec-engg",
+    "expected_label": "rectifier"
+  },
+  {
+    "question": {
+      "id": "cse-2026-agriculture-1-23a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "agriculture",
+      "text": "Why does alternating legumes with cereals improve soil productivity?"
+    },
+    "scope": "opt.agriculture",
+    "expected_label": "crop rotation"
+  },
+  {
+    "question": {
+      "id": "cse-2026-ahvs-1-24a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "ahvs",
+      "text": "Explain the microbial breakdown of fibrous feed in the first stomach compartment."
+    },
+    "scope": "opt.ahvs",
+    "expected_label": "rumen fermentation"
+  },
+  {
+    "question": {
+      "id": "cse-2026-geology-1-25a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "geology",
+      "text": "Discuss the displacement of rock strata along a fracture plane."
+    },
+    "scope": "opt.geology",
+    "expected_label": "faults"
+  },
+  {
+    "question": {
+      "id": "cse-2026-management-1-26a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "management",
+      "text": "How can a firm divide its customers into groups with similar purchasing needs?"
+    },
+    "scope": "opt.management",
+    "expected_label": "market segmentation"
+  },
+  {
+    "question": {
+      "id": "cse-2026-commerce-1-27a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "commerce",
+      "text": "How should a firm evaluate long term investment projects using discounted cash flows?"
+    },
+    "scope": "opt.commerce",
+    "expected_label": "capital budgeting"
+  },
+  {
+    "question": {
+      "id": "cse-2026-psychology-1-28a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "psychology",
+      "text": "Explain learning through consequences such as rewards and punishments."
+    },
+    "scope": "opt.psychology",
+    "expected_label": "operant conditioning"
+  },
+  {
+    "question": {
+      "id": "cse-2026-statistics-1-29a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "statistics",
+      "text": "Estimate an unknown parameter by maximizing the probability of observed data."
+    },
+    "scope": "opt.statistics",
+    "expected_label": "maximum likelihood"
+  },
+  {
+    "question": {
+      "id": "cse-2026-statistics-1-30a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "statistics",
+      "text": "Explain sampling by dividing a population into homogeneous groups."
+    },
+    "scope": "opt.statistics",
+    "expected_label": "stratified sampling"
+  },
+  {
+    "question": {
+      "id": "fixture-30",
+      "paper": "mains-essay",
+      "paper_number": null,
+      "subject": null,
+      "text": "A completely unrelated string of nonsense tokens xyzzy qwerty."
+    },
+    "scope": "essay",
+    "expected_label": null
+  },
+  {
+    "question": {
+      "id": "cse-2026-botany-1-32a",
+      "paper": "mains-optional",
+      "paper_number": 1,
+      "subject": "botany",
+      "text": "Discuss parliamentary sovereignty and judicial appointments."
+    },
+    "scope": "opt.botany",
+    "expected_label": null
+  }
+]

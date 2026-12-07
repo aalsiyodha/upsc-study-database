@@ -2,11 +2,19 @@ name: Build Study Lab candidate dataset
 on:
   workflow_dispatch:
   push:
+    branches: [main, v0.0.5-consolidation]
     paths:
+      - 'docs/C001.md'
+      - 'scripts/c002_exports.py'
+      - 'scripts/test_c002_exports.py'
+      - 'scripts/c003_c004_validate.py'
+      - 'scripts/b004*'
+      - 'scripts/test_b004*'
       - 'scripts/build_release.py'
       - '.github/workflows/build-release.yml'
       - 'data/**'
       - 'taxonomy/**'
+      - 'schema/**'
       - 'scripts/map_concepts.py'
       - 'scripts/semantic_map.py'
       - 'scripts/build_relationships.py'
@@ -24,9 +32,13 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m pip install beautifulsoup4==4.13.4
+      - run: python3 -m unittest discover -s scripts -p 'test_b004*.py'
+      - run: python3 scripts/b004_literature_structured.py
+      - run: python3 scripts/b004_integrate.py
       - run: python3 scripts/build_release.py
       - run: python3 scripts/map_concepts.py
       - run: python3 scripts/compare_objective_reference.py
@@ -48,11 +60,43 @@ jobs:
       - run: OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 scripts/build_relationships.py
       - run: python3 scripts/validate_relationships.py
       - run: mv release/capf-candidate.jsonl capf-review/
+      - run: python3 scripts/b004_content_layout.py
+      - run: python3 scripts/b004_map.py --capf capf-review/capf-candidate.jsonl
+      - run: OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 scripts/b004_semantic.py
+      - run: python3 scripts/b004_benchmark.py
+      - run: python3 scripts/b004_synonyms.py
+      - run: python3 scripts/b004_hierarchy.py
+      - run: python3 scripts/b004_interop.py
+      - run: python3 -m pip install rdflib==7.1.4 pyshacl==0.30.1 jsonschema==4.23.0
+      - run: python3 scripts/b004_validate_interop.py
       - run: python3 scripts/package_assets.py
+      - run: python3 -m unittest discover -s scripts -p 'test_c002_exports.py'
+      - run: python3 scripts/c002_exports.py
+      - run: python3 scripts/c003_c004_validate.py --stage c003
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c002-consumer-candidate
+          path: consumer/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c003-validation
+          path: consolidation-report/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: literature-integration-review
+          path: literature-review/
       - uses: actions/upload-artifact@v4
         with:
           name: capf-relationship-review
           path: capf-review/
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b004-validation-diagnostics
+          path: |
+            release/*summary.json
+            release/interoperability-validation.json
+            release/b004-benchmark-details.json
       - uses: actions/upload-artifact@v4
         with:
           name: study-lab-candidate

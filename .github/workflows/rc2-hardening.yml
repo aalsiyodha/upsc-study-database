@@ -1,0 +1,75 @@
+name: RC2 P0 P1 P2 hardening
+on:
+  push:
+    branches: [v0.0.5-rc2-hardening]
+    paths: ['.github/workflows/rc2-hardening.yml','scripts/rc2_hardening.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compatibility-graph-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: study-lab-candidate
+          run-id: 47811975637
+          github-token: ${{ github.token }}
+          path: release
+      - uses: actions/download-artifact@v4
+        with:
+          name: c002-consumer-candidate
+          run-id: 47812290717
+          github-token: ${{ github.token }}
+          path: consumer
+      - run: python3 scripts/rc2_hardening.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc2-hardening-report
+          path: |
+            hardening/*.json
+            hardening/*.jsonl
+            hardening/review/
+  hindi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: study-lab-candidate
+          run-id: 47811975637
+          github-token: ${{ github.token }}
+          path: release
+      - run: pip install beautifulsoup4==4.13.4
+      - run: python3 -m unittest discover -s scripts -p test_b004_hindi.py
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install sentence-transformers==3.4.1 numpy==1.26.4 scikit-learn==1.6.1 transformers==4.49.0
+      - run: OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python3 scripts/b004_hindi.py
+      - name: Verify candidate identity and source alignment
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,pathlib
+          def rows(p): return [json.loads(l) for l in pathlib.Path(p).read_text().splitlines() if l.strip()]
+          q={x['id']:x for x in rows('release/questions.jsonl')}
+          vs=rows('hindi-review/hindi-variants.jsonl')
+          assert vs and len(vs)==len({v['question_id'] for v in vs})
+          for v in vs:
+              x=q[v['question_id']]
+              assert x['paper']=='prelims-gs1' and v['language']=='hi'
+              assert hashlib.sha256(x['text'].encode()).hexdigest()==v['english_text_sha256']
+              assert v['source_option_indices']==[0,1,2,3] and len(v['options'])==4
+              assert v['status']=='candidate_translation_review_required'
+          print('RC2_HINDI_CANDIDATES',len(vs))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rc2-hindi-review
+          path: hindi-review/

@@ -1,0 +1,159 @@
+{
+  "optionals": {
+    "agriculture": [
+      "Agronomy|crop rotation;cropping systems;weed management;irrigation;dryland farming;agroforestry",
+      "Soil science|soil fertility;soil erosion;soil conservation;salinity;soil organic matter;fertilizer",
+      "Agricultural economics|farm management;agricultural marketing;price policy;extension education",
+      "Genetics and breeding|plant breeding;heterosis;mutation breeding;seed production;quantitative genetics",
+      "Plant physiology|photosynthesis;plant hormones;water relations;mineral nutrition",
+      "Crop protection and horticulture|integrated pest management;plant diseases;fruit crops;vegetable crops;storage",
+      "Additional subject concepts|plant pathology;nematology;entomology;seed certification;soil taxonomy;water use efficiency;agricultural extension;plant quarantine"
+    ],
+    "ahvs": [
+      "Animal nutrition|rumen fermentation;feed additives;digestibility;protein requirement",
+      "Animal physiology|lactation;reproductive physiology;endocrine glands;thermoregulation",
+      "Livestock production|dairy cattle;poultry production;sheep breeding;animal genetics",
+      "Veterinary pathology|inflammation;necrosis;pathogenesis;post mortem",
+      "Veterinary microbiology and medicine|mastitis;brucellosis;foot and mouth disease;vaccination;anthelmintic",
+      "Public health and products|zoonoses;meat inspection;milk processing;food hygiene",
+      "Additional subject concepts|animal breeding;artificial insemination;ruminant digestion;veterinary pharmacology;epidemiology;dairy technology;animal welfare;parasites"
+    ],
+    "botany": [
+      "Microbiology and cryptogams|algae;bryophytes;pteridophytes;fungi;cyanobacteria",
+      "Plant pathology|rust disease;plant pathogens;fungal infection;disease resistance",
+      "Plant diversity|gymnosperms;angiosperms;taxonomy;embryology;pollination",
+      "Cell biology and genetics|chromosomes;meiosis;gene linkage;mutation;cell cycle",
+      "Plant physiology|photosynthesis;respiration;phytohormones;water potential",
+      "Ecology and biotechnology|succession;plant tissue culture;transgenic plants;ecosystem",
+      "Additional subject concepts|lichen;mycorrhiza;alternation of generations;secondary growth;double fertilization;plant anatomy;chloroplast;photoperiodism;vernalization;plant succession"
+    ],
+    "civil-engg": [
+      "Structural mechanics|bending moment;shear force;buckling;moment distribution;influence line",
+      "Structural design|reinforced concrete;prestressed concrete;steel structures;limit state;retaining wall",
+      "Construction|concrete mix;construction management;critical path;building materials",
+      "Fluid mechanics and hydraulics|Bernoulli equation;open channel;hydraulic jump;pipe flow",
+      "Geotechnical engineering|soil consolidation;bearing capacity;seepage;earth pressure;shear strength",
+      "Transport and environmental engineering|traffic flow;pavement design;wastewater;water treatment;surveying",
+      "Additional subject concepts|slope stability;foundation engineering;hydrology;water resources;railway engineering;highway engineering;environmental impact;truss analysis"
+    ],
+    "commerce": [
+      "Accounting|financial statements;cost accounting;standard costing;budgetary control;accounting standards",
+      "Finance|capital budgeting;working capital;capital structure;dividend policy;portfolio",
+      "Auditing and taxation|audit evidence;income tax;tax planning;internal control",
+      "Organisation theory|organizational structure;bureaucracy;contingency theory;organizational behaviour",
+      "Human resources|performance appraisal;motivation;recruitment;training",
+      "Industrial relations|collective bargaining;trade unions;industrial disputes;labour welfare",
+      "Additional subject concepts|financial accounting;management accounting;cash flow;ratio analysis;corporate governance;human capital;industrial relations"
+    ],
+    "elec-engg": [
+      "Circuit theory|network theorem;transient response;two port;Kirchhoff;Laplace transform",
+      "Electromagnetic theory|Maxwell equations;waveguide;transmission line;electromagnetic wave",
+      "Electronics|operational amplifier;transistor;digital logic;semiconductor;logic gates",
+      "Electrical machines|induction motor;synchronous machine;transformer;DC machine",
+      "Power systems|load flow;fault analysis;power factor;economic dispatch;power system stability",
+      "Control and communications|root locus;Nyquist;Bode plot;modulation;sampling theorem;power electronics",
+      "Additional subject concepts|digital electronics;signal processing;Fourier transform;state space;rectifier;inverter;relay protection;electrical measurements"
+    ],
+    "geology": [
+      "Physical geology|weathering;geomorphology;plate tectonics;earthquake",
+      "Structural geology|folds;faults;stress and strain;unconformity",
+      "Palaeontology and stratigraphy|fossils;ammonites;stratigraphic correlation;Gondwana",
+      "Mineralogy|crystal structure;optical mineralogy;silicates;phase diagram",
+      "Petrology|igneous rocks;metamorphic facies;sedimentary rocks;magmatic differentiation",
+      "Economic and applied geology|ore deposits;groundwater;mineral exploration;engineering geology",
+      "Additional subject concepts|remote sensing;geochemistry;isotope dating;sedimentology;crystallography;tectonics;mineral deposits;Indian stratigraphy"
+    ],
+    "management": [
+      "Management foundations|leadership;motivation;organizational structure;decision making",
+      "Human resource management|recruitment;performance appraisal;training;industrial relations",
+      "Marketing|market segmentation;consumer behaviour;brand equity;marketing mix",
+      "Finance|capital budgeting;cost of capital;working capital;financial leverage",
+      "Operations and quantitative methods|linear programming;inventory control;quality management;queuing theory",
+      "Strategy and information systems|competitive advantage;strategic management;information systems;international business",
+      "Additional subject concepts|business ethics;strategic planning;consumer behavior;market research;project management;decision theory;organizational culture"
+    ],
+    "mech-engg": [
+      "Mechanics and materials|stress and strain;Mohr circle;fatigue;bending stress",
+      "Theory of machines|gear train;flywheel;vibration;governor;kinematics",
+      "Manufacturing|machining;casting;welding;metal forming;CNC",
+      "Thermodynamics|entropy;Rankine cycle;Carnot cycle;exergy;refrigeration",
+      "Fluid mechanics and heat transfer|boundary layer;heat exchanger;convection;compressible flow",
+      "Power and industrial engineering|gas turbine;internal combustion engine;inventory control;operations research",
+      "Additional subject concepts|machine design;tribology;compressor;steam turbine;heat conduction;fluid machinery;production planning;metrology"
+    ],
+    "physics": [
+      "Mechanics|Lagrangian;Hamiltonian;central force;rigid body;special relativity",
+      "Waves and optics|interference;diffraction;polarization;laser;Michelson interferometer",
+      "Electricity and magnetism|Maxwell equations;electrostatic potential;magnetic field;waveguide",
+      "Quantum mechanics|Schrodinger equation;wave function;perturbation theory;angular momentum",
+      "Atomic and nuclear physics|Zeeman effect;nuclear decay;scattering;particle physics",
+      "Thermal and solid state physics|partition function;Bose Einstein;Fermi Dirac;crystal lattice;semiconductor",
+      "Additional subject concepts|electrodynamics;statistical mechanics;quantum statistics;atomic spectra;nuclear reactions;semiconductor devices;Lorentz transformation;wave optics"
+    ],
+    "psychology": [
+      "Foundations and methods|experimental design;correlation;psychological testing;research methods",
+      "Cognition|perception;attention;memory;learning;problem solving",
+      "Individual differences|intelligence;personality;motivation;emotion",
+      "Development and social psychology|attachment;social influence;attitudes;group dynamics",
+      "Applied psychology|organizational psychology;counselling;mental health;psychotherapy",
+      "Community and social issues|community psychology;gender discrimination;environmental psychology;rehabilitation",
+      "Additional subject concepts|psychometrics;classical conditioning;operant conditioning;developmental psychology;social cognition;stress management;attitude change;personality assessment"
+    ],
+    "statistics": [
+      "Probability|conditional probability;random variable;characteristic function;probability distribution",
+      "Statistical inference|maximum likelihood;confidence interval;hypothesis testing;Bayesian estimation",
+      "Linear models and sampling|regression;analysis of variance;stratified sampling;design of experiments",
+      "Industrial statistics|control chart;acceptance sampling;reliability;quality control",
+      "Operations research|linear programming;queueing;inventory model;decision theory",
+      "Applied statistics|time series;index numbers;demography;life table;official statistics",
+      "Additional subject concepts|estimation theory;sampling distribution;nonparametric tests;multivariate analysis;stochastic process;Markov chain;randomized block design;factorial design"
+    ],
+    "zoology": [
+      "Animal diversity|protozoa;annelids;arthropods;chordates;molluscs",
+      "Ecology and ethology|population ecology;animal behaviour;ecosystem;conservation",
+      "Cell and molecular biology|cell membrane;DNA replication;transcription;gene expression",
+      "Genetics and evolution|linkage;natural selection;population genetics;speciation",
+      "Animal physiology and biochemistry|neurotransmitter;muscle contraction;enzyme kinetics;osmoregulation",
+      "Development and applied zoology|embryogenesis;organogenesis;parasitology;aquaculture;immunology",
+      "Additional subject concepts|comparative anatomy;animal taxonomy;invertebrates;vertebrates;immunology;endocrinology;population dynamics;developmental biology;biostatistics"
+    ]
+  },
+  "general": {
+    "gs1": [
+      "Social structure|caste discrimination;social mobility;women empowerment;patriarchy;urbanization;regionalism;communalism;population growth",
+      "History and culture|temple architecture;Bhakti movement;Sufi movement;colonial economy;national movement;tribal uprising;industrial revolution;world war",
+      "Physical and human geography|monsoon;urban flooding;plate tectonics;ocean currents;resource distribution;migration;glacial retreat",
+      "Society and heritage|Indian society;social empowerment;population dynamics;Indian art;freedom struggle;industrialization;physical geography"
+    ],
+    "gs2": [
+      "Constitution and institutions|judicial review;federalism;separation of powers;electoral reforms;institutional independence;parliamentary accountability;anti defection;constitutional morality",
+      "Governance and welfare|social audit;right to information;citizen charter;self help groups;financial inclusion;public service delivery;health inequality;education access;poverty alleviation",
+      "International relations|strategic autonomy;regional cooperation;multilateralism;maritime security;diaspora;trade diplomacy;neighbourhood policy",
+      "Institutional and social dimensions|Election Commission;judicial independence;local government;cooperative federalism;pressure groups;civil society;public health;social justice;women empowerment;child rights"
+    ],
+    "gs3": [
+      "Economy and agriculture|inclusive growth;employment generation;food security;minimum support price;crop diversification;supply chain;fiscal deficit;monetary policy;financial inclusion;land reforms",
+      "Environment and technology|climate adaptation;carbon markets;biodiversity conservation;renewable energy;water conservation;disaster resilience;artificial intelligence;space technology;biotechnology",
+      "Security|cyber security;money laundering;border management;terror financing;insurgency;organized crime",
+      "Development and resilience|economic growth;banking sector;inflation;agricultural productivity;irrigation;environmental pollution;climate change;disaster management;national security"
+    ],
+    "gs4": [
+      "Ethics and administration|integrity;impartiality;objectivity;empathy;accountability;conflict of interest;ethical dilemma;probity;whistleblowing;emotional intelligence;public service values",
+      "Applied ethics|ethical conduct;moral values;attitude;aptitude;public administration;ethical governance;case study"
+    ],
+    "essay": [
+      "Essay themes|social justice;human development;democracy;technology and society;education;environmental sustainability;gender equality;freedom;ethics;globalization"
+    ],
+    "csat": [
+      "Quantitative aptitude|percentage;ratio and proportion;profit and loss;simple interest;compound interest;time and work;speed and distance;average;number system;divisibility;remainder;probability;permutation;combination;geometry;mensuration;least common multiple;highest common factor",
+      "Reasoning|blood relation;direction sense;coding decoding;number series;logical sequence;syllogism;seating arrangement;calendar;clock;data sufficiency",
+      "Comprehension|main idea;inference;assumption;central message;conclusion;implication",
+      "Data interpretation|bar graph;pie chart;data table;line graph",
+      "Arithmetic and reasoning patterns|LCM;HCF;GCD;percentages;ratios;ages;number of ways;work together;train speed;relative speed;statement and conclusion;arrangements;remainders;digits;divisible;reading comprehension;logical reasoning;quantitative ability;time and distance"
+    ],
+    "capf": [
+      "Security and general ability|internal security;border security;disaster management;human rights;police reforms;cyber security;peacekeeping",
+      "Science and aptitude|electric circuit;chemical reaction;human physiology;percentage;ratio and proportion;probability;number series;logical reasoning"
+    ]
+  }
+}

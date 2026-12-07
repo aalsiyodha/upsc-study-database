@@ -42,10 +42,16 @@ flowchart TD
 | :--- | :--- |
 | Civil Services Prelims | General Studies and CSAT |
 | Civil Services Mains | General Studies I–IV and Essay |
-| Optional subjects | Non-literature optional papers |
+| Optional subjects | Non-literature and 22 literature optional subjects (candidate coverage) |
 | CAPF | Paper I, separate review dataset |
 
-Coverage evolves with each build. Literature optionals and language papers are outside the current scope. Consult the generated inventory for exact coverage.
+Coverage evolves with each build. Kashmiri literature and compulsory language papers are outside the current scope; literature coverage is incomplete. Consult the generated inventory for exact coverage.
+
+## Version 0.0.5 — consolidated candidate
+
+The validated baseline includes 35,756 question records, 7,605 taxonomy concepts and 38,526 candidate associations. [RC1 build](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47811975637) · [Six-file package](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47812290717) · [Validation](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47812761439) · [RC2 review overlays](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47816901621). RC2 contains 650 proposed co-occurrence relationships and 674 structurally checked but unreviewed Hindi variants; neither is silently promoted into the canonical package. Further Hindi acquisition is deferred. These are candidate artifacts, not redistribution clearance; Actions artifacts expire.
+
+New integrations can use the six-file `c002-consumer-candidate` package: `questions.jsonl`, `taxonomy.json`, `question-mappings.jsonl`, `knowledge-graph.jsonl`, `papers.json`, `manifest.json`. Legacy consumers retain the original `study-lab-candidate` artifact. See [consumer contract](docs/C003-C004.md). Independent semantic accuracy and application runtime compatibility remain unverified.
 
 ## Quick start
 

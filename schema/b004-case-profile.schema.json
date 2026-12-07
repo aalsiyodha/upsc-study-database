@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "CFDocument",
+    "CFItems",
+    "CFAssociations"
+  ],
+  "properties": {
+    "CFDocument": {
+      "type": "object",
+      "required": [
+        "identifier",
+        "uri",
+        "title"
+      ],
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "CFItems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "identifier",
+          "uri",
+          "fullStatement",
+          "CFDocumentURI"
+        ],
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uri": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fullStatement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "CFDocumentURI": {
+            "type": "object",
+            "required": [
+              "identifier",
+              "uri"
+            ],
+            "properties": {
+              "identifier": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uri": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "CFAssociations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "identifier",
+          "associationType",
+          "originNodeURI",
+          "destinationNodeURI"
+        ],
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "minLength": 1
+          },
+          "associationType": {
+            "const": "isChildOf"
+          },
+          "originNodeURI": {
+            "type": "object",
+            "required": [
+              "identifier",
+              "uri"
+            ],
+            "properties": {
+              "identifier": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uri": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "destinationNodeURI": {
+            "type": "object",
+            "required": [
+              "identifier",
+              "uri"
+            ],
+            "properties": {
+              "identifier": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uri": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

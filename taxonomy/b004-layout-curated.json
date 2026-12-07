@@ -1,0 +1,41 @@
+{
+  "cse-bd5f75b5c1440bd5ff9846ee": {
+    "source_text": "Consider the following pairs:\\nParty               Its Leader\\n1. Bharatiya Jana Sangh   Dr. Shyama Prasad Mukherjee\\n2. Socialist Party         C. Rajagopalachari\\n3. Congress for Democracy  Jagjivan Ram\\n4. Swatantra Party         Acharya Narendra Dev\\nHow many of the above are correctly matched?",
+    "evidence_note": "Manually inspected original repository transcription: separate header and four numbered lines with repeated-space column separation; no official layout verification.",
+    "content_blocks": [
+      {
+        "type": "text",
+        "text": "Consider the following pairs:"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Party",
+          "Its Leader"
+        ],
+        "rows": [
+          [
+            "1. Bharatiya Jana Sangh",
+            "Dr. Shyama Prasad Mukherjee"
+          ],
+          [
+            "2. Socialist Party",
+            "C. Rajagopalachari"
+          ],
+          [
+            "3. Congress for Democracy",
+            "Jagjivan Ram"
+          ],
+          [
+            "4. Swatantra Party",
+            "Acharya Narendra Dev"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "text": "How many of the above are correctly matched?"
+      }
+    ]
+  }
+}

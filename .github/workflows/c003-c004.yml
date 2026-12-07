@@ -1,0 +1,62 @@
+name: C003 validation and C004 readiness
+on:
+  push:
+    branches: [v0.0.5-consolidation]
+    paths: ['.github/workflows/c003-c004.yml', 'scripts/c003_c004_validate.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 140
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile scripts/c003_c004_validate.py
+      - name: Gate on exact C002 run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 130); do
+            state=$(gh run view 47812290717 --repo "$GITHUB_REPOSITORY" --json status,conclusion,headSha)
+            echo "$state"
+            test "$(jq -r .headSha <<<"$state")" = "c79bfdcd3d2ab1b03a3361965f1f53ebaab4087c"
+            if [ "$(jq -r .status <<<"$state")" = completed ]; then
+              test "$(jq -r .conclusion <<<"$state")" = success
+              exit 0
+            fi
+            sleep 60
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: study-lab-candidate
+          run-id: 47811975637
+          github-token: ${{ github.token }}
+          path: release
+      - uses: actions/download-artifact@v4
+        with:
+          name: c002-consumer-candidate
+          run-id: 47812290717
+          github-token: ${{ github.token }}
+          path: consumer
+      - name: C003 structural and lossless validation
+        run: python3 scripts/c003_c004_validate.py --stage c003
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c003-validation
+          path: consolidation-report/
+      - uses: actions/download-artifact@v4
+        with:
+          name: study-lab-candidate
+          run-id: 47637506402
+          github-token: ${{ github.token }}
+          path: baseline
+      - name: C004 baseline regression and release readiness
+        run: python3 scripts/c003_c004_validate.py --stage c004
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c004-readiness
+          path: consolidation-report/
