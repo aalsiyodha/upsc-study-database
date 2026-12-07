@@ -1,4 +1,6 @@
-# Data dictionary
+# Data dictionary — v0.0.5
+
+New consumer package: `questions.jsonl` adds `hierarchy` (paper_id, parent_question_id, context_ids where available); `taxonomy.json` has nodes and redirects; `question-mappings.jsonl` has question_id, concept_id, candidate status and methods; `knowledge-graph.jsonl` has source, target, type and status; `papers.json` contains papers, parents and contexts; `manifest.json` has revision and payload hashes. Full evidence stays in legacy resources. RC2 Hindi and co-occurrence review files are separate. See [integration](INTEGRATION.md).
 
 Each question is a JSON object. Consult schema/question.schema.json for the core contract. Unknown optional fields should be tolerated by consumers.
 
