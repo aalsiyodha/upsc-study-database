@@ -145,3 +145,9 @@ Approved basic educational datasets and integration resources remain publicly ac
 
 ## ConceptMap™ access
 The designated basic mapping scripts are publicly reusable under the community licence; see [engine reuse](ENGINE.md#public-engine-reuse). For private ConceptMap™ Advanced access or separate licensing enquiries, [contact the maintainer](mailto:conceptmapengine@gmail.com?subject=ConceptMap%20Advanced%20access%20enquiry). Email: [conceptmapengine@gmail.com](mailto:conceptmapengine@gmail.com). Do not post confidential details in public issues.
+
+## Contact and public contributions
+
+For questions about UPSC Study Database, structured datasets, basic ConceptMap™ or ConceptMap™ Advanced, integration, licensing or partnerships, email conceptmapengine@gmail.com.
+
+Report public data issues or propose improvements through [GitHub Issues](https://github.com/aalsiyodha/upsc-study-database/issues). Submit corrections, documentation, schema or basic mapping improvements through a fork and [pull request](https://github.com/aalsiyodha/upsc-study-database/pulls), following [CONTRIBUTING.md](CONTRIBUTING.md). All contributions are subject to maintainer review, validation, source rights and the publication policy. Do not submit secrets, restricted source material or private advanced resources.
