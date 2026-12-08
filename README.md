@@ -125,7 +125,7 @@ Free, non-commercial independent applications may use the project's original con
 
 See the [Community and Institutional Use License](LICENSE.md) for full terms, scope and existing rights. Third-party material retains its own terms; CAPF review records are not cleared for redistribution.
 
-Contact: [GitHub Issues](https://github.com/aalsiyodha/upsc-study-database/issues) (do not post confidential details). A dedicated email will be added later.
+Contact: [conceptmapengine@gmail.com](mailto:conceptmapengine@gmail.com) for licensing and partnerships; [GitHub Issues](https://github.com/aalsiyodha/upsc-study-database/issues) for public data issues.
 
 ---
 
@@ -144,4 +144,4 @@ Stable releases also support optional, checksummed identifier, correction, relat
 Approved basic educational datasets and integration resources remain publicly accessible without registration. Future proprietary ConceptMap™ development and advanced outputs are reserved unless expressly approved and separately licensed. See [publication policy](PUBLICATION_POLICY.md) and [licence](LICENSE.md). Prior valid grants and upstream rights remain unaffected.
 
 ## ConceptMap™ access
-The designated basic mapping scripts are publicly reusable under the community licence; see [engine reuse](ENGINE.md#public-engine-reuse). For private ConceptMap™ Advanced access or separate licensing enquiries, [contact the maintainer](https://github.com/aalsiyodha/upsc-study-database/issues/new?title=ConceptMap%20Advanced%20access%20enquiry). Do not post confidential details in public issues. A dedicated email will be added once confirmed.
+The designated basic mapping scripts are publicly reusable under the community licence; see [engine reuse](ENGINE.md#public-engine-reuse). For private ConceptMap™ Advanced access or separate licensing enquiries, [contact the maintainer](mailto:conceptmapengine@gmail.com?subject=ConceptMap%20Advanced%20access%20enquiry). Email: [conceptmapengine@gmail.com](mailto:conceptmapengine@gmail.com). Do not post confidential details in public issues.
