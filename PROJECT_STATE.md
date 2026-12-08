@@ -56,3 +56,6 @@ C001–C004 passed (runs 47811975637, 47812290717, 47812761439); 35,756 question
 Mandatory release policy introduced; approved stable GitHub Releases replace temporary artifacts as the production distribution channel once publication gates are satisfied. No existing stable release was found. Source rights review remains required. See RELEASE_POLICY.md.
 
 2026-12-08: Owner-authorized release notification for Study Lab added after stable publication. Credential setup and real delivery remain unverified; weekly consumer fallback independent. No publication or dataset changes.
+
+## 2026-12-08 — ownership and publication policy
+Public basic dataset remains accessible; future proprietary engine development is reserved and must be private. Policy recorded; private repository migration and public exposure audit remain pending. Existing grants unaffected.

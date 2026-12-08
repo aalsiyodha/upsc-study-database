@@ -20,3 +20,5 @@ Verify manifest hashes; preserve IDs and historical scoring snapshots. Candidate
 - [Stable releases](https://github.com/aalsiyodha/upsc-study-database/releases): use only approved versions; verify checksums and schema, preserve IDs, never auto-ingest experimental artifacts. No stable release is assumed until published.
 
 Optional assets are discoverable in manifest.optional_resources: identifiers.json, corrections.json, relationship-types.json and question-relationships.json. Validate hashes and revision, ignore unsupported optional resources; see INTEGRATION.md.
+
+Future proprietary engine resources are reserved; use only approved public outputs under their applicable terms. See [publication policy](PUBLICATION_POLICY.md). Prior grants remain valid.

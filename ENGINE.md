@@ -15,3 +15,6 @@ Coverage is not accuracy. The small authored challenge (30 positives, two negati
 ConceptMap™ is application-independent; personal learning, private pedagogy, adaptive recommendations and commercial entitlements belong in downstream products. See [integration](INTEGRATION.md), [taxonomy](TAXONOMY.md) and [license](LICENSE.md).
 
 ConceptMap™ is the project’s descriptive engine branding; the ™ symbol does not indicate registered trademark status.
+
+## Future development and publication
+ConceptMap™ branding remains versionless. Future proprietary implementation and advanced resources are reserved and must be developed privately unless expressly approved for public distribution. Existing public code remains accessible; separation is pending. See PUBLICATION_POLICY.md.

@@ -18,3 +18,6 @@ The core six-file interface and manifest.resources remain unchanged. Discover ad
 
 ## Downstream release notification
 After approved stable publication succeeds, the release workflow sends a `study-database-stable-release` repository_dispatch event to Study Lab. This is an optional notification, not a dependency of the release contract. Configure `STUDY_LAB_DISPATCH_TOKEN` in this repository's Actions secrets with a fine-grained token restricted to the Study Lab repository and Contents: write. Never commit credentials. Missing or failed notification logs a warning without invalidating a published release; Study Lab independently checks the stable Releases API weekly (Sunday) and on manual dispatch. No notifications for candidates, drafts or validation-only runs. Other consumers may continue independent polling or configure their own notifications.
+
+## Public output approval
+PUBLICATION_POLICY.md governs future intellectual property. Publish only explicitly approved public outputs and their designated licence. A stable release approval must cover the precise assets, including optional resources; never add reserved engine source, advanced overlays or private diagnostics to a public build or release. Private engine separation is pending; no new proprietary development on public branches.

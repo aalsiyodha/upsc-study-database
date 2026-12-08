@@ -12,3 +12,6 @@ For any contributor or AI assistant working in this repository:
 Read [RELEASE_POLICY.md](RELEASE_POLICY.md) before changing or distributing any dataset. Every production update must follow the stable release workflow, update the changelog and compatibility metadata, preserve IDs and check the previous release. Never substitute Actions artifacts for stable releases. Keep ConceptMap™ branding versionless.
 
 Preserve the optional stable-release resource contract in INTEGRATION.md. Validate identifier continuity, predecessor corrections, provenance, typed relationships and same-revision retrieval index before publishing. Do not put optional assets into manifest.resources.
+
+## Mandatory intellectual property boundary
+Read PUBLICATION_POLICY.md before any development or publication. Keep new proprietary ConceptMap™ work in a separate private repository; never use a public research branch as private storage. Obtain explicit maintainer approval for the exact output and licence before public publication, including artifacts and logs. Until private separation is verified, do not push new reserved work here. Existing public data and prior valid grants remain unaffected.

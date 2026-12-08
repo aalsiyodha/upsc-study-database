@@ -30,3 +30,5 @@ The core six-file interface and manifest.resources remain unchanged. Discover ad
 - corrections.json: predecessor revision and changed question IDs/fields, additions, removals and concept redirects. Old values remain in the previous immutable release. Initial release has no predecessor.
 - relationship-types.json: meanings and direction of recognized relationship types; unknown observed types are explicitly listed and must not be inferred. Candidate relationships are not verified equivalence or prerequisites.
 - question-relationships.json: optional candidate Prelims GS retrieval index, revision- and corpus-hash-bound to the six-file package; retains scores, canonical shared concepts and model provenance. No CAPF, no claim of all-paper coverage. Scores are uncalibrated. Existing mapping methods remain available in question-mappings.jsonl.
+
+Follow PUBLICATION_POLICY.md: future proprietary engine development must occur in a separate private repository. Public dataset use does not confer additional engine rights. Publish only expressly approved outputs; prior valid grants and source rights remain unaffected.

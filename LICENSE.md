@@ -20,3 +20,6 @@ This is a custom community-use license, not a Creative Commons or OSI-approved o
 
 ## Contact
 For separate licensing agreements, contact the maintainer via https://github.com/aalsiyodha/upsc-study-database/issues. Please do not post confidential details publicly. A dedicated email address will be added later.
+
+## Prospective scope of grants (8 December 2026)
+For new material, the community and institutional grant applies only to approved public dataset resources, schemas and documentation explicitly designated for distribution under this licence. Future proprietary ConceptMap™ implementation, advanced mappings, advanced graphs and internal experimental resources are reserved unless separately and expressly licensed by the maintainer, to the extent the project owns those rights. Public availability alone does not grant additional rights beyond applicable platform terms, law, upstream licences or existing grants. Earlier valid grants are unaffected. See [PUBLICATION_POLICY.md](PUBLICATION_POLICY.md).

@@ -46,3 +46,6 @@ B004 formatting and CI recovery: run 47678119968 integrated 35,756 CSE items, 1,
 Versioned GitHub Releases are separate from experimental Actions artifacts. The existing synchronized six-file package is retained, with additive manifest compatibility metadata and a separate changelog. Stable release activation requires validation, explicit approval and rights clearance; see RELEASE_POLICY.md.
 
 Stable release notifications are optional downstream wake-up signals; the distribution contract remains application-independent. See RELEASE_POLICY.md.
+
+## Prospective public/private boundary
+Maintain this public repository for approved datasets and integration. Future proprietary engine development belongs in a separate private repository; export only approved resources via an allowlisted interface. Migration is pending. See PUBLICATION_POLICY.md.
