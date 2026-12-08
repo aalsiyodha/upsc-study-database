@@ -17,6 +17,8 @@ def enrich(data, questions, links, redirects):
         return False
     groups=collections.defaultdict(set)
     families=collections.defaultdict(set)
+    by_question=collections.defaultdict(set)
+    stem_by_question={}
     for l in links:
         q,c=l['question_id'],canon(l['concept_id'])
         if q not in questions or c not in nodes:raise ValueError('dangling mapping')
@@ -27,19 +29,21 @@ def enrich(data, questions, links, redirects):
         if not stem:continue
         groups[stem].add(c)
         families[stem].add(q)
+        by_question[q].add(c)
+        stem_by_question[q]=stem
     freq=collections.Counter()
-    pairs=collections.defaultdict(list)
+    pairs=collections.defaultdict(lambda:collections.defaultdict(set))
     for stem,cs in sorted(groups.items()):
         freq.update(cs)
-        # Avoid noisy, broad multi-label families driving quadratic expansion.
+    for q,cs in sorted(by_question.items()):
         if len(cs)>12:continue
         for a,b in itertools.combinations(sorted(cs),2):
-            if not ancestor(a,b) and not ancestor(b,a):pairs[a,b].append(stem)
+            if not ancestor(a,b) and not ancestor(b,a):pairs[a,b][stem_by_question[q]].add(q)
     existing={(canon(e['source']),canon(e['target']),e['type']) for e in data.get('edges',[])}
     proposed=[]
     for (a,b),stems in sorted(pairs.items()):
         if len(stems)<3:continue
-        ids=sorted({q for s in stems for q in families[s]})
+        ids=sorted({q for ids in stems.values() for q in ids})
         years=sorted({questions[q]['year'] for q in ids})
         strength=len(stems)/math.sqrt(freq[a]*freq[b])
         if len(years)<2 or strength<.15:continue
