@@ -1,0 +1,27 @@
+name: Apply structural question repairs
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix/question-structural-repair]
+    paths: ['.github/workflows/question-repair.yml','scripts/apply_structural_repairs.py','scripts/test_apply_structural_repairs.py']
+permissions:
+  contents: read
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  repair-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s scripts -p 'test_apply_structural_repairs.py'
+      - run: |
+          mkdir -p release r2
+          gh release download v1.0.1 --dir release --pattern 'manifest.json' --pattern 'questions.jsonl'
+          gh run download 48045404690 --name r2-final-report --dir r2
+          python3 scripts/apply_structural_repairs.py
+          cat repair-output/report.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repaired-question-corpus
+          path: repair-output/
