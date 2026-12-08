@@ -66,3 +66,6 @@ See [RENDERING.md](RENDERING.md) for LaTeX, Markdown tables, content blocks and 
 
 ## Current distribution
 Prefer a published stable release from https://github.com/aalsiyodha/upsc-study-database/releases. Until available, use validated candidate run 48021621376. Optional related-question index may be absent when its source checksum cannot be verified; continue with core mappings and graph. Never invent or bypass a checksum.
+
+## Release revision contract (important for v1.0.0 and later)
+The Git tag identifies the release orchestration commit, not necessarily the dataset build commit. Use manifest.dataset_revision as the data identity; verify it against the successful main build identified by manifest.build_run_id via the GitHub Actions API. Require the build head SHA to equal dataset_revision, the build workflow to be build-release.yml, and the build commit to be an ancestor of the resolved release tag commit. Check all core hashes and every supported optional resource's hash, bytes, schema and revision against the manifest. Never substitute the tag SHA for dataset_revision. A related-question index is optional and, if declared, must match the consumer corpus hash. Retain the last validated snapshot on failure.
