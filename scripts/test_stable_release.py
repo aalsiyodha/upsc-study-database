@@ -103,4 +103,15 @@ class TestRelease(unittest.TestCase):
             (p/"corrections.json").write_text("{}")
             with self.assertRaisesRegex(ValueError,"hash mismatch"):
                 validate_extensions(p,m)
+    def test_distinct_release_and_build_revision(self):
+        from stable_release import validate_extensions
+        with tempfile.TemporaryDirectory() as d:
+            p=self.fixture(pathlib.Path(d)/"candidate")
+            prepare(p,None,"v1.0.1","1.0.0",self.revision,"123",self.approval(),
+                    "## v1.0.1\n- Packaging patch\n",False,release_revision="b"*40)
+            m=validate(p,self.revision)[0]
+            self.assertEqual(m["release_revision"],"b"*40)
+            self.assertEqual(m["dataset_revision"],self.revision)
+            validate_extensions(p,m)
+            self.assertTrue(all(v["dataset_revision"]==self.revision for v in m["optional_resources"].values()))
 if __name__=="__main__":unittest.main()
