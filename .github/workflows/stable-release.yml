@@ -123,3 +123,18 @@ jobs:
           # Draft is never discoverable as a stable release; only publish after all assets upload.
           gh release create "$TAG" --target "$REV" --draft --title "Dataset $TAG" --notes-file candidate/CHANGELOG.md candidate/questions.jsonl candidate/taxonomy.json candidate/question-mappings.jsonl candidate/knowledge-graph.jsonl candidate/papers.json candidate/manifest.json candidate/CHANGELOG.md candidate/identifiers.json candidate/corrections.json candidate/relationship-types.json candidate/question-relationships.json
           gh release edit "$TAG" --draft=false --latest
+
+      - name: Notify Study Lab after stable publication
+        if: inputs.publish == true
+        env:
+          DISPATCH_TOKEN: ${{ secrets.STUDY_LAB_DISPATCH_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$DISPATCH_TOKEN" ]]; then
+            echo "::warning::Study Lab notification credential not configured; weekly fallback remains active."
+            exit 0
+          fi
+          if ! GH_TOKEN="$DISPATCH_TOKEN" gh api --method POST repos/aalsiyodha/upsc-study-lab/dispatches -f event_type=study-database-stable-release; then
+            echo "::warning::Stable release published, but Study Lab notification failed; weekly fallback remains active."
+          fi

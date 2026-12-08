@@ -51,3 +51,5 @@ B004 formatting and CI recovery: run 47678119968 integrated 35,756 CSE items, 1,
 
 ## Production release requirement (P0)
 Validate the stable-release workflow, complete source-specific rights review, document the initial changelog and publish the first approved main-build dataset. Subsequent production changes must follow RELEASE_POLICY.md. Do not treat Actions candidates as stable.
+
+Configure the scoped Study Lab notification secret and verify delivery on the first approved stable release; notification failure does not block publication.

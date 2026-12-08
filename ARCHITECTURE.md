@@ -44,3 +44,5 @@ B004 formatting and CI recovery: run 47678119968 integrated 35,756 CSE items, 1,
 
 ## Production distribution layer
 Versioned GitHub Releases are separate from experimental Actions artifacts. The existing synchronized six-file package is retained, with additive manifest compatibility metadata and a separate changelog. Stable release activation requires validation, explicit approval and rights clearance; see RELEASE_POLICY.md.
+
+Stable release notifications are optional downstream wake-up signals; the distribution contract remains application-independent. See RELEASE_POLICY.md.
