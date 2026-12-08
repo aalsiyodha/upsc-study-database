@@ -1,0 +1,12 @@
+{
+  "approved": true,
+  "dataset_revision": "0f49b8ca023eb778b1530882842c4144c6efd43d",
+  "build_run_id": "48084751494",
+  "reviewer": "Repository maintainer (explicit release instruction, 8 December 2026)",
+  "evidence": [
+    "Maintainer explicitly requested v1.0.2 publication of the repaired database and approved the umbrella workflow.",
+    "Prior v1.0.1 release scope retained; only guarded corrections to existing questions and upstream image links. No newly recovered passage or diagram binaries included.",
+    "Independent third-party redistribution clearance was not verified; existing source notices and applicable rights remain in force."
+  ],
+  "scope": "Corrected existing six-file CSE corpus and standard interoperability resources; no restricted CAPF, new source-page images or new literary passages."
+}
