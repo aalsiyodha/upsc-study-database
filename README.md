@@ -57,7 +57,7 @@ ConceptMap™ is the existing offline syllabus mapping and cross-reference pipel
 
 ## Dataset downloads
 
-Use [GitHub Releases](https://github.com/aalsiyodha/upsc-study-database/releases) for published stable packages. The current validated candidate is [build 48021621376](https://github.com/aalsiyodha/upsc-study-database/actions/runs/48021621376); download `c002-consumer-candidate` if a stable release is not yet available. Candidate artifacts expire.
+Download the [latest stable dataset](https://github.com/aalsiyodha/upsc-study-database/releases/latest) from GitHub Releases. Pin an exact stable tag for reproducible integrations. Actions candidates are temporary research artifacts, not production updates.
 
 Verify manifest hashes, pin the revision and follow [INTEGRATION.md](INTEGRATION.md) and [RENDERING.md](RENDERING.md). The six-file contract preserves question IDs, hierarchy, source wording and rendering metadata.
 
@@ -78,7 +78,7 @@ The six-file interface above is preferred for new integrations.
 | `answer-review.jsonl` | Answer discrepancies requiring review |
 | `manifest.json` / `resources.json` | Dataset metadata and integrity hashes |
 
-Snapshot figures above refer only to the pinned validated build; consult generated manifests for subsequent revisions.
+Consult the selected stable release manifest for exact coverage.
 
 ## A reusable vocabulary
 
@@ -109,7 +109,7 @@ This is an illustrative downstream extension, not a record from the corpus. Priv
 
 ## Quality and provenance
 
-The dataset is an integration candidate. Automated classifications and source-reported answers are not necessarily independently verified; known disagreements and uncertainty are retained. Descriptive Mains questions do not have MCQ answer keys.
+Stable distribution does not imply independent verification of every record. Automated classifications and source-reported answers are not necessarily independently verified; known disagreements and uncertainty are retained. Descriptive Mains questions do not have MCQ answer keys.
 
 ## Licensing and permissions
 
@@ -127,7 +127,7 @@ The dataset is an integration candidate. Automated classifications and source-re
 </div>
 
 ## Stable dataset distribution
-[GitHub Releases](https://github.com/aalsiyodha/upsc-study-database/releases) is the intended permanent distribution channel for approved stable datasets. Experimental builds remain in Actions. Each approved release provides synchronized machine-readable resources, revision, schema version, checksums, compatibility information and changelog. See [release policy](RELEASE_POLICY.md). Until the first approved release, the pinned build above remains a candidate only.
+[GitHub Releases](https://github.com/aalsiyodha/upsc-study-database/releases) is the intended permanent distribution channel for approved stable datasets. Experimental builds remain in Actions. Each approved release provides synchronized machine-readable resources, revision, schema version, checksums, compatibility information and changelog. See [release policy](RELEASE_POLICY.md). Every future stable publication uses a permanent canonical build and release contract. See [stable consumer contract](docs/STABLE-RELEASE-CONTRACT.md).
 
 Stable releases also support optional, checksummed identifier, correction, relationship vocabulary and related-question resources without changing the six-file contract. See [integration](INTEGRATION.md).
 

@@ -1,10 +1,11 @@
 # UPSC Study Database — AI integration reference
 Stable distribution: https://github.com/aalsiyodha/upsc-study-database/releases
-Validated fallback: https://github.com/aalsiyodha/upsc-study-database/actions/runs/48021621376
+Latest stable release: https://github.com/aalsiyodha/upsc-study-database/releases/latest
+Permanent consumer contract: docs/STABLE-RELEASE-CONTRACT.md
 Pin exact release and revision; use manifest counts, not historical snapshot statistics. Coverage includes CSE Prelims, Mains and optional subjects with varying historical completeness. CAPF review excluded.
 
 ## Six-file package
-Prefer a published stable release; otherwise download c002-consumer-candidate from the pinned successful run. Verify manifest.resources[name].sha256 and bytes for five payload files. questions.jsonl retains original fields and adds hierarchy; taxonomy.json includes nodes and redirects; question-mappings.jsonl contains question_id, concept_id, methods and candidate status; knowledge-graph.jsonl contains source,target,type,status; papers.json contains papers, parents and contexts; manifest.json has version, dataset_revision, source_revision and counts. JSONL = one JSON object per line. Resolve redirects, index IDs, validate references, avoid full client downloads, pin revisions and retain historical attempts.
+Use a published stable release; retain the last validated snapshot if unavailable. Never auto-ingest a candidate. Verify manifest.resources[name].sha256 and bytes for five payload files. questions.jsonl retains original fields and adds hierarchy; taxonomy.json includes nodes and redirects; question-mappings.jsonl contains question_id, concept_id, methods and candidate status; knowledge-graph.jsonl contains source,target,type,status; papers.json contains papers, parents and contexts; manifest.json has version, dataset_revision, source_revision and counts. JSONL = one JSON object per line. Resolve redirects, index IDs, validate references, avoid full client downloads, pin revisions and retain historical attempts.
 Legacy study-lab-candidate includes practice/scoring subsets, full evidence and diagnostics. Never mix revisions without checking identity and content.
 
 ## ConceptMap™
@@ -18,7 +19,7 @@ Use scoring_eligible conservatively, preserve answer status, options, source and
 README.md, ENGINE.md, INTEGRATION.md, DATA_DICTIONARY.md, TAXONOMY.md, schema/question.schema.json, docs/C003-C004.md, docs/RC1-FREEZE.md, THIRD_PARTY_NOTICES.md, LICENSE.md.
 
 ## Permanent release infrastructure
-Follow RELEASE_POLICY.md. Discover stable versions using GitHub Releases latest API, pin exact tag and revision, validate six-file package hashes, schema and compatibility, resolve redirects and atomically activate with rollback. Never silently overwrite a published release or promote an experimental artifact. ConceptMap™ branding is versionless. A stable distribution does not certify semantic accuracy or official answers.
+Follow RELEASE_POLICY.md and docs/STABLE-RELEASE-CONTRACT.md. Discover stable versions using GitHub Releases latest API, pin exact tag and revision, validate six-file package hashes, schema and compatibility, resolve redirects and atomically activate with rollback. Never silently overwrite a published release or promote an experimental artifact. ConceptMap™ branding is versionless. A stable distribution does not certify semantic accuracy or official answers.
 
 ## Optional stable-release resources (schema 1)
 The core six-file interface and manifest.resources remain unchanged. Discover additive assets in manifest.optional_resources (each contains SHA-256, bytes, dataset_revision and schema_version). Verify before use; older consumers may ignore this section.
