@@ -1,0 +1,62 @@
+name: SQR R3 repair and validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiments/sqr-r3]
+    paths: ['.github/workflows/sqr-r3.yml','scripts/sqr_repair.py']
+permissions:
+  contents: read
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p release r2
+          gh release download v1.0.1 --dir release --pattern 'manifest.json' --pattern 'questions.jsonl'
+          gh run download 48045404690 --name r2-final-report --dir r2
+          python3 scripts/sqr_repair.py review
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r3-input
+          path: |
+            release/
+            r2/
+            r3/
+  repair:
+    needs: review
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-input
+      - run: python3 scripts/sqr_repair.py repair
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r3-patches
+          path: r3/
+  validation:
+    needs: repair
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-patches
+          path: r3
+      - run: |
+          python3 -m unittest discover -s scripts -p 'test_sqr_batches.py'
+          python3 -m unittest discover -s scripts -p 'test_b004_content_layout.py'
+          python3 scripts/sqr_repair.py validate
+          cat r3/validation.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r3-repaired-candidate
+          path: r3/
