@@ -74,6 +74,27 @@ def validate(folder, revision=None):
     require(all(m[k] == v for k,v in counts.items()), "manifest count mismatch")
     return m, qs, nodes, redirects, pairs, triples
 
+OPTIONAL_REQUIRED = {"identifiers.json", "corrections.json", "relationship-types.json"}
+OPTIONAL_ALLOWED = OPTIONAL_REQUIRED | {"question-relationships.json"}
+
+def validate_extensions(folder, manifest):
+    specs = manifest.get("optional_resources")
+    require(isinstance(specs, dict) and OPTIONAL_REQUIRED <= specs.keys() <= OPTIONAL_ALLOWED,
+            "invalid optional resource inventory")
+    require({n for n in OPTIONAL_ALLOWED if (folder/n).is_file()} == set(specs),
+            "optional asset inventory mismatch")
+    for name, info in specs.items():
+        raw = (folder/name).read_bytes()
+        require(info["bytes"] == len(raw) and info["sha256"] == hashlib.sha256(raw).hexdigest(),
+                "optional resource hash mismatch: " + name)
+        payload = json.loads(raw)
+        require(info.get("schema_version") == payload.get("schema_version") == 1
+                and info.get("dataset_revision") == payload.get("dataset_revision") == manifest["dataset_revision"],
+                "optional resource revision/schema mismatch: " + name)
+        if name == "question-relationships.json":
+            require(payload.get("corpus_sha256") == manifest["resources"]["questions.jsonl"]["sha256"],
+                    "optional index corpus hash mismatch")
+
 def compare(old, new):
     _, oq, oc, od, om, og = old
     _, nq, nc, nd, nm, ng = new
@@ -156,7 +177,7 @@ def prepare(folder, previous, tag, schema, revision, run_id, rights, changelog, 
     text += "\n".join("- "+k+": "+str(v) for k,v in counts.items())+"\n\n"
     text += "Full change IDs and redirects are in manifest.json. Stable distribution does not imply official or independently verified semantic accuracy.\n"
     (folder/"CHANGELOG.md").write_text(text,encoding="utf-8")
-    validate(folder,revision)
+    validate_extensions(folder, validate(folder,revision)[0])
 
 def main():
     p=argparse.ArgumentParser()
