@@ -18,7 +18,7 @@ on:
       dataset_tag:
         description: New immutable tag (vMAJOR.MINOR.PATCH)
         required: true
-        default: 'v1.0.0'
+        default: 'v1.0.1'
         type: string
       schema_version:
         description: Consumer schema semantic version
@@ -57,7 +57,7 @@ jobs:
       - run: python3 -m unittest discover -s scripts -p 'test_stable_release.py'
 
   prepare:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.before == 'abbbd210bdf27401912ba1e1823f2be26b7b52ce'))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.before == '21943b2a678ce6d7998ed58e7bce99716271c34f'))
     needs: tests
     runs-on: ubuntu-latest
     permissions:
@@ -66,7 +66,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       RUN_ID: ${{ github.event_name == 'push' && '48021621376' || inputs.build_run_id }}
-      TAG: ${{ github.event_name == 'push' && 'v1.0.0' || inputs.dataset_tag }}
+      TAG: ${{ github.event_name == 'push' && 'v1.0.1' || inputs.dataset_tag }}
       SCHEMA: ${{ github.event_name == 'push' && '1.0.0' || inputs.schema_version }}
       RIGHTS: ${{ github.event_name == 'push' && 'rights-reviews/v1.0.0.json' || inputs.rights_review_path }}
       BREAKING: ${{ github.event_name == 'push' && 'false' || inputs.breaking }}
@@ -101,17 +101,15 @@ jobs:
           test -f legacy/question-relationships.json
           test -f legacy/questions.jsonl
           if [[ -n "$OLD" ]]; then
-            gh release download "$OLD" --dir previous --pattern 'questions.jsonl' --pattern 'taxonomy.json' --pattern 'question-mappings.jsonl' --pattern 'knowledge-graph.jsonl' --pattern 'papers.json' --pattern 'manifest.json'
-            if jq -e '.optional_resources["identifiers.json"] != null' previous/manifest.json >/dev/null; then
-              gh release download "$OLD" --dir previous --pattern identifiers.json
-            fi
+            gh release download "$OLD" --dir previous --pattern '*'
+            PYTHONPATH=scripts python3 -c 'from pathlib import Path; from stable_release import validate, validate_extensions; p=Path("previous"); validate_extensions(p,validate(p)[0])'
             jq -e --arg old "$OLD" '("v"+.dataset_version)==$old and .distribution_status=="stable"' previous/manifest.json
           fi
       - name: Validate and prepare synchronized release
         shell: bash
         run: |
           set -euo pipefail
-          args=(--candidate candidate --tag "$TAG" --schema "$SCHEMA" --revision "$REV" --run-id "$RUN_ID" --rights "$RIGHTS")
+          args=(--candidate candidate --tag "$TAG" --schema "$SCHEMA" --revision "$REV" --release-revision "$(git rev-parse HEAD)" --run-id "$RUN_ID" --rights "$RIGHTS")
           # Optional index is never rebound to a different source hash without evidence.
           if python3 -c 'import hashlib,json; from pathlib import Path; assert json.loads(Path("legacy/question-relationships.json").read_text())["corpus_sha256"] == hashlib.sha256(Path("legacy/questions.jsonl").read_bytes()).hexdigest()'; then
             args+=(--related legacy/question-relationships.json --source-questions legacy/questions.jsonl)
@@ -121,6 +119,12 @@ jobs:
           if [[ -n "$OLD" ]]; then args+=(--previous previous); fi
           if [[ "$BREAKING" == true ]]; then args+=(--breaking); fi
           python3 scripts/stable_release.py "${args[@]}"
+          if [[ "$TAG" == v1.0.1 ]]; then
+            test "$OLD" = v1.0.0
+            for name in questions.jsonl taxonomy.json question-mappings.jsonl knowledge-graph.jsonl papers.json; do
+              cmp "candidate/$name" "previous/$name"
+            done
+          fi
           git show "$REV:LICENSE.md" > candidate/LICENSE.md
           git show "$REV:THIRD_PARTY_NOTICES.md" > candidate/THIRD_PARTY_NOTICES.md
       - uses: actions/upload-artifact@v4
@@ -141,7 +145,12 @@ jobs:
           test "$RELEASE_COMMIT" = "$(git ls-remote origin refs/heads/main | cut -f1)"
           printf "\nDataset build revision: %s\nRelease orchestration revision: %s\n" "$REV" "$RELEASE_COMMIT" >> candidate/CHANGELOG.md
           gh release create "$TAG" --target "$RELEASE_COMMIT" --draft --title "Dataset $TAG" --notes-file candidate/CHANGELOG.md candidate/questions.jsonl candidate/taxonomy.json candidate/question-mappings.jsonl candidate/knowledge-graph.jsonl candidate/papers.json candidate/manifest.json candidate/CHANGELOG.md candidate/identifiers.json candidate/corrections.json candidate/relationship-types.json candidate/LICENSE.md candidate/THIRD_PARTY_NOTICES.md "${extra[@]}"
+          gh release view "$TAG" --json isDraft,targetCommitish | jq -e --arg sha "$RELEASE_COMMIT" '.isDraft and .targetCommitish==$sha'
+          gh release download "$TAG" --dir uploaded --pattern '*'
+          diff -qr candidate uploaded
+          PYTHONPATH=scripts python3 -c 'from pathlib import Path; from stable_release import validate, validate_extensions; import os; p=Path("uploaded"); m=validate(p,os.environ["REV"])[0]; assert m["release_revision"]==os.environ["GITHUB_SHA"]; validate_extensions(p,m)'
           gh release edit "$TAG" --draft=false --latest
+          test "$(git ls-remote origin "refs/tags/$TAG" | cut -f1)" = "$RELEASE_COMMIT"
 
       - name: Notify Study Lab after stable publication
         if: env.PUBLISH == 'true'
