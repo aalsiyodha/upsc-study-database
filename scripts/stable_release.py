@@ -77,9 +77,9 @@ def validate(folder, revision=None):
 OPTIONAL_REQUIRED = {"identifiers.json", "corrections.json", "relationship-types.json"}
 OPTIONAL_ALLOWED = OPTIONAL_REQUIRED | {"question-relationships.json", "explanations.jsonl", "eligibility-audit.json"}
 
-def validate_extensions(folder, manifest):
-    specs = manifest.get("optional_resources")
-    require(isinstance(specs, dict) and OPTIONAL_REQUIRED <= specs.keys() <= OPTIONAL_ALLOWED,
+def validate_extensions(folder, manifest, required=OPTIONAL_REQUIRED):
+    specs = manifest.get("optional_resources", {})
+    require(isinstance(specs, dict) and required <= specs.keys() <= OPTIONAL_ALLOWED,
             "invalid optional resource inventory")
     require({n for n in OPTIONAL_ALLOWED if (folder/n).is_file()} == set(specs),
             "optional asset inventory mismatch")
@@ -102,6 +102,21 @@ def validate_extensions(folder, manifest):
         if name == "question-relationships.json":
             require(payload.get("corpus_sha256") == manifest["resources"]["questions.jsonl"]["sha256"],
                     "optional index corpus hash mismatch")
+
+# Internal candidates may contain independently validated explanation/audit assets.
+CANDIDATE_OPTIONAL = {"explanations.jsonl", "eligibility-audit.json"}
+
+def validate_candidate(folder, revision):
+    current = validate(folder, revision)
+    m = current[0]
+    require(m.get("distribution_status") != "stable", "published package cannot be a candidate")
+    specs = m.get("optional_resources", {})
+    require(isinstance(specs, dict) and set(specs) <= CANDIDATE_OPTIONAL, "invalid candidate optional inventory")
+    require({p.name for p in folder.iterdir()} == FILES | set(specs), "candidate asset inventory mismatch")
+    # Reuse the exact stable extension checks with only the required registry
+    # constraint relaxed: canonical publication regenerates registry resources.
+    validate_extensions(folder, m, required=set())
+    return current
 
 def compare(old, new):
     _, oq, oc, od, om, og = old
@@ -128,7 +143,6 @@ def compare(old, new):
     }
 
 def prepare(folder, previous, tag, schema, revision, run_id, rights, changelog, breaking, related=None, source_questions=None, release_revision=None):
-    require({p.name for p in folder.iterdir()} == FILES, "candidate must contain exactly six files")
     require(tag.startswith("v"), "tag must be vMAJOR.MINOR.PATCH")
     dv = version(tag[1:])
     sv = version(schema)
@@ -140,8 +154,9 @@ def prepare(folder, previous, tag, schema, revision, run_id, rights, changelog, 
             "missing revision-specific redistribution clearance")
     release_revision = revision if release_revision is None else release_revision
     require(isinstance(release_revision, str) and re.fullmatch(r"[0-9a-f]{40}", release_revision), "invalid release revision")
-    current = validate(folder, revision)
+    current = validate_candidate(folder, revision)
     m = current[0]
+    supplied = dict(m.get("optional_resources", {}))
     header = "## " + tag
     sections = re.split(r"(?m)^## ", changelog)
     notes = next((s for s in sections[1:] if s.splitlines()[0].strip()==tag), None)
@@ -180,7 +195,17 @@ def prepare(folder, previous, tag, schema, revision, run_id, rights, changelog, 
         source_info = {"sha256":hashlib.sha256(source_questions.read_bytes()).hexdigest()}
     else:
         source_info = None
+    # Do not silently lose the published explanation library. Reuse only if
+    # every GS question has identical text/options/answer and the asset verifies.
+    if old and "explanations.jsonl" in old[0].get("optional_resources", {}) and "explanations.jsonl" not in supplied:
+        validate_extensions(previous, old[0])
+        oq = {i:q for i,q in old[1].items() if q.get("paper")=="prelims-gs1"}
+        nq = {i:q for i,q in current[1].items() if q.get("paper")=="prelims-gs1"}
+        require(oq.keys()==nq.keys() and all(all(oq[i].get(k)==nq[i].get(k) for k in ("text","options","answer")) for i in oq), "updated explanation asset required for changed GS corpus")
+        (folder/"explanations.jsonl").write_bytes((previous/"explanations.jsonl").read_bytes())
+        supplied["explanations.jsonl"] = dict(old[0]["optional_resources"]["explanations.jsonl"], dataset_revision=revision, corpus_sha256=m["resources"]["questions.jsonl"]["sha256"])
     m["optional_resources"] = build_extensions(folder,current,old,previous,load(related) if related is not None else None,source_info)
+    m["optional_resources"].update(supplied)
     (folder/"manifest.json").write_text(json.dumps(m,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
     counts = {k:len(v) if isinstance(v,(list,dict)) else v for k,v in changes.items()}
     text = "# Dataset changelog\n\n## "+notes.rstrip()+"\n\n"

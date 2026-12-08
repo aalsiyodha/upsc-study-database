@@ -114,4 +114,25 @@ class TestRelease(unittest.TestCase):
             self.assertEqual(m["dataset_revision"],self.revision)
             validate_extensions(p,m)
             self.assertTrue(all(v["dataset_revision"]==self.revision for v in m["optional_resources"].values()))
+    def test_candidate_rejects_stable_and_unlisted_assets(self):
+        from stable_release import validate_candidate
+        with tempfile.TemporaryDirectory() as d:
+            p=self.fixture(pathlib.Path(d)/"candidate")
+            validate_candidate(p,self.revision)
+            (p/"unexpected.json").write_text("{}")
+            with self.assertRaises(ValueError):validate_candidate(p,self.revision)
+            (p/"unexpected.json").unlink()
+            self.release(p)
+            with self.assertRaises(ValueError):validate_candidate(p,self.revision)
+    def test_single_publication_contract(self):
+        root=pathlib.Path(__file__).resolve().parents[1]/".github/workflows"
+        for p in root.glob("*.yml"):
+            if p.name!="stable-release.yml":
+                for forbidden in ("gh release create", "gh release edit", "gh release upload", "STUDY_LAB_DISPATCH_TOKEN"):
+                    self.assertNotIn(forbidden,p.read_text(),p.name)
+        publisher=(root/"stable-release.yml").read_text()
+        self.assertIn('.path==".github/workflows/build-release.yml"',publisher)
+        self.assertIn("study-database-stable-release",publisher)
+        self.assertIn("diff -qr candidate uploaded",publisher)
+        self.assertIn("STUDY_LAB_DISPATCH_TOKEN",publisher)
 if __name__=="__main__":unittest.main()

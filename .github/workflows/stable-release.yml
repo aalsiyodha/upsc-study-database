@@ -8,17 +8,17 @@ on:
       - 'scripts/test_stable_release.py'
       - '.github/workflows/stable-release.yml'
       - 'rights-reviews/v1.0.0.json'
+  pull_request:
+    paths: ['.github/workflows/**', 'scripts/stable_release.py', 'scripts/test_stable_release.py']
   workflow_dispatch:
     inputs:
       build_run_id:
         description: Successful standard main build run ID
         required: true
-        default: '48021621376'
         type: string
       dataset_tag:
         description: New immutable tag (vMAJOR.MINOR.PATCH)
         required: true
-        default: 'v1.0.1'
         type: string
       schema_version:
         description: Consumer schema semantic version
@@ -28,7 +28,6 @@ on:
       rights_review_path:
         description: Tracked revision-specific rights review JSON
         required: true
-        default: 'rights-reviews/v1.0.0.json'
         type: string
       breaking:
         description: Explicitly approve documented breaking change
@@ -57,7 +56,7 @@ jobs:
       - run: python3 -m unittest discover -s scripts -p 'test_stable_release.py'
 
   prepare:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.before == '21943b2a678ce6d7998ed58e7bce99716271c34f'))
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     permissions:
@@ -65,12 +64,12 @@ jobs:
       actions: read
     env:
       GH_TOKEN: ${{ github.token }}
-      RUN_ID: ${{ github.event_name == 'push' && '48021621376' || inputs.build_run_id }}
-      TAG: ${{ github.event_name == 'push' && 'v1.0.1' || inputs.dataset_tag }}
-      SCHEMA: ${{ github.event_name == 'push' && '1.0.0' || inputs.schema_version }}
-      RIGHTS: ${{ github.event_name == 'push' && 'rights-reviews/v1.0.0.json' || inputs.rights_review_path }}
-      BREAKING: ${{ github.event_name == 'push' && 'false' || inputs.breaking }}
-      PUBLISH: ${{ github.event_name == 'push' && 'true' || inputs.publish }}
+      RUN_ID: ${{ inputs.build_run_id }}
+      TAG: ${{ inputs.dataset_tag }}
+      SCHEMA: ${{ inputs.schema_version }}
+      RIGHTS: ${{ inputs.rights_review_path }}
+      BREAKING: ${{ inputs.breaking }}
+      PUBLISH: ${{ inputs.publish }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -84,7 +83,7 @@ jobs:
           git ls-files --error-unmatch -- "$RIGHTS"
           [[ "$RIGHTS" == rights-reviews/*.json && "$RIGHTS" != *..* ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > /tmp/source-run.json
-          jq -e '.conclusion=="success" and .head_branch=="main" and .path==".github/workflows/build-release.yml"' /tmp/source-run.json
+          jq -e '.status=="completed" and .conclusion=="success" and .head_branch=="main" and .path==".github/workflows/build-release.yml"' /tmp/source-run.json
           REV=$(jq -r '.head_sha' /tmp/source-run.json)
           git merge-base --is-ancestor "$REV" HEAD
           echo "REV=$REV" >> "$GITHUB_ENV"
@@ -97,9 +96,10 @@ jobs:
           if [[ "$COUNT" != 0 && -z "$OLD" ]]; then echo "Cannot determine previous stable release"; exit 1; fi
           echo "OLD=$OLD" >> "$GITHUB_ENV"
           gh run download "$RUN_ID" --name c002-consumer-candidate --dir candidate
-          gh run download "$RUN_ID" --name study-lab-candidate --dir legacy
-          test -f legacy/question-relationships.json
-          test -f legacy/questions.jsonl
+          PYTHONPATH=scripts python3 -c 'from pathlib import Path; from stable_release import validate_candidate; import os; validate_candidate(Path("candidate"),os.environ["REV"])'
+          if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" --paginate --jq '.artifacts[].name' | grep -Fxq study-lab-candidate; then
+            gh run download "$RUN_ID" --name study-lab-candidate --dir legacy
+          fi
           if [[ -n "$OLD" ]]; then
             gh release download "$OLD" --dir previous --pattern '*'
             PYTHONPATH=scripts python3 -c 'from pathlib import Path; from stable_release import validate, validate_extensions; p=Path("previous"); validate_extensions(p,validate(p)[0])'
@@ -111,7 +111,7 @@ jobs:
           set -euo pipefail
           args=(--candidate candidate --tag "$TAG" --schema "$SCHEMA" --revision "$REV" --release-revision "$(git rev-parse HEAD)" --run-id "$RUN_ID" --rights "$RIGHTS")
           # Optional index is never rebound to a different source hash without evidence.
-          if python3 -c 'import hashlib,json; from pathlib import Path; assert json.loads(Path("legacy/question-relationships.json").read_text())["corpus_sha256"] == hashlib.sha256(Path("legacy/questions.jsonl").read_bytes()).hexdigest()'; then
+          if [[ -f legacy/question-relationships.json && -f legacy/questions.jsonl ]] && python3 -c 'import hashlib,json; from pathlib import Path; assert json.loads(Path("legacy/question-relationships.json").read_text())["corpus_sha256"] == hashlib.sha256(Path("legacy/questions.jsonl").read_bytes()).hexdigest()'; then
             args+=(--related legacy/question-relationships.json --source-questions legacy/questions.jsonl)
           else
             echo "::warning::Optional related-question index has stale source hash; omitted from this release."
@@ -119,14 +119,12 @@ jobs:
           if [[ -n "$OLD" ]]; then args+=(--previous previous); fi
           if [[ "$BREAKING" == true ]]; then args+=(--breaking); fi
           python3 scripts/stable_release.py "${args[@]}"
-          if [[ "$TAG" == v1.0.1 ]]; then
-            test "$OLD" = v1.0.0
-            for name in questions.jsonl taxonomy.json question-mappings.jsonl knowledge-graph.jsonl papers.json; do
-              cmp "candidate/$name" "previous/$name"
-            done
-          fi
           git show "$REV:LICENSE.md" > candidate/LICENSE.md
           git show "$REV:THIRD_PARTY_NOTICES.md" > candidate/THIRD_PARTY_NOTICES.md
+          if [[ -f previous/THIRD_PARTY_NOTICES.md ]] && ! cmp -s previous/THIRD_PARTY_NOTICES.md candidate/THIRD_PARTY_NOTICES.md; then
+            printf '\n\n## Prior stable release notices (retained)\n\n' >> candidate/THIRD_PARTY_NOTICES.md
+            cat previous/THIRD_PARTY_NOTICES.md >> candidate/THIRD_PARTY_NOTICES.md
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: stable-release-validated
@@ -137,14 +135,12 @@ jobs:
         run: |
           set -euo pipefail
           # Draft is never discoverable as a stable release; only publish after all assets upload.
-          extra=()
-          if [[ -f candidate/question-relationships.json ]]; then extra+=(candidate/question-relationships.json); fi
           # Tag the release orchestration commit on main; manifest.dataset_revision pins the validated data build separately.
           # GitHub requires workflow-write authorization when tagging a historical commit with different workflow files.
           RELEASE_COMMIT=$(git rev-parse HEAD)
           test "$RELEASE_COMMIT" = "$(git ls-remote origin refs/heads/main | cut -f1)"
           printf "\nDataset build revision: %s\nRelease orchestration revision: %s\n" "$REV" "$RELEASE_COMMIT" >> candidate/CHANGELOG.md
-          gh release create "$TAG" --target "$RELEASE_COMMIT" --draft --title "Dataset $TAG" --notes-file candidate/CHANGELOG.md candidate/questions.jsonl candidate/taxonomy.json candidate/question-mappings.jsonl candidate/knowledge-graph.jsonl candidate/papers.json candidate/manifest.json candidate/CHANGELOG.md candidate/identifiers.json candidate/corrections.json candidate/relationship-types.json candidate/LICENSE.md candidate/THIRD_PARTY_NOTICES.md "${extra[@]}"
+          gh release create "$TAG" --target "$RELEASE_COMMIT" --draft --title "Dataset $TAG" --notes-file candidate/CHANGELOG.md candidate/*
           gh release view "$TAG" --json isDraft,targetCommitish | jq -e --arg sha "$RELEASE_COMMIT" '.isDraft and .targetCommitish==$sha'
           gh release download "$TAG" --dir uploaded --pattern '*'
           diff -qr candidate uploaded
@@ -160,9 +156,9 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -z "$DISPATCH_TOKEN" ]]; then
-            echo "::warning::Study Lab notification credential not configured; weekly fallback remains active."
+            echo "::warning::Study Lab notification credential not configured; hourly fallback remains active."
             exit 0
           fi
-          if ! GH_TOKEN="$DISPATCH_TOKEN" gh api --method POST repos/aalsiyodha/upsc-study-lab/dispatches -f event_type=study-database-stable-release; then
-            echo "::warning::Stable release published, but Study Lab notification failed; weekly fallback remains active."
+          if ! GH_TOKEN="$DISPATCH_TOKEN" gh api --method POST repos/aalsiyodha/upsc-study-lab/dispatches -f event_type=study-database-stable-release -f "client_payload[tag]=$TAG" -f "client_payload[dataset_revision]=$REV"; then
+            echo "::warning::Stable release published, but Study Lab notification failed; hourly fallback remains active."
           fi
