@@ -21,3 +21,6 @@ After approved stable publication succeeds, the release workflow sends a `study-
 
 ## Public output approval
 PUBLICATION_POLICY.md governs future intellectual property. Publish only explicitly approved public outputs and their designated licence. A stable release approval must cover the precise assets, including optional resources; never add reserved engine source, advanced overlays or private diagnostics to a public build or release. Private engine separation is pending; no new proprietary development on public branches.
+
+## Rights evidence gate
+Before approved publication, retain the exact applicable licence version and SHA-256, asset rights notices, contributor grants, source clearance and maintainer approval with the release records, following RIGHTS_RECORDS.md. Do not publish uncleared assets. This is a mandatory review policy; automated enforcement of this new evidence gate is not yet implemented.

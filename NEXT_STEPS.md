@@ -56,3 +56,5 @@ Configure the scoped Study Lab notification secret and verify delivery on the fi
 
 ## Private engine separation
 Before new proprietary ConceptMap™ development, establish and verify a separate private repository and audit existing public branches/artifacts. Maintain the public consumer contract; publish only approved outputs. No history rewriting or deletion without explicit approval.
+
+Before first stable release, implement automated licence-version/hash packaging and verify asset-specific rights notices; obtain maintainer clearance and consider Indian IP counsel review of v2.0.

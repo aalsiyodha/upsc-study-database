@@ -15,3 +15,5 @@ Preserve the optional stable-release resource contract in INTEGRATION.md. Valida
 
 ## Mandatory intellectual property boundary
 Read PUBLICATION_POLICY.md before any development or publication. Keep new proprietary ConceptMap™ work in a separate private repository; never use a public research branch as private storage. Obtain explicit maintainer approval for the exact output and licence before public publication, including artifacts and logs. Until private separation is verified, do not push new reserved work here. Existing public data and prior valid grants remain unaffected.
+
+Preserve original authorship evidence, rights notices and exact release licence versions under RIGHTS_RECORDS.md. No automated enforcement or formal legal notice without explicit maintainer approval.

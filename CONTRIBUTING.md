@@ -6,3 +6,5 @@ We welcome original questions, complete papers, corrections and taxonomy improve
 For questions about UPSC Study Database, structured datasets, basic ConceptMap™ or ConceptMap™ Advanced, integration, licensing or partnerships, email conceptmapengine@gmail.com.
 
 Report public data issues or propose improvements through [GitHub Issues](https://github.com/aalsiyodha/upsc-study-database/issues). Submit corrections, documentation, schema or basic mapping improvements through a fork and [pull request](https://github.com/aalsiyodha/upsc-study-database/pulls), following [CONTRIBUTING.md](CONTRIBUTING.md). All contributions are subject to maintainer review, validation, source rights and the publication policy. Do not submit secrets, restricted source material or private advanced resources.
+
+Before merging any rights-bearing contribution, obtain and retain the necessary written grant and provenance as described in RIGHTS_RECORDS.md. Do not treat public pull requests as automatic assignment of ownership.
