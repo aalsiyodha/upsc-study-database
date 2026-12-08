@@ -18,3 +18,5 @@ Verify manifest hashes; preserve IDs and historical scoring snapshots. Candidate
 ## Stable release contract
 - [Release policy](RELEASE_POLICY.md): mandatory for contributors and agents.
 - [Stable releases](https://github.com/aalsiyodha/upsc-study-database/releases): use only approved versions; verify checksums and schema, preserve IDs, never auto-ingest experimental artifacts. No stable release is assumed until published.
+
+Optional assets are discoverable in manifest.optional_resources: identifiers.json, corrections.json, relationship-types.json and question-relationships.json. Validate hashes and revision, ignore unsupported optional resources; see INTEGRATION.md.

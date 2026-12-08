@@ -137,3 +137,5 @@ Contact: [GitHub Issues](https://github.com/aalsiyodha/upsc-study-database/issue
 
 ## Stable dataset distribution
 [GitHub Releases](https://github.com/aalsiyodha/upsc-study-database/releases) is the intended permanent distribution channel for approved stable datasets. Experimental builds remain in Actions. Each approved release provides synchronized machine-readable resources, revision, schema version, checksums, compatibility information and changelog. See [release policy](RELEASE_POLICY.md). Until the first approved release, the pinned build above remains a candidate only.
+
+Stable releases also support optional, checksummed identifier, correction, relationship vocabulary and related-question resources without changing the six-file contract. See [integration](INTEGRATION.md).

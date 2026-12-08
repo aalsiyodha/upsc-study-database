@@ -14,7 +14,7 @@ class TestRelease(unittest.TestCase):
               "taxonomy.json":json.dumps({"nodes":[{"id":"c","parent_id":None}],"redirects":{}}),
               "question-mappings.jsonl":json.dumps({"question_id":"q","concept_id":"c"})+"\n",
               "knowledge-graph.jsonl":"",
-              "papers.json":json.dumps({"papers":[{"id":"p","question_ids":["q"]}],"parents":[{"id":"parent","child_ids":["q"]}],"contexts":[]})}
+              "papers.json":json.dumps({"papers":[{"id":"p","paper":"prelims-gs1","question_ids":["q"]}],"parents":[{"id":"parent","child_ids":["q"]}],"contexts":[]})}
         root.mkdir()
         for n,s in data.items():(root/n).write_text(s,encoding="utf-8")
         resources={n:{"bytes":len((root/n).read_bytes()),"sha256":hashlib.sha256((root/n).read_bytes()).hexdigest()} for n in PAYLOADS}
@@ -35,6 +35,26 @@ class TestRelease(unittest.TestCase):
             new=self.fixture(r/"new")
             self.release(new,old,"v1.0.1")
             self.assertEqual(validate(new)[0]["compatibility"]["previous_release"],"v1.0.0")
+    def test_optional_resources(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=self.fixture(pathlib.Path(d)/"candidate")
+            self.release(p)
+            m=validate(p)[0]
+            self.assertEqual(set(m["optional_resources"]),{"identifiers.json","corrections.json","relationship-types.json"})
+            for n,v in m["optional_resources"].items():
+                self.assertEqual(hashlib.sha256((p/n).read_bytes()).hexdigest(),v["sha256"])
+            self.assertEqual(json.loads((p/"identifiers.json").read_text())["papers"][0]["subject_id"],"upsc-cse:prelims-gs1")
+    def test_correction_fields(self):
+        from release_extensions import corrections
+        a=({},{"q":{"answer":"A","scoring_eligible":True}},{},{},set(),set())
+        b=({},{"q":{"answer":"B","scoring_eligible":False}},{},{},set(),set())
+        self.assertEqual(corrections(a,b)[0]["changed_fields"],["answer","scoring_eligible"])
+    def test_related_rejects_wrong_revision(self):
+        from release_extensions import related_index
+        with tempfile.TemporaryDirectory() as d:
+            p=self.fixture(pathlib.Path(d)/"candidate")
+            with self.assertRaises(ValueError):
+                related_index({"dataset_revision":"b"*40},validate(p),p,{"sha256":"test"})
     def test_hash_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             p=self.fixture(pathlib.Path(d)/"candidate")

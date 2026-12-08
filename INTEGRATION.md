@@ -47,3 +47,10 @@ B004 formatting and CI recovery: run 47678119968 integrated 35,756 CSE items, 1,
 
 ## Stable release discovery
 Poll https://api.github.com/repos/aalsiyodha/upsc-study-database/releases/latest for the latest non-prerelease, non-draft release. If none exists, retain the current pinned dataset. Download the six resources by exact release tag, validate manifest schema version, dataset revision, hashes and sizes, check compatibility and resolve redirects before atomically activating. Reject unknown breaking changes; retain prior release for rollback. See RELEASE_POLICY.md. Never auto-ingest Actions candidates.
+
+## Optional stable-release resources (schema 1)
+The core six-file interface and manifest.resources remain unchanged. Discover additive assets in manifest.optional_resources (each contains SHA-256, bytes, dataset_revision and schema_version). Verify before use; older consumers may ignore this section.
+- identifiers.json: exam IDs, canonical subject scope IDs and paper type IDs derived from existing hierarchy scopes; paper instance IDs are unchanged. Scope is the paper/syllabus subject, not a classification of every GS question. Source labels are aliases, not identity keys.
+- corrections.json: predecessor revision and changed question IDs/fields, additions, removals and concept redirects. Old values remain in the previous immutable release. Initial release has no predecessor.
+- relationship-types.json: meanings and direction of recognized relationship types; unknown observed types are explicitly listed and must not be inferred. Candidate relationships are not verified equivalence or prerequisites.
+- question-relationships.json: optional candidate Prelims GS retrieval index, revision- and corpus-hash-bound to the six-file package; retains scores, canonical shared concepts and model provenance. No CAPF, no claim of all-paper coverage. Scores are uncalibrated. Existing mapping methods remain available in question-mappings.jsonl.

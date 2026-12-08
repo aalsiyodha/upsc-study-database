@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/stable_release.py'
+      - 'scripts/release_extensions.py'
       - 'scripts/test_stable_release.py'
       - '.github/workflows/stable-release.yml'
   workflow_dispatch:
@@ -92,15 +93,21 @@ jobs:
           if [[ "$COUNT" != 0 && -z "$OLD" ]]; then echo "Cannot determine previous stable release"; exit 1; fi
           echo "OLD=$OLD" >> "$GITHUB_ENV"
           gh run download "$RUN_ID" --name c002-consumer-candidate --dir candidate
+          gh run download "$RUN_ID" --name study-lab-candidate --dir legacy
+          test -f legacy/question-relationships.json
+          test -f legacy/questions.jsonl
           if [[ -n "$OLD" ]]; then
             gh release download "$OLD" --dir previous --pattern 'questions.jsonl' --pattern 'taxonomy.json' --pattern 'question-mappings.jsonl' --pattern 'knowledge-graph.jsonl' --pattern 'papers.json' --pattern 'manifest.json'
+            if jq -e '.optional_resources["identifiers.json"] != null' previous/manifest.json >/dev/null; then
+              gh release download "$OLD" --dir previous --pattern identifiers.json
+            fi
             jq -e --arg old "$OLD" '("v"+.dataset_version)==$old and .distribution_status=="stable"' previous/manifest.json
           fi
       - name: Validate and prepare synchronized release
         shell: bash
         run: |
           set -euo pipefail
-          args=(--candidate candidate --tag "$TAG" --schema "$SCHEMA" --revision "$REV" --run-id "$RUN_ID" --rights "$RIGHTS")
+          args=(--candidate candidate --tag "$TAG" --schema "$SCHEMA" --revision "$REV" --run-id "$RUN_ID" --rights "$RIGHTS" --related legacy/question-relationships.json --source-questions legacy/questions.jsonl)
           if [[ -n "$OLD" ]]; then args+=(--previous previous); fi
           if [[ "$BREAKING" == true ]]; then args+=(--breaking); fi
           python3 scripts/stable_release.py "${args[@]}"
@@ -114,5 +121,5 @@ jobs:
         run: |
           set -euo pipefail
           # Draft is never discoverable as a stable release; only publish after all assets upload.
-          gh release create "$TAG" --target "$REV" --draft --title "Dataset $TAG" --notes-file candidate/CHANGELOG.md candidate/questions.jsonl candidate/taxonomy.json candidate/question-mappings.jsonl candidate/knowledge-graph.jsonl candidate/papers.json candidate/manifest.json candidate/CHANGELOG.md
+          gh release create "$TAG" --target "$REV" --draft --title "Dataset $TAG" --notes-file candidate/CHANGELOG.md candidate/questions.jsonl candidate/taxonomy.json candidate/question-mappings.jsonl candidate/knowledge-graph.jsonl candidate/papers.json candidate/manifest.json candidate/CHANGELOG.md candidate/identifiers.json candidate/corrections.json candidate/relationship-types.json candidate/question-relationships.json
           gh release edit "$TAG" --draft=false --latest

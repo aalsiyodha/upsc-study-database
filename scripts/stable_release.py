@@ -4,6 +4,7 @@ import hashlib
 import json
 import pathlib
 import re
+from release_extensions import build_extensions
 
 PAYLOADS = ("questions.jsonl", "taxonomy.json", "question-mappings.jsonl",
             "knowledge-graph.jsonl", "papers.json")
@@ -97,7 +98,7 @@ def compare(old, new):
         "graph_edges_added":len(ng-og), "graph_edges_removed":len(og-ng)
     }
 
-def prepare(folder, previous, tag, schema, revision, run_id, rights, changelog, breaking):
+def prepare(folder, previous, tag, schema, revision, run_id, rights, changelog, breaking, related=None, source_questions=None):
     require({p.name for p in folder.iterdir()} == FILES, "candidate must contain exactly six files")
     require(tag.startswith("v"), "tag must be vMAJOR.MINOR.PATCH")
     dv = version(tag[1:])
@@ -116,6 +117,7 @@ def prepare(folder, previous, tag, schema, revision, run_id, rights, changelog, 
     require(notes is not None and bool("\n".join(notes.splitlines()[1:]).strip()), "missing version-specific changelog section: "+header)
     previous_tag = None
     changes = {"initial_release": True}
+    old = None
     if previous:
         old = validate(previous)
         old_m = old[0]
@@ -137,6 +139,16 @@ def prepare(folder, previous, tag, schema, revision, run_id, rights, changelog, 
     m.update(dataset_version=tag[1:], schema_version=schema, dataset_revision=revision,
              build_run_id=str(run_id), distribution_status="stable",
              compatibility={"previous_release":previous_tag,"breaking":bool(breaking),"changes":changes})
+    if related is not None:
+        require(source_questions is not None, "missing source corpus for related index")
+        # The legacy resource must match the same build and the exact question
+        # payload before hierarchy was attached by the consumer exporter.
+        source = index(lines(source_questions), "id")
+        require(source.keys() == current[1].keys() and all(source[i] == {k:v for k,v in q.items() if k!="hierarchy"} for i,q in current[1].items()), "related source corpus differs from consumer")
+        source_info = {"sha256":hashlib.sha256(source_questions.read_bytes()).hexdigest()}
+    else:
+        source_info = None
+    m["optional_resources"] = build_extensions(folder,current,old,previous,load(related) if related is not None else None,source_info)
     (folder/"manifest.json").write_text(json.dumps(m,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
     counts = {k:len(v) if isinstance(v,(list,dict)) else v for k,v in changes.items()}
     text = "# Dataset changelog\n\n## "+notes.rstrip()+"\n\n"
@@ -157,9 +169,11 @@ def main():
     p.add_argument("--rights",type=pathlib.Path,required=True)
     p.add_argument("--changelog",type=pathlib.Path,default=pathlib.Path("CHANGELOG.md"))
     p.add_argument("--breaking",action="store_true")
+    p.add_argument("--related",type=pathlib.Path)
+    p.add_argument("--source-questions",type=pathlib.Path)
     a=p.parse_args()
     prepare(a.candidate,a.previous,a.tag,a.schema,a.revision,a.run_id,load(a.rights),
-            a.changelog.read_text(encoding="utf-8"),a.breaking)
+            a.changelog.read_text(encoding="utf-8"),a.breaking,a.related,a.source_questions)
     print("STABLE_RELEASE_VALIDATED",a.tag,a.revision)
 
 if __name__=="__main__":

@@ -10,3 +10,5 @@ For any contributor or AI assistant working in this repository:
 
 ## Mandatory release gate
 Read [RELEASE_POLICY.md](RELEASE_POLICY.md) before changing or distributing any dataset. Every production update must follow the stable release workflow, update the changelog and compatibility metadata, preserve IDs and check the previous release. Never substitute Actions artifacts for stable releases. Keep ConceptMap™ branding versionless.
+
+Preserve the optional stable-release resource contract in INTEGRATION.md. Validate identifier continuity, predecessor corrections, provenance, typed relationships and same-revision retrieval index before publishing. Do not put optional assets into manifest.resources.
