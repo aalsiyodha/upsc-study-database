@@ -124,6 +124,29 @@ class TestRelease(unittest.TestCase):
             (p/"unexpected.json").unlink()
             self.release(p)
             with self.assertRaises(ValueError):validate_candidate(p,self.revision)
+    def test_explanations_preserved_only_for_unchanged_core(self):
+        from release_extensions import digest
+        from stable_release import validate_extensions
+        with tempfile.TemporaryDirectory() as d:
+            r=pathlib.Path(d)
+            old=self.fixture(r/"old")
+            self.release(old)
+            ex=old/"explanations.jsonl"
+            ex.write_text(json.dumps({"question_id":"q","answer":None,"status":"unscored","short_explanation":"Short","detailed_explanation":"Detailed"})+"\n")
+            m=validate(old)[0]
+            m["optional_resources"]["explanations.jsonl"]={**digest(ex),"schema_version":1,"dataset_revision":self.revision,"corpus_sha256":m["resources"]["questions.jsonl"]["sha256"],"records":1}
+            (old/"manifest.json").write_text(json.dumps(m))
+            validate_extensions(old,m)
+            new=self.fixture(r/"new")
+            self.release(new,old,"v1.0.1")
+            self.assertEqual((new/"explanations.jsonl").read_bytes(),ex.read_bytes())
+            bad=self.fixture(r/"bad")
+            q=json.loads((bad/"questions.jsonl").read_text());q["text"]="Changed"
+            (bad/"questions.jsonl").write_text(json.dumps(q)+"\n")
+            m=json.loads((bad/"manifest.json").read_text());m["resources"]["questions.jsonl"]=digest(bad/"questions.jsonl")
+            (bad/"manifest.json").write_text(json.dumps(m))
+            with self.assertRaisesRegex(ValueError,"updated explanation asset required"):
+                self.release(bad,old,"v1.0.1")
     def test_single_publication_contract(self):
         root=pathlib.Path(__file__).resolve().parents[1]/".github/workflows"
         for p in root.glob("*.yml"):
