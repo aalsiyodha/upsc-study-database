@@ -1,0 +1,111 @@
+name: SQR R2 source reconciliation
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiments/sqr-r2]
+    paths: ['.github/workflows/sqr-r2.yml','scripts/sqr_reconcile.py']
+permissions:
+  contents: read
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  stage1-targets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p release r2 prior
+          gh release download v1.0.1 --dir release --pattern 'manifest.json' --pattern 'questions.jsonl'
+          gh run download 48043790675 --name sqr-audit --dir prior
+          cp prior/audit.jsonl r2/original-audit.jsonl
+          python3 scripts/sqr_reconcile.py targets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-targets
+          path: r2/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-corpus-manifest
+          path: release/manifest.json
+  stage2-import-records:
+    needs: stage1-targets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: r2-targets
+          path: r2
+      - uses: actions/download-artifact@v4
+        with:
+          name: r2-corpus-manifest
+          path: release
+      - run: python3 scripts/sqr_reconcile.py imports
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-import-records
+          path: r2/imports.jsonl
+  stage3-original-upstreams:
+    needs: stage2-import-records
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: r2-targets
+          path: r2
+      - uses: actions/download-artifact@v4
+        with:
+          name: r2-import-records
+          path: r2
+      - run: python3 scripts/sqr_reconcile.py originals
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-originals
+          path: |
+            r2/originals.jsonl
+            r2/original-errors.jsonl
+  stage4-alternate-sources:
+    needs: stage1-targets
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [micro,cortex]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: r2-targets
+          path: r2
+      - run: python3 scripts/sqr_reconcile.py alternatives --method ${{ matrix.method }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-alternative-${{ matrix.method }}
+          path: |
+            r2/${{ matrix.method }}.jsonl
+            r2/${{ matrix.method }}-errors.jsonl
+  stage5-consolidation:
+    needs: [stage3-original-upstreams,stage4-alternate-sources]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r2-*
+          merge-multiple: true
+          path: r2
+      - run: |
+          python3 scripts/sqr_reconcile.py consolidate
+          cat r2/final-report.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-final-report
+          path: |
+            r2/final-report.json
+            r2/reconciliation.jsonl
