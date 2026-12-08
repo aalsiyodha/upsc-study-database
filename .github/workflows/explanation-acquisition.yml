@@ -12,9 +12,10 @@ env:
 jobs:
   acquire-match-validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m pip install beautifulsoup4==4.13.4
       - run: python3 -m unittest discover -s scripts -p test_acquire_explanations.py
       - name: Download stable corpus and staged CAPF
         run: |
