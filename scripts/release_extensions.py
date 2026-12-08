@@ -49,7 +49,7 @@ def identifiers(questions, papers, previous=None):
 def corrections(old,new):
     if old is None:return []
     oldq,newq=old[1],new[1]
-    fields=("text","options","answer","answer_status","answer_check","verification","marks","practice_eligible","scoring_eligible","passage","shared_stem","content_blocks","image_reference","requires_review")
+    fields=("text","options","answer","answer_status","answer_check","verification","marks","practice_eligible","scoring_eligible","passage","shared_stem","content_blocks","image_reference","requires_review","layout_review_required","content_structure_status","rendering","answer_available","answer_verification_status","structural_integrity","scoring_policy","explanation_available")
     result=[]
     for i in sorted(oldq.keys() & newq.keys()):
         changed=[k for k in fields if oldq[i].get(k)!=newq[i].get(k) or (k in oldq[i])!=(k in newq[i])]

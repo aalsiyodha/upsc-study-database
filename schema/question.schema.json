@@ -172,6 +172,50 @@
           "type": "string"
         }
       }
+    },
+    "answer_available": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "answer_verification_status": {
+      "type": "string"
+    },
+    "structural_integrity": {
+      "enum": [
+        "review_required",
+        "complete_by_heuristic"
+      ]
+    },
+    "practice_eligible": {
+      "type": "boolean"
+    },
+    "scoring_eligible": {
+      "type": "boolean"
+    },
+    "scoring_policy": {
+      "enum": [
+        "not_applicable",
+        "excluded_structure",
+        "missing_answer",
+        "conflicting_key",
+        "verified",
+        "provisional"
+      ]
+    },
+    "explanation_available": {
+      "type": "boolean"
+    },
+    "eligibility_audit": {
+      "type": "object",
+      "required": [
+        "version",
+        "legacy",
+        "structural_reasons",
+        "practice_exclusion_reasons",
+        "scoring_exclusion_reasons"
+      ]
     }
   }
 }

@@ -1,0 +1,9 @@
+# Eligibility contract v1 (dataset v1.2.0)
+
+Display stored answer whenever answer_available is true, even if answer_check is unverified, conflict or candidate_conflict. Never derive answer availability or explanation visibility from scoring_eligible. Explanations are independently joined on canonical question_id; preserve the answer snapshot and warn on mismatches. Show available explanations even for unscored questions. Existing verification and provenance are unchanged.
+
+practice_eligible: structurally usable, with a stored answer for MCQs; conflicts are allowed in learning/review but not scoring. scoring_eligible: usable and answer available, no explicit conflict; unverified keys score provisionally. Descriptive papers are not objectively scored. structural_integrity is heuristic, not official source verification. eligibility_audit.legacy preserves earlier flags, structural_reasons and exclusion reasons explain current policy. Existing tables, explicit delimiters or clearly self-contained pair options may clear obsolete layout flags. Unknown layout, essential visuals, missing passage and source review remain restricted. No new source content is inferred.
+
+Consumers must not use practice/scoring flags to hide keys in review, PDFs, or browsing. Timed scored test creation should require scoring_eligible. Keep old attempts immutable. Read optional eligibility-audit.json for counts and exact IDs/reasons, bound to manifest revision and hash.
+
+Publication scope: explicitly requested maintainer update, same immutable v1.1.0 content and notices; no newly acquired content, no restricted CAPF. Independent third-party clearance remains unverified; prior rights limitations apply. New release validates unchanged IDs, mappings, answer text, provenance, explanations and graph, then publishes and dispatches downstream.

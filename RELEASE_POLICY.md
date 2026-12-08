@@ -24,3 +24,7 @@ PUBLICATION_POLICY.md governs future intellectual property. Publish only explici
 
 ## Rights evidence gate
 Before approved publication, retain the exact applicable licence version and SHA-256, asset rights notices, contributor grants, source clearance and maintainer approval with the release records, following RIGHTS_RECORDS.md. Do not publish uncleared assets. This is a mandatory review policy; automated enforcement of this new evidence gate is not yet implemented.
+
+
+## Eligibility policy
+See [ELIGIBILITY.md](ELIGIBILITY.md). Revalidate eligibility after source corrections in every candidate build. The dedicated v1.2.0 main migration workflow validates the immutable predecessor and preserves content and licence bytes before publication; its optional eligibility-audit.json is an approved public metadata report.

@@ -26,3 +26,7 @@ Each release requires a version-specific changelog with additions, corrections, 
 - Planned initial stable six-file contract, schema 1.0.0; additive optional rendering metadata and markup audit.
 - Preserve IDs, source wording and original answers; review external references before standalone practice. Candidate mappings and unresolved source layout are not independently verified.
 - Publication requires successful main build and revision-specific source rights approval.
+
+
+## v1.2.0
+Metadata-only eligibility migration; separates answer visibility and verification from structural and scoring policy. Preserves existing content and concept mappings. See ELIGIBILITY.md.

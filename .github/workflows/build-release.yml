@@ -7,6 +7,8 @@ on:
       - 'docs/C001.md'
       - 'scripts/c002_exports.py'
       - 'scripts/rendering_audit.py'
+      - 'scripts/eligibility_policy.py'
+      - 'scripts/test_eligibility_policy.py'
       - 'scripts/test_rendering_audit.py'
       - 'scripts/test_c002_exports.py'
       - 'scripts/c003_c004_validate.py'
@@ -75,6 +77,8 @@ jobs:
       - run: python3 -m unittest discover -s scripts -p 'test_rendering_audit.py'
       - run: python3 scripts/rendering_audit.py
       - run: python3 scripts/apply_release_corrections.py
+      - run: python3 -m unittest discover -s scripts -p test_eligibility_policy.py
+      - run: python3 scripts/eligibility_policy.py
       - run: python3 scripts/package_assets.py
       - run: python3 -m unittest discover -s scripts -p 'test_c002_exports.py'
       - run: python3 scripts/c002_exports.py

@@ -75,7 +75,7 @@ def validate(folder, revision=None):
     return m, qs, nodes, redirects, pairs, triples
 
 OPTIONAL_REQUIRED = {"identifiers.json", "corrections.json", "relationship-types.json"}
-OPTIONAL_ALLOWED = OPTIONAL_REQUIRED | {"question-relationships.json", "explanations.jsonl"}
+OPTIONAL_ALLOWED = OPTIONAL_REQUIRED | {"question-relationships.json", "explanations.jsonl", "eligibility-audit.json"}
 
 def validate_extensions(folder, manifest):
     specs = manifest.get("optional_resources")
