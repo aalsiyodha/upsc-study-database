@@ -119,13 +119,12 @@ This is an illustrative downstream extension, not a record from the corpus. Priv
 
 The dataset is an integration candidate. Automated classifications and source-reported answers are not necessarily independently verified; known disagreements and uncertainty are retained. Descriptive Mains questions do not have MCQ answer keys.
 
-## License and attribution
+## Licensing and permissions
 
-Free, non-commercial independent applications may use the project's original contributions with attribution and no prior approval. Before launching or converting an application to a paid, advertising-supported or otherwise monetized product, obtain written permission from the maintainer. Independent developers are welcome to request a royalty-free arrangement. Coaching institutes, companies and other institutions require a separate written licensing agreement, which may involve fees, revenue sharing, data-sharing partnerships or a fee waiver. Commercial resale of the database also requires written permission.
+**Free for personal study, independent research and non-commercial applications. Commercial and institutional use of licensed material requires prior written permission.** Attribution is required; all rights not expressly granted are reserved. Unauthorized commercial use and circumvention of applicable licence conditions are prohibited. Permissions are subject to termination under the licence.
 
-See the [Community and Institutional Use License](LICENSE.md) for full terms, scope and existing rights. Third-party material retains its own terms; CAPF review records are not cleared for redistribution.
+[Request commercial or institutional permission](mailto:conceptmapengine@gmail.com?subject=Licensing%20enquiry) · [Full licence terms](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-Contact: [conceptmapengine@gmail.com](mailto:conceptmapengine@gmail.com) for licensing and partnerships; [GitHub Issues](https://github.com/aalsiyodha/upsc-study-database/issues) for public data issues.
 
 ---
 
@@ -141,7 +140,7 @@ Contact: [conceptmapengine@gmail.com](mailto:conceptmapengine@gmail.com) for lic
 Stable releases also support optional, checksummed identifier, correction, relationship vocabulary and related-question resources without changing the six-file contract. See [integration](INTEGRATION.md).
 
 ## Public data and engine development
-Approved basic educational datasets and integration resources remain publicly accessible without registration. Future proprietary ConceptMap™ development and advanced outputs are reserved unless expressly approved and separately licensed. See [publication policy](PUBLICATION_POLICY.md) and [licence](LICENSE.md). Prior valid grants and upstream rights remain unaffected.
+Approved basic educational datasets and integration resources remain publicly accessible without registration. ConceptMap™ Advanced is privately maintained and available only by separate authorization. See [licence](LICENSE.md).
 
 ## ConceptMap™ access
 The designated basic mapping scripts are publicly reusable under the community licence; see [engine reuse](ENGINE.md#public-engine-reuse). For private ConceptMap™ Advanced access or separate licensing enquiries, [contact the maintainer](mailto:conceptmapengine@gmail.com?subject=ConceptMap%20Advanced%20access%20enquiry). Email: [conceptmapengine@gmail.com](mailto:conceptmapengine@gmail.com). Do not post confidential details in public issues.
@@ -152,4 +151,3 @@ For questions about UPSC Study Database, structured datasets, basic ConceptMap�
 
 Report public data issues or propose improvements through [GitHub Issues](https://github.com/aalsiyodha/upsc-study-database/issues). Submit corrections, documentation, schema or basic mapping improvements through a fork and [pull request](https://github.com/aalsiyodha/upsc-study-database/pulls), following [CONTRIBUTING.md](CONTRIBUTING.md). All contributions are subject to maintainer review, validation, source rights and the publication policy. Do not submit secrets, restricted source material or private advanced resources.
 
-The public community licence v2.0 reserves ungranted rights and includes prospective termination, attribution preservation and enforcement provisions. Prior valid grants and independently lawful uses remain unaffected. See [rights records](RIGHTS_RECORDS.md).
