@@ -1,0 +1,23 @@
+name: Flagged GS explanation review
+on:
+  push:
+    branches: [feature/explanation-library]
+    paths: ['.github/workflows/gs-flagged-review.yml']
+permissions:
+  contents: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh release download v1.0.2 --dir input --pattern questions.jsonl
+          python - <<'PY'
+          import json
+          a={r['question_id']:r for r in map(json.loads,open('data/explanations/gs-gemini-candidates.jsonl')) if r['status']!='ok'}
+          for q in map(json.loads,open('input/questions.jsonl')):
+              if q['id'] in a:
+                  print('REVIEW_ROW',json.dumps({k:q.get(k) for k in ('id','year','text','options','answer','answer_status','scoring_eligible','number','image_reference','content_blocks')},ensure_ascii=False))
+          PY
