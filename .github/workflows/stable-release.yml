@@ -57,7 +57,7 @@ jobs:
       - run: python3 -m unittest discover -s scripts -p 'test_stable_release.py'
 
   prepare:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.before == '50b4baf2e5e5b43a9d55f770bf330bcca3133f02'))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.before == 'abbbd210bdf27401912ba1e1823f2be26b7b52ce'))
     needs: tests
     runs-on: ubuntu-latest
     permissions:
@@ -135,7 +135,12 @@ jobs:
           # Draft is never discoverable as a stable release; only publish after all assets upload.
           extra=()
           if [[ -f candidate/question-relationships.json ]]; then extra+=(candidate/question-relationships.json); fi
-          gh release create "$TAG" --target "$REV" --draft --title "Dataset $TAG" --notes-file candidate/CHANGELOG.md candidate/questions.jsonl candidate/taxonomy.json candidate/question-mappings.jsonl candidate/knowledge-graph.jsonl candidate/papers.json candidate/manifest.json candidate/CHANGELOG.md candidate/identifiers.json candidate/corrections.json candidate/relationship-types.json candidate/LICENSE.md candidate/THIRD_PARTY_NOTICES.md "${extra[@]}"
+          # Tag the release orchestration commit on main; manifest.dataset_revision pins the validated data build separately.
+          # GitHub requires workflow-write authorization when tagging a historical commit with different workflow files.
+          RELEASE_COMMIT=$(git rev-parse HEAD)
+          test "$RELEASE_COMMIT" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+          printf "\nDataset build revision: %s\nRelease orchestration revision: %s\n" "$REV" "$RELEASE_COMMIT" >> candidate/CHANGELOG.md
+          gh release create "$TAG" --target "$RELEASE_COMMIT" --draft --title "Dataset $TAG" --notes-file candidate/CHANGELOG.md candidate/questions.jsonl candidate/taxonomy.json candidate/question-mappings.jsonl candidate/knowledge-graph.jsonl candidate/papers.json candidate/manifest.json candidate/CHANGELOG.md candidate/identifiers.json candidate/corrections.json candidate/relationship-types.json candidate/LICENSE.md candidate/THIRD_PARTY_NOTICES.md "${extra[@]}"
           gh release edit "$TAG" --draft=false --latest
 
       - name: Notify Study Lab after stable publication
