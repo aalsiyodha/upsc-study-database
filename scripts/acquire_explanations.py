@@ -19,7 +19,7 @@ def source_csv(spec):
             p=paper
             if not p:
                 label=norm(r.get("Paper"))
-                p="prelims-csat" if "csat" in label or "paper 2" in label or "paper ii" in label else "prelims-gs1" if "gs" in label or "paper 1" in label else None
+                p="prelims-csat" if "csat" in label or re.search(r"paper\s*[-–]?\s*(?:2|ii)\b",label) else "prelims-gs1" if "gs" in label or "paper 1" in label else None
             try:y=int(year or r.get("Year"))
             except (ValueError,TypeError):continue
             t=r.get("Question") or "";opts=[r.get("Option "+c) or r.get("Option_"+c) or "" for c in "ABCD"]
@@ -74,17 +74,21 @@ def main():
         for spec,rs,err,headers in ex.map(source_csv,specs):
             inventory.append({"source":spec[0],"url":spec[1],"eligible_rows":len(rs),"error":err,"headers":headers})
             for r in rs:pools[(r["source"],r["paper"],r["year"])].append(r)
+    from explanation_source_adapters import acquire
+    extra,adapter_report=acquire(sorted({q["year"] for q in target if q["paper"]=="prelims-csat"}))
+    for r in extra:pools[(r["source"],r["paper"],r["year"])].append(r)
+    providers=sorted({k[0] for k in pools})
     for q in target:
         matches=[]
-        for sid in ("mous9270","microthemes"):
+        for sid in providers:
             r,status=match(q,pools[(sid,q["paper"],q["year"])])
             stats[(sid,q["paper"],status)]+=1
             if r:
                 coverage[(sid,q["paper"])].add(q["id"]);matches.append(r)
-                audit.append({"question_id":q["id"],"source":sid,"source_url":r["url"],"source_sha256":r["sha256"],"explanation_sha256":hashstr(r["explanation"]),"characters":len(r["explanation"]),"status":"answer_matched","rights_status":"MIT project and CLA; explanation-specific provenance review pending" if sid=="mous9270" else "reuse permission unconfirmed"})
+                audit.append({"question_id":q["id"],"source":sid,"source_url":r["url"],"source_sha256":r["sha256"],"explanation_sha256":hashstr(r["explanation"]),"characters":len(r["explanation"]),"status":"answer_matched","reference_kind":r.get("reference_kind","explanation_available"),"rights_status":"MIT project and CLA; explanation-specific provenance review pending" if sid=="mous9270" else "reuse permission unconfirmed"})
         # Publication gate: neither source is pre-cleared for downstream notice-free redistribution.
         # Only non-content statistics are exported until source rights are reviewed.
-    summary={"scope":dict(collections.Counter(q["paper"] for q in target)),"capf_staged":capf.exists(),"source_inventory":inventory,"match_counts":[{"source":k[0],"paper":k[1],"status":k[2],"count":v} for k,v in sorted(stats.items())],"unique_matched_questions":len({x["question_id"] for x in audit}),"multi_source_questions":sum(v>1 for v in collections.Counter(x["question_id"] for x in audit).values()),"source_coverage":[{"source":k[0],"paper":k[1],"questions":len(v)} for k,v in sorted(coverage.items())],"short_candidates":sum(x["characters"]<=500 for x in audit),"detailed_candidates":sum(x["characters"]>500 for x in audit),"published_explanations":len(published),"rights_gate":"No copied explanations exported pending source-specific redistribution and downstream notice clearance; CAPF remains staged.","concept_mapping_changed":False}
+    summary={"scope":dict(collections.Counter(q["paper"] for q in target)),"capf_staged":capf.exists(),"source_inventory":inventory,"adapter_report":adapter_report,"match_counts":[{"source":k[0],"paper":k[1],"status":k[2],"count":v} for k,v in sorted(stats.items())],"unique_matched_questions":len({x["question_id"] for x in audit if x["reference_kind"]=="explanation_available"}),"multi_source_questions":sum(v>1 for v in collections.Counter(x["question_id"] for x in audit).values()),"source_coverage":[{"source":k[0],"paper":k[1],"questions":len(v)} for k,v in sorted(coverage.items())],"short_candidates":sum(x["characters"]<=500 for x in audit),"detailed_candidates":sum(x["characters"]>500 for x in audit),"published_explanations":len(published),"rights_gate":"No copied explanations exported pending source-specific redistribution and downstream notice clearance; CAPF remains staged.","concept_mapping_changed":False}
     write(O/"match-audit.jsonl",audit);write(O/"explanations.jsonl",published)
     (O/"report.json").write_text(json.dumps(summary,indent=2));print(json.dumps({k:v for k,v in summary.items() if k!="source_inventory"},indent=2))
 if __name__=="__main__":main()
