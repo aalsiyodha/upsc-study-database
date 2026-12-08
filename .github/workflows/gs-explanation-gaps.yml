@@ -1,0 +1,24 @@
+name: GS explanation gap extraction
+on:
+  push:
+    branches: [feature/explanation-library]
+    paths: ['.github/workflows/gs-explanation-gaps.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          gh release download v1.0.2 --repo aalsiyodha/upsc-study-database --dir input --pattern questions.jsonl
+          gh run download 48093633525 --repo aalsiyodha/upsc-study-database --name explanation-acquisition-review --dir audit
+          python - <<'PY'
+          import json
+          a={r['question_id'] for r in map(json.loads,open('audit/match-audit.jsonl')) if r.get('reference_kind')=='explanation_available'}
+          q=[r for r in map(json.loads,open('input/questions.jsonl')) if r['paper']=='prelims-gs1' and r['id'] not in a]
+          print('GAP_COUNT',len(q))
+          for r in q:print('GAP_ROW',json.dumps(r,ensure_ascii=False))
+          PY
