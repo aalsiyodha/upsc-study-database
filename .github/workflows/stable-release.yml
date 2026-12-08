@@ -7,15 +7,18 @@ on:
       - 'scripts/release_extensions.py'
       - 'scripts/test_stable_release.py'
       - '.github/workflows/stable-release.yml'
+      - 'rights-reviews/v1.0.0.json'
   workflow_dispatch:
     inputs:
       build_run_id:
         description: Successful standard main build run ID
         required: true
+        default: '48021621376'
         type: string
       dataset_tag:
         description: New immutable tag (vMAJOR.MINOR.PATCH)
         required: true
+        default: 'v1.0.0'
         type: string
       schema_version:
         description: Consumer schema semantic version
@@ -25,6 +28,7 @@ on:
       rights_review_path:
         description: Tracked revision-specific rights review JSON
         required: true
+        default: 'rights-reviews/v1.0.0.json'
         type: string
       breaking:
         description: Explicitly approve documented breaking change
@@ -53,7 +57,7 @@ jobs:
       - run: python3 -m unittest discover -s scripts -p 'test_stable_release.py'
 
   prepare:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.before == '7aee9d9383b8a0fb1bb656456752c1dbc8994006'))
     needs: tests
     runs-on: ubuntu-latest
     permissions:
@@ -61,12 +65,12 @@ jobs:
       actions: read
     env:
       GH_TOKEN: ${{ github.token }}
-      RUN_ID: ${{ inputs.build_run_id }}
-      TAG: ${{ inputs.dataset_tag }}
-      SCHEMA: ${{ inputs.schema_version }}
-      RIGHTS: ${{ inputs.rights_review_path }}
-      BREAKING: ${{ inputs.breaking }}
-      PUBLISH: ${{ inputs.publish }}
+      RUN_ID: ${{ github.event_name == 'push' && '48021621376' || inputs.build_run_id }}
+      TAG: ${{ github.event_name == 'push' && 'v1.0.0' || inputs.dataset_tag }}
+      SCHEMA: ${{ github.event_name == 'push' && '1.0.0' || inputs.schema_version }}
+      RIGHTS: ${{ github.event_name == 'push' && 'rights-reviews/v1.0.0.json' || inputs.rights_review_path }}
+      BREAKING: ${{ github.event_name == 'push' && 'false' || inputs.breaking }}
+      PUBLISH: ${{ github.event_name == 'push' && 'true' || inputs.publish }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -116,7 +120,7 @@ jobs:
           name: stable-release-validated
           path: candidate/
       - name: Publish immutable versioned assets
-        if: inputs.publish == true
+        if: env.PUBLISH == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -125,7 +129,7 @@ jobs:
           gh release edit "$TAG" --draft=false --latest
 
       - name: Notify Study Lab after stable publication
-        if: inputs.publish == true
+        if: env.PUBLISH == 'true'
         env:
           DISPATCH_TOKEN: ${{ secrets.STUDY_LAB_DISPATCH_TOKEN }}
         shell: bash

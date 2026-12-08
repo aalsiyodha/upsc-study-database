@@ -1,0 +1,11 @@
+{
+  "approved": true,
+  "dataset_revision": "7aee9d9383b8a0fb1bb656456752c1dbc8994006",
+  "build_run_id": "48021621376",
+  "reviewer": "Repository maintainer (user confirmation, 8 December 2026)",
+  "evidence": [
+    "Maintainer expressly confirmed all approvals and authorized publication of this pinned candidate in the current conversation on 8 December 2026.",
+    "Approval is maintainer-supplied; independent verification of third-party redistribution permissions was not performed by the assistant. Existing source notices and third-party rights remain applicable."
+  ],
+  "scope": "Pinned six-file CSE consumer candidate and approved optional interoperability assets; restricted CAPF excluded."
+}
