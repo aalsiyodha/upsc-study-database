@@ -1,0 +1,129 @@
+name: SQR master experiment
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiments/sqr-batches]
+    paths: ['.github/workflows/sqr-master.yml', 'scripts/sqr_batches.py', 'scripts/test_sqr_batches.py']
+permissions:
+  contents: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  batch1-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s scripts -p 'test_sqr_batches.py'
+      - run: |
+          mkdir -p release
+          gh release download v1.0.1 --dir release --pattern 'manifest.json' --pattern 'questions.jsonl'
+          python3 scripts/sqr_batches.py audit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sqr-corpus
+          path: release/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sqr-audit
+          path: sqr/
+  batch2-recovery:
+    needs: batch1-audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [rules, options, math, baseline, hybrid, html, pdf]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sqr-corpus
+          path: release
+      - name: Run candidate experiment
+        env:
+          METHOD: ${{ matrix.method }}
+        run: |
+          set -euo pipefail
+          mkdir -p sqr
+          case "$METHOD" in
+            html)
+              python3 -m pip install beautifulsoup4 playwright
+              python3 -m playwright install --with-deps chromium
+              set +e
+              python3 scripts/audit_html_structure.py
+              code=$?
+              set -e
+              if test -f release/html-structure-matches.jsonl; then cp release/html-structure-matches.jsonl sqr/html.jsonl; else touch sqr/html.jsonl; fi
+              for f in release/html-structure-audit.json release/html-structure-coverage.json; do if test -f "$f"; then cp "$f" sqr/; fi; done
+              echo "$code" > sqr/html-exit-code.txt
+              ;;
+            pdf)
+              python3 -m pip install pymupdf pdfplumber
+              # Do not invoke OCR: scan-only pages become unresolved evidence.
+              python3 - <<'PY'
+          from pathlib import Path
+          p=Path('scripts/recover_structure.py')
+          s=p.read_text()
+          start=s.index('                        try:\n                            tp=page.get_textpage_ocr')
+          end=s.index("                    else:ws=page.get_text('words')",start)
+          p.write_text(s[:start]+"                        continue\n"+s[end:])
+          PY
+              python3 scripts/recover_structure.py
+              cp release/structure-review.jsonl sqr/pdf.jsonl
+              cp release/structure-summary.json sqr/
+              ;;
+            *) python3 scripts/sqr_batches.py recover --method "$METHOD";;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sqr-method-${{ matrix.method }}
+          path: sqr/
+  batch3-validation:
+    needs: [batch1-audit, batch2-recovery]
+    if: always() && needs.batch1-audit.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sqr-corpus
+          path: release
+      - uses: actions/download-artifact@v4
+        with:
+          name: sqr-audit
+          path: sqr
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sqr-method-*
+          merge-multiple: true
+          path: sqr
+      - run: |
+          python3 -m unittest discover -s scripts -p 'test_sqr_batches.py'
+          python3 scripts/sqr_batches.py validate
+          echo '${{ needs.batch2-recovery.result }}' > sqr/recovery-job-status.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sqr-validation
+          path: sqr/
+  batch4-consolidation:
+    needs: batch3-validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sqr-corpus
+          path: release
+      - uses: actions/download-artifact@v4
+        with:
+          name: sqr-validation
+          path: sqr
+      - run: |
+          python3 scripts/sqr_batches.py consolidate
+          cat sqr/final-report.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sqr-final-report
+          path: sqr/
