@@ -9,7 +9,9 @@ def main():
     assert hashlib.sha256(raw).hexdigest()=="b706613b6b51fd0102a0cc209faa1b614d03acbb8b4dcea69f6b198780701a38"
     pools=collections.defaultdict(list)
     for r in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
-        if norm(r["Paper"])!="gs paper 1":continue
+        label=norm(r["Paper"])
+        if "csat" in label or "paper 2" in label or "paper ii" in label:continue
+        if not ("gs" in label or "paper 1" in label):continue
         try:y=int(r["Year"])
         except ValueError:continue
         opts=[r.get("Option "+c,"") for c in "ABCD"];a=letter(r.get("Correct Answer"));e=(r.get("Explanation") or "").strip()
@@ -43,4 +45,5 @@ def main():
     report={"total":len(out),**counts,"dataset_revision":m["dataset_revision"],"source_sha256":hashlib.sha256(raw).hexdigest()}
     (O/"report.json").write_text(json.dumps(report,indent=2));print(json.dumps(report))
     assert len({x["question_id"] for x in out})==1643
+    assert counts["missing_reference_questions"]<=5, report
 if __name__=="__main__":main()
