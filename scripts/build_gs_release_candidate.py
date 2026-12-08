@@ -1,7 +1,7 @@
 """Build corrected GS release assets from immutable v1.0.2; no publication."""
 import json,hashlib,shutil,os
 from pathlib import Path
-from stable_release import validate,compare
+from stable_release import validate,compare,validate_extensions
 from rendering_audit import annotate
 from release_extensions import build_extensions
 def rows(p):return [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
@@ -9,7 +9,7 @@ def write(p,rs):p.write_text(''.join(json.dumps(r,ensure_ascii=False,separators=
 def dump(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
 def digest(p):return {'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size}
 src=Path('previous');out=Path('candidate');out.mkdir(exist_ok=False)
-old=validate(src);m=dict(old[0]);qs=rows(src/'questions.jsonl');idx={q['id']:q for q in qs}
+old=validate(src);validate_extensions(src,old[0]);m=dict(old[0]);qs=rows(src/'questions.jsonl');idx={q['id']:q for q in qs}
 base=rows(Path('data/explanations/gs-gemini-candidates.jsonl'));rev=rows(Path('data/explanations/gs-flagged-review.jsonl'))
 assert len(base)==len({r['question_id'] for r in base})==1643 and len(rev)==28
 assert {r['question_id'] for r in base}=={q['id'] for q in qs if q['paper']=='prelims-gs1'}
@@ -66,4 +66,5 @@ dump(out/'manifest.json',m)
 assert len(ex)==len({r['question_id'] for r in ex})==1643
 assert all(r['answer']==idx[r['question_id']]['answer'] for r in ex)
 for name,info in {**m['resources'],**m['optional_resources']}.items():assert all(digest(out/name)[k]==info[k] for k in ('bytes','sha256'))
+validate_extensions(out,m)
 print('GS_RELEASE_CANDIDATE',json.dumps({'records':len(qs),'explanations':len(ex),'unscored':sum(r['answer'] is None for r in ex),'core_changes':changes['question_core_changes']}))
