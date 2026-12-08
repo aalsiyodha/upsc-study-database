@@ -119,7 +119,7 @@ def compare(old, new):
         "graph_edges_added":len(ng-og), "graph_edges_removed":len(og-ng)
     }
 
-def prepare(folder, previous, tag, schema, revision, run_id, rights, changelog, breaking, related=None, source_questions=None):
+def prepare(folder, previous, tag, schema, revision, run_id, rights, changelog, breaking, related=None, source_questions=None, release_revision=None):
     require({p.name for p in folder.iterdir()} == FILES, "candidate must contain exactly six files")
     require(tag.startswith("v"), "tag must be vMAJOR.MINOR.PATCH")
     dv = version(tag[1:])
@@ -130,6 +130,8 @@ def prepare(folder, previous, tag, schema, revision, run_id, rights, changelog, 
             and isinstance(rights.get("evidence"), list) and rights["evidence"]
             and all(isinstance(e,str) and e.strip() for e in rights["evidence"]),
             "missing revision-specific redistribution clearance")
+    release_revision = revision if release_revision is None else release_revision
+    require(isinstance(release_revision, str) and re.fullmatch(r"[0-9a-f]{40}", release_revision), "invalid release revision")
     current = validate(folder, revision)
     m = current[0]
     header = "## " + tag
@@ -158,6 +160,7 @@ def prepare(folder, previous, tag, schema, revision, run_id, rights, changelog, 
     else:
         require(not breaking, "initial release has no predecessor")
     m.update(dataset_version=tag[1:], schema_version=schema, dataset_revision=revision,
+             release_revision=release_revision,
              build_run_id=str(run_id), distribution_status="stable",
              compatibility={"previous_release":previous_tag,"breaking":bool(breaking),"changes":changes})
     if related is not None:
@@ -186,6 +189,7 @@ def main():
     p.add_argument("--tag",required=True)
     p.add_argument("--schema",required=True)
     p.add_argument("--revision",required=True)
+    p.add_argument("--release-revision",required=True)
     p.add_argument("--run-id",required=True)
     p.add_argument("--rights",type=pathlib.Path,required=True)
     p.add_argument("--changelog",type=pathlib.Path,default=pathlib.Path("CHANGELOG.md"))
@@ -194,7 +198,7 @@ def main():
     p.add_argument("--source-questions",type=pathlib.Path)
     a=p.parse_args()
     prepare(a.candidate,a.previous,a.tag,a.schema,a.revision,a.run_id,load(a.rights),
-            a.changelog.read_text(encoding="utf-8"),a.breaking,a.related,a.source_questions)
+            a.changelog.read_text(encoding="utf-8"),a.breaking,a.related,a.source_questions,a.release_revision)
     print("STABLE_RELEASE_VALIDATED",a.tag,a.revision)
 
 if __name__=="__main__":
