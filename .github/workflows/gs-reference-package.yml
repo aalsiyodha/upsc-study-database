@@ -2,7 +2,7 @@ name: GS full reference package
 on:
   push:
     branches: [feature/explanation-library]
-    paths: ['.github/workflows/gs-reference-package.yml']
+    paths: ['.github/workflows/gs-reference-package.yml','scripts/package_gs_reference_input.py']
 permissions:
   contents: read
 env:
