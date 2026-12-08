@@ -1,0 +1,29 @@
+name: Targeted source recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix/content-integrity]
+    paths: ['.github/workflows/targeted-source-recovery.yml','scripts/targeted_source_recovery.py']
+permissions:
+  contents: read
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pymupdf
+      - run: |
+          mkdir -p prior
+          gh run download 48076028284 --name content-integrity-repaired-corpus --dir prior
+          python3 scripts/targeted_source_recovery.py
+          cp -r prior/assets recovered/
+          cp prior/image-assets.json recovered/
+          cat recovered/report.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: targeted-source-recovery
+          path: recovered/
