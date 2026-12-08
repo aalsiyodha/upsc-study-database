@@ -7,6 +7,14 @@ Each release requires a version-specific changelog with additions, corrections, 
 
 - Add optional identifier registry, correction records, relationship vocabulary and synchronized Prelims GS related-question index to stable release preparation; core contract unchanged.
 
+## v1.0.2
+- Apply 146 audited record corrections, primarily Prelims GS and CSAT: image references, matching-list and pair layouts, malformed tables, duplicated options, numerical conversion and transcription errors.
+- Preserve all question identities, answer keys, taxonomy, mappings, graph and existing shared-context references; schema 1.0.0 remains unchanged.
+- Recovered technical Optional source pages remain review evidence, not verified diagram crops; four missing literature passages and remaining review candidates are not represented as repaired.
+- Preserve source notices; recovered image references point to pinned upstream files, not new redistributions of image binaries. No new source-page or passage assets are included.
+- Optional related-question index omitted unless regenerated against this exact corpus. Existing attempts remain revision pinned.
+- Maintainer requested publication of this correction release; independent third-party rights verification is not asserted.
+
 ## v1.0.1
 - Packaging-only correction using the same approved dataset build and unchanged core payloads.
 - Add explicit release_revision (resolved tag commit) distinct from dataset_revision (validated build commit).
