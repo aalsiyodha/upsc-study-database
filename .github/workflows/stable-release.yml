@@ -7,13 +7,13 @@ on:
       - 'scripts/release_extensions.py'
       - 'scripts/test_stable_release.py'
       - '.github/workflows/stable-release.yml'
-      - 'rights-reviews/v1.0.0.json'
+      - 'rights-reviews/**'
   pull_request:
     paths: ['.github/workflows/**', 'scripts/stable_release.py', 'scripts/test_stable_release.py']
   workflow_dispatch:
     inputs:
       build_run_id:
-        description: Successful standard main build run ID
+        description: Successful canonical main build run ID
         required: true
         type: string
       dataset_tag:
@@ -84,7 +84,7 @@ jobs:
           [[ "$RIGHTS" == rights-reviews/*.json && "$RIGHTS" != *..* ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > /tmp/source-run.json
           jq -e '.status=="completed" and .conclusion=="success" and .head_branch=="main" and .path==".github/workflows/build-release.yml"' /tmp/source-run.json
-          REV=$(jq -r '.head_sha' /tmp/source-run.json)
+          export REV=$(jq -r '.head_sha' /tmp/source-run.json)
           git merge-base --is-ancestor "$REV" HEAD
           echo "REV=$REV" >> "$GITHUB_ENV"
           git fetch --tags
