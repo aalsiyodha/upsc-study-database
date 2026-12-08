@@ -80,4 +80,27 @@ class TestRelease(unittest.TestCase):
             old=self.fixture(r/"old")
             self.release(old)
             with self.assertRaises(ValueError):self.release(self.fixture(r/"new"),old)
+    def test_optional_validation_rejects_missing_and_wrong_revision(self):
+        from stable_release import validate_extensions
+        for name in ("identifiers.json", "corrections.json", "relationship-types.json"):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as d:
+                p=self.fixture(pathlib.Path(d)/"candidate")
+                self.release(p)
+                m=validate(p)[0]
+                m["optional_resources"][name]["dataset_revision"]="b"*40
+                with self.assertRaisesRegex(ValueError,"revision/schema"):
+                    validate_extensions(p,m)
+                m["optional_resources"][name]["dataset_revision"]=self.revision
+                (p/name).unlink()
+                with self.assertRaisesRegex(ValueError,"inventory"):
+                    validate_extensions(p,m)
+    def test_optional_validation_rejects_tampered_payload(self):
+        from stable_release import validate_extensions
+        with tempfile.TemporaryDirectory() as d:
+            p=self.fixture(pathlib.Path(d)/"candidate")
+            self.release(p)
+            m=validate(p)[0]
+            (p/"corrections.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError,"hash mismatch"):
+                validate_extensions(p,m)
 if __name__=="__main__":unittest.main()
