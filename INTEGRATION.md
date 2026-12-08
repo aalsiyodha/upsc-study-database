@@ -60,3 +60,6 @@ The core six-file interface and manifest.resources remain unchanged. Discover ad
 After approved stable publication succeeds, the release workflow sends a `study-database-stable-release` repository_dispatch event to Study Lab. This is an optional notification, not a dependency of the release contract. Configure `STUDY_LAB_DISPATCH_TOKEN` in this repository's Actions secrets with a fine-grained token restricted to the Study Lab repository and Contents: write. Never commit credentials. Missing or failed notification logs a warning without invalidating a published release; Study Lab independently checks the stable Releases API weekly (Sunday) and on manual dispatch. No notifications for candidates, drafts or validation-only runs. Other consumers may continue independent polling or configure their own notifications.
 
 Approved public dataset resources remain accessible without registration. Future proprietary engine work and advanced outputs are not automatically included or licensed. See PUBLICATION_POLICY.md; existing public compatibility commitments and prior grants remain unaffected.
+
+## Mathematical content and printable papers
+See [RENDERING.md](RENDERING.md) for LaTeX, Markdown tables, content blocks and external reference review metadata. Do not print raw markup or omit unresolved source dependencies silently.

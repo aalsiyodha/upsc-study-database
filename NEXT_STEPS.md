@@ -58,3 +58,5 @@ Configure the scoped Study Lab notification secret and verify delivery on the fi
 Before new proprietary ConceptMap™ development, establish and verify a separate private repository and audit existing public branches/artifacts. Maintain the public consumer contract; publish only approved outputs. No history rewriting or deletion without explicit approval.
 
 Before first stable release, implement automated licence-version/hash packaging and verify asset-specific rights notices; obtain maintainer clearance and consider Indian IP counsel review of v2.0.
+
+Review rendering-summary.json and rendering-review.jsonl from the next successful main build; recover source dependencies where verified and cleared. Prepare v1.0.0 only after revision-specific redistribution clearance.

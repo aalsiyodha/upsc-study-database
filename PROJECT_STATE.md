@@ -61,3 +61,5 @@ Mandatory release policy introduced; approved stable GitHub Releases replace tem
 Public basic dataset remains accessible; future proprietary engine development is reserved and must be private. Policy recorded; private repository migration and public exposure audit remain pending. Existing grants unaffected.
 
 2026-12-08: public community licence v2.0 strengthens reserved rights, attribution, commercial permissions and prospective termination; prior grants unaffected. Rights evidence policy recorded; legal review and automated evidence-gate implementation pending. No dataset release published by this change.
+
+2026-12-08: added rendering audit and consumer contract following Statistics PDF feedback. Audit is heuristic and does not recover missing reference assets. Main build and rights clearance pending; no stable publication yet.
