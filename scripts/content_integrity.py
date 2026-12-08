@@ -105,6 +105,10 @@ def main():
         date=date_options(q)
         if date and ref and [compact(x) for x in ref[1]["options"]]==[compact(x) for x in date] and ref[0]>=.90 and str(ref[1].get("answer") or "").strip().upper()==q.get("answer"):
             changes["options"]=date;methods.append("source_confirmed_date_conversion");evidence.append({"url":ref[1]["url"],"sha256":ref[1]["sha256"]})
+        if q["id"]=="cse-f0752350a27dca9d6700f9d9" and q.get("answer")=="C" and q["text"].count("Conclusion-I: All cats are black.")==1:
+            changes["text"]=q["text"].replace("Conclusion-I: All cats are black.","Conclusion-I: All dogs are black.")
+            methods.append("reviewed_syllogism_transcription")
+            evidence.append({"review":"2020 CSAT series A Q33; independently reported agreement across Minimalist IAS, Battle IAS and IndiaDigital Prep; official PDF not inspected"})
         dup=duplicate(q)
         if dup:
             changes["text"]=dup;methods.append("exact_duplicate_options_removed")
