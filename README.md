@@ -38,7 +38,7 @@ flowchart TD
 
 ## Built on this foundation
 
-[**UPSC Study Lab**](https://upscstudylab.pages.dev/) is a free personal PYQ practice application built on the database foundation. It supports Prelims tests, printable papers, Mains practice and progress review. Migration to the full v0.0.5 corpus and advanced ConceptMap™ integration is not yet confirmed.
+[**UPSC Study Lab**](https://upscstudylab.pages.dev/) is a free personal PYQ practice application built on the database foundation. It supports Prelims tests, printable papers, Mains practice and progress review. 
 
 ## Examination coverage
 
@@ -55,19 +55,11 @@ Coverage evolves with each build. Kashmiri literature and compulsory language pa
 
 ConceptMap™ is the existing offline syllabus mapping and cross-reference pipeline: lexical and semantic retrieval, canonical concept IDs, hierarchy, alias reconciliation and evidence-bearing candidate mappings. It is independent of student-facing adaptive learning. [Engine guide](ENGINE.md).
 
-## Version 0.0.5 — validated main snapshot
+## Dataset downloads
 
-The [verified main build](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47818559014) passed all 41 steps on 7 December 2026: 35,756 question records, 1,296 papers, 7,605 taxonomy concepts, 38,526 candidate associations, 27,504 mapped records (76.9%) and 25,969 microtopic-mapped records (72.6%). The six-file package is 6.44 MB compressed; coverage is not accuracy. [RC1 build](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47811975637) · [Six-file package](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47812290717) · [Validation](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47812761439) · [RC2 review overlays](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47816901621). RC2 contains 650 proposed co-occurrence relationships and 674 structurally checked but unreviewed Hindi variants; neither is silently promoted into the canonical package. Further Hindi acquisition is deferred. These are candidate artifacts, not redistribution clearance; Actions artifacts expire.
+Use [GitHub Releases](https://github.com/aalsiyodha/upsc-study-database/releases) for published stable packages. The current validated candidate is [build 48021621376](https://github.com/aalsiyodha/upsc-study-database/actions/runs/48021621376); download `c002-consumer-candidate` if a stable release is not yet available. Candidate artifacts expire.
 
-New integrations can use the six-file `c002-consumer-candidate` package: `questions.jsonl`, `taxonomy.json`, `question-mappings.jsonl`, `knowledge-graph.jsonl`, `papers.json`, `manifest.json`. Legacy consumers retain the original `study-lab-candidate` artifact. See [consumer contract](docs/C003-C004.md). Independent semantic accuracy and application runtime compatibility remain unverified.
-
-## Quick start
-
-**1. Get the data.** Open the [validated main build](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47818559014) and download `c002-consumer-candidate` for new integrations or `study-lab-candidate` for legacy/evidence. CAPF review records are separately available as `capf-review-candidate` where produced.
-
-**2. Verify and pin.** Record the build commit and validate the file hashes in `manifest.json` (six-file package) or `resources.json` (legacy).
-
-**3. Build your own application.** Join questions to concept associations using their IDs. Select an answer policy appropriate to your product. The [integration guide](INTEGRATION.md) describes the consumer contract and safeguards.
+Verify manifest hashes, pin the revision and follow [INTEGRATION.md](INTEGRATION.md) and [RENDERING.md](RENDERING.md). The six-file contract preserves question IDs, hierarchy, source wording and rendering metadata.
 
 ## Data catalog — legacy/evidence resources
 

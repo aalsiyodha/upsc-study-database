@@ -1,24 +1,12 @@
 # UPSC Study Database
 
-> Application-independent UPSC question corpus and ConceptMap™, its general-purpose syllabus mapping and cross-reference engine. v0.0.5 structurally validated candidate, not an official or fully reviewed corpus.
+Application-independent UPSC question corpus and basic ConceptMap™ mapping pipeline.
 
-## Integration
-- [Verified main build 47818559014](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47818559014): pin commit 564169ae192dfc1b2e26872cb0f77d03e5310d6b; download c002-consumer-candidate for new integrations or study-lab-candidate for legacy/evidence.
-- [Integration guide](INTEGRATION.md): six-file contract and scoring safeguards.
-- [ConceptMap™ engine](ENGINE.md): methodology and limits.
-- [Data dictionary](DATA_DICTIONARY.md): fields.
-- [Taxonomy](TAXONOMY.md): canonical IDs and extensions.
-- [Question schema](schema/question.schema.json): core record.
-- [RC2 review overlays](https://github.com/aalsiyodha/upsc-study-database/actions/runs/47816901621): separate Hindi and graph candidates, not in base export.
-- [Detailed AI guide](llms-full.txt)
-- [License](LICENSE.md) and [source notices](THIRD_PARTY_NOTICES.md).
+- [Stable releases](https://github.com/aalsiyodha/upsc-study-database/releases): prefer published stable tags; verify status before downloading.
+- [Validated candidate](https://github.com/aalsiyodha/upsc-study-database/actions/runs/48021621376): c002-consumer-candidate; temporary fallback only.
+- [Integration](INTEGRATION.md), [rendering](RENDERING.md), [engine](ENGINE.md), [taxonomy](TAXONOMY.md), [data dictionary](DATA_DICTIONARY.md), [full AI guide](llms-full.txt).
+- [Licence](LICENSE.md), [source notices](THIRD_PARTY_NOTICES.md).
 
-Verify manifest hashes; preserve IDs and historical scoring snapshots. Candidate coverage is not accuracy. Do not treat Hindi candidates as verified translations or co-occurrence as prerequisites. Keep CAPF restricted and personal learning logic downstream. Use the custom community/institutional license; previous valid grants and third-party rights remain unaffected. Artifacts expire; retain authorized copies.
+Core files: questions.jsonl, taxonomy.json, question-mappings.jsonl, knowledge-graph.jsonl, papers.json, manifest.json. Validate checksums and stable IDs. Optional resources exist only when listed in manifest.optional_resources; do not assume a related-question index is present. Preserve math and tables, render rather than print markup, flag missing dependencies. Candidate associations are not verified truth. Restricted CAPF excluded.
 
-## Stable release contract
-- [Release policy](RELEASE_POLICY.md): mandatory for contributors and agents.
-- [Stable releases](https://github.com/aalsiyodha/upsc-study-database/releases): use only approved versions; verify checksums and schema, preserve IDs, never auto-ingest experimental artifacts. No stable release is assumed until published.
-
-Optional assets are discoverable in manifest.optional_resources: identifiers.json, corrections.json, relationship-types.json and question-relationships.json. Validate hashes and revision, ignore unsupported optional resources; see INTEGRATION.md.
-
-Future proprietary engine resources are reserved; use only approved public outputs under their applicable terms. See [publication policy](PUBLICATION_POLICY.md). Prior grants remain valid.
+Free eligible non-commercial use with attribution; commercial and institutional use requires prior written permission. Contact conceptmapengine@gmail.com. Advanced access is separate.

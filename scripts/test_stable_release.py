@@ -55,6 +55,12 @@ class TestRelease(unittest.TestCase):
             p=self.fixture(pathlib.Path(d)/"candidate")
             with self.assertRaises(ValueError):
                 related_index({"dataset_revision":"b"*40},validate(p),p,{"sha256":"test"})
+    def test_related_rejects_stale_source_hash(self):
+        from release_extensions import related_index
+        with tempfile.TemporaryDirectory() as d:
+            p=self.fixture(pathlib.Path(d)/"candidate")
+            with self.assertRaisesRegex(ValueError,"source hash mismatch"):
+                related_index({"dataset_revision":self.revision,"corpus_sha256":"old"},validate(p),p,{"sha256":"new"})
     def test_hash_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             p=self.fixture(pathlib.Path(d)/"candidate")

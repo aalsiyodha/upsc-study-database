@@ -57,7 +57,7 @@ jobs:
       - run: python3 -m unittest discover -s scripts -p 'test_stable_release.py'
 
   prepare:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.before == '7aee9d9383b8a0fb1bb656456752c1dbc8994006'))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.before == '50b4baf2e5e5b43a9d55f770bf330bcca3133f02'))
     needs: tests
     runs-on: ubuntu-latest
     permissions:
@@ -111,10 +111,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          args=(--candidate candidate --tag "$TAG" --schema "$SCHEMA" --revision "$REV" --run-id "$RUN_ID" --rights "$RIGHTS" --related legacy/question-relationships.json --source-questions legacy/questions.jsonl)
+          args=(--candidate candidate --tag "$TAG" --schema "$SCHEMA" --revision "$REV" --run-id "$RUN_ID" --rights "$RIGHTS")
+          # Optional index is never rebound to a different source hash without evidence.
+          if python3 -c 'import hashlib,json; from pathlib import Path; assert json.loads(Path("legacy/question-relationships.json").read_text())["corpus_sha256"] == hashlib.sha256(Path("legacy/questions.jsonl").read_bytes()).hexdigest()'; then
+            args+=(--related legacy/question-relationships.json --source-questions legacy/questions.jsonl)
+          else
+            echo "::warning::Optional related-question index has stale source hash; omitted from this release."
+          fi
           if [[ -n "$OLD" ]]; then args+=(--previous previous); fi
           if [[ "$BREAKING" == true ]]; then args+=(--breaking); fi
           python3 scripts/stable_release.py "${args[@]}"
+          git show "$REV:LICENSE.md" > candidate/LICENSE.md
+          git show "$REV:THIRD_PARTY_NOTICES.md" > candidate/THIRD_PARTY_NOTICES.md
       - uses: actions/upload-artifact@v4
         with:
           name: stable-release-validated
@@ -125,7 +133,9 @@ jobs:
         run: |
           set -euo pipefail
           # Draft is never discoverable as a stable release; only publish after all assets upload.
-          gh release create "$TAG" --target "$REV" --draft --title "Dataset $TAG" --notes-file candidate/CHANGELOG.md candidate/questions.jsonl candidate/taxonomy.json candidate/question-mappings.jsonl candidate/knowledge-graph.jsonl candidate/papers.json candidate/manifest.json candidate/CHANGELOG.md candidate/identifiers.json candidate/corrections.json candidate/relationship-types.json candidate/question-relationships.json
+          extra=()
+          if [[ -f candidate/question-relationships.json ]]; then extra+=(candidate/question-relationships.json); fi
+          gh release create "$TAG" --target "$REV" --draft --title "Dataset $TAG" --notes-file candidate/CHANGELOG.md candidate/questions.jsonl candidate/taxonomy.json candidate/question-mappings.jsonl candidate/knowledge-graph.jsonl candidate/papers.json candidate/manifest.json candidate/CHANGELOG.md candidate/identifiers.json candidate/corrections.json candidate/relationship-types.json candidate/LICENSE.md candidate/THIRD_PARTY_NOTICES.md "${extra[@]}"
           gh release edit "$TAG" --draft=false --latest
 
       - name: Notify Study Lab after stable publication

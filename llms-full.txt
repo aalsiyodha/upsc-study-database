@@ -1,18 +1,14 @@
 # UPSC Study Database — AI integration reference
-Version 0.0.5 candidate; verified December 7, 2026.
-Source commit 564169ae192dfc1b2e26872cb0f77d03e5310d6b
-Build https://github.com/aalsiyodha/upsc-study-database/actions/runs/47818559014
-RC2 overlays https://github.com/aalsiyodha/upsc-study-database/actions/runs/47816901621
-
-## Scope and statistics
-35,756 CSE question records, 1,296 papers, 7,605 concepts, 38,526 links, 27,504 mapped, 25,969 microtopic mapped. GS Prelims 1,643, CSAT 1,189, Mains GS/Essay 956; 25 non-literature optional and 22 literature subjects with partial coverage. Kashmiri and compulsory language papers outside current scope. Hindi GS 674 candidates share existing IDs; no additional canonical questions. CAPF separate restricted review.
+Stable distribution: https://github.com/aalsiyodha/upsc-study-database/releases
+Validated fallback: https://github.com/aalsiyodha/upsc-study-database/actions/runs/48021621376
+Pin exact release and revision; use manifest counts, not historical snapshot statistics. Coverage includes CSE Prelims, Mains and optional subjects with varying historical completeness. CAPF review excluded.
 
 ## Six-file package
-Download c002-consumer-candidate from the pinned successful run. Verify manifest.resources[name].sha256 and bytes for five payload files. questions.jsonl retains original fields and adds hierarchy; taxonomy.json includes nodes and redirects; question-mappings.jsonl contains question_id, concept_id, methods and candidate status; knowledge-graph.jsonl contains source,target,type,status (17 explicit edges); papers.json contains papers, parents and contexts; manifest.json has version, dataset_revision, source_revision and counts. JSONL = one JSON object per line. Resolve redirects, index IDs, validate references, avoid full client downloads, pin revisions and retain historical attempts.
+Prefer a published stable release; otherwise download c002-consumer-candidate from the pinned successful run. Verify manifest.resources[name].sha256 and bytes for five payload files. questions.jsonl retains original fields and adds hierarchy; taxonomy.json includes nodes and redirects; question-mappings.jsonl contains question_id, concept_id, methods and candidate status; knowledge-graph.jsonl contains source,target,type,status; papers.json contains papers, parents and contexts; manifest.json has version, dataset_revision, source_revision and counts. JSONL = one JSON object per line. Resolve redirects, index IDs, validate references, avoid full client downloads, pin revisions and retain historical attempts.
 Legacy study-lab-candidate includes practice/scoring subsets, full evidence and diagnostics. Never mix revisions without checking identity and content.
 
 ## ConceptMap™
-Offline lexical, semantic, hierarchy, alias reconciliation, canonical linking and cross-reference pipeline. See ENGINE.md for scripts and scope. 76.9% concept coverage and 72.6% microtopic coverage are not precision. Independent mapping accuracy and application runtime compatibility unverified. Use abstention and preserve original source tags. Candidate rankings not calibrated probabilities.
+Offline lexical, semantic, hierarchy, alias reconciliation, canonical linking and cross-reference pipeline. See ENGINE.md for scripts and scope. Coverage is not precision. Independent mapping accuracy and application runtime compatibility unverified. Use abstention and preserve original source tags. Candidate rankings not calibrated probabilities.
 RC2 rc2-hardening-report includes 650 co-occurrence proposals and unmapped review queue; rc2-hindi-review includes 674 structurally aligned variants. Separate candidate overlays, not base package. No further Hindi acquisition planned in this version.
 
 ## Safety and rights
@@ -32,3 +28,6 @@ The core six-file interface and manifest.resources remain unchanged. Discover ad
 - question-relationships.json: optional candidate Prelims GS retrieval index, revision- and corpus-hash-bound to the six-file package; retains scores, canonical shared concepts and model provenance. No CAPF, no claim of all-paper coverage. Scores are uncalibrated. Existing mapping methods remain available in question-mappings.jsonl.
 
 Follow PUBLICATION_POLICY.md: future proprietary engine development must occur in a separate private repository. Public dataset use does not confer additional engine rights. Publish only expressly approved outputs; prior valid grants and source rights remain unaffected.
+
+## Rendering and contact
+Follow RENDERING.md. question.rendering is additive heuristic metadata; render TeX and tables, preserve wording, flag unresolved context. Optional resources are not guaranteed; a stale related index must not be consumed. Licence v2.0: eligible community use with attribution; commercial and institutional use requires prior written permission. Contact conceptmapengine@gmail.com.

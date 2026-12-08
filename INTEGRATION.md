@@ -63,3 +63,6 @@ Approved public dataset resources remain accessible without registration. Future
 
 ## Mathematical content and printable papers
 See [RENDERING.md](RENDERING.md) for LaTeX, Markdown tables, content blocks and external reference review metadata. Do not print raw markup or omit unresolved source dependencies silently.
+
+## Current distribution
+Prefer a published stable release from https://github.com/aalsiyodha/upsc-study-database/releases. Until available, use validated candidate run 48021621376. Optional related-question index may be absent when its source checksum cannot be verified; continue with core mappings and graph. Never invent or bypass a checksum.
