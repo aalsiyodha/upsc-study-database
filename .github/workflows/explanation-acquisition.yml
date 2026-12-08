@@ -24,6 +24,14 @@ jobs:
           gh run download 48021621376 --name capf-review-candidate --dir input || echo "::warning::CAPF staging artifact unavailable"
       - name: Acquire and match source explanations
         run: python3 scripts/acquire_explanations.py
+      - name: Package Gemini inputs
+        run: |
+          cp explanation-review/match-audit.jsonl input/
+          python3 scripts/build_gemini_explanation_input.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-explanation-input
+          path: gemini-input/
       - uses: actions/upload-artifact@v4
         with:
           name: explanation-acquisition-review
