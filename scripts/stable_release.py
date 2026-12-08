@@ -75,7 +75,7 @@ def validate(folder, revision=None):
     return m, qs, nodes, redirects, pairs, triples
 
 OPTIONAL_REQUIRED = {"identifiers.json", "corrections.json", "relationship-types.json"}
-OPTIONAL_ALLOWED = OPTIONAL_REQUIRED | {"question-relationships.json"}
+OPTIONAL_ALLOWED = OPTIONAL_REQUIRED | {"question-relationships.json", "explanations.jsonl"}
 
 def validate_extensions(folder, manifest):
     specs = manifest.get("optional_resources")
@@ -87,6 +87,14 @@ def validate_extensions(folder, manifest):
         raw = (folder/name).read_bytes()
         require(info["bytes"] == len(raw) and info["sha256"] == hashlib.sha256(raw).hexdigest(),
                 "optional resource hash mismatch: " + name)
+        if name == "explanations.jsonl":
+            qs = index(lines(folder / "questions.jsonl"), "id")
+            ex = index(lines(folder / name), "question_id")
+            require(info.get("schema_version") == 1 and info.get("dataset_revision") == manifest["dataset_revision"] and info.get("corpus_sha256") == manifest["resources"]["questions.jsonl"]["sha256"], "explanation revision mismatch")
+            require(info.get("records") == len(ex) and set(ex) == {i for i,q in qs.items() if q.get("paper") == "prelims-gs1"}, "explanation coverage mismatch")
+            for i,r in ex.items():
+                require(r.get("answer") == qs[i].get("answer") and r.get("status") in {"ok","unscored"} and (r["status"] == "unscored") == (r["answer"] is None) and all(isinstance(r.get(k),str) and r[k].strip() for k in ("short_explanation","detailed_explanation")), "invalid explanation: "+i)
+            continue
         payload = json.loads(raw)
         require(info.get("schema_version") == payload.get("schema_version") == 1
                 and info.get("dataset_revision") == payload.get("dataset_revision") == manifest["dataset_revision"],

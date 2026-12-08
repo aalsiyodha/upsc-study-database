@@ -1,0 +1,80 @@
+name: Finalize v1.1.0
+on:
+  workflow_run:
+    workflows: ["Build Study Lab candidate dataset"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: stable-dataset-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && contains(github.event.workflow_run.head_commit.message, '[release-v1.1.0]')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      REV: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+      - name: Verify successful main build and exact candidate
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" | jq -e --arg rev "$REV" '.conclusion=="success" and .head_branch=="main" and .path==".github/workflows/build-release.yml" and .head_sha==$rev'
+          test "$REV" = "$(git rev-parse HEAD)"
+          test "$REV" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+          test "$(gh release view --json tagName --jq .tagName)" = v1.0.2
+          ! git ls-remote --exit-code --tags origin refs/tags/v1.1.0
+          gh run download "$RUN_ID" --name gs-v110-main-validated --dir candidate
+          gh release download v1.0.2 --dir previous --pattern '*'
+          python3 -m unittest discover -s scripts -p test_stable_release.py
+      - name: Prepare stable manifest and compatibility record
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import json,os,pathlib
+          from stable_release import validate,validate_extensions,compare
+          p=pathlib.Path("candidate");old=validate(pathlib.Path("previous"));validate_extensions(pathlib.Path("previous"),old[0])
+          cur=validate(p,os.environ["REV"]);m=cur[0];validate_extensions(p,m)
+          changes=compare(old,cur)
+          assert not any(changes[k] for k in ("questions_added","questions_removed","question_identity_changes","concepts_removed_without_redirect","previous_redirect_changes","mappings_added","mappings_removed","graph_edges_added","graph_edges_removed"))
+          for name in ("taxonomy.json","question-mappings.jsonl","knowledge-graph.jsonl","papers.json"):
+              assert (p/name).read_bytes()==(pathlib.Path("previous")/name).read_bytes()
+          m.update(dataset_version="1.1.0",distribution_status="stable",release_revision=os.environ["REV"],build_run_id=os.environ["RUN_ID"],compatibility={"previous_release":"v1.0.2","breaking":False,"changes":changes})
+          (p/"manifest.json").write_text(json.dumps(m,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
+          validate_extensions(p,validate(p,os.environ["REV"])[0])
+          (p/"CHANGELOG.md").write_text("# Dataset v1.1.0\n\nAdds 1,643 AI-assisted GS explanations, including six unscored records, and editorial repairs to ten question records. Permanent IDs, taxonomy and public mappings unchanged. Some answers are editorial, not official UPSC keys. Existing attempt snapshots should remain unchanged.\n")
+          PY
+          cp LICENSE.md candidate/LICENSE.md
+          cp THIRD_PARTY_NOTICES.md candidate/THIRD_PARTY_NOTICES.md
+          cat >> candidate/THIRD_PARTY_NOTICES.md <<'EOF'
+
+          GS explanation resource: AI-assisted editorial material derived with reference to mous9270/upsc, revision 3ae6b120849344bf4d9d6d07f1f9d249e7197c64 (MIT project). Individual source provenance was not independently audited. The original upstream grant remains unaffected. No raw reference explanation collection or private enrichment is distributed.
+          EOF
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/mous9270/upsc/3ae6b120849344bf4d9d6d07f1f9d249e7197c64/LICENSE >> candidate/THIRD_PARTY_NOTICES.md
+          sha256sum candidate/LICENSE.md candidate/THIRD_PARTY_NOTICES.md
+      - name: Publish after verifying draft assets byte for byte
+        run: |
+          set -euo pipefail
+          test "$REV" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+          gh release create v1.1.0 --target "$REV" --draft --title "Dataset v1.1.0" --notes-file candidate/CHANGELOG.md candidate/*
+          gh release view v1.1.0 --json isDraft,targetCommitish | jq -e --arg sha "$REV" '.isDraft and .targetCommitish==$sha'
+          gh release download v1.1.0 --dir uploaded --pattern '*'
+          diff -qr candidate uploaded
+          PYTHONPATH=scripts python3 -c 'from pathlib import Path; from stable_release import validate,validate_extensions; import os; p=Path("uploaded"); m=validate(p,os.environ["REV"])[0]; validate_extensions(p,m); assert m["release_revision"]==os.environ["REV"]'
+          gh release edit v1.1.0 --draft=false --latest
+          test "$(git ls-remote origin refs/tags/v1.1.0 | cut -f1)" = "$REV"
+      - name: Notify Study Lab
+        env:
+          DISPATCH_TOKEN: ${{ secrets.STUDY_LAB_DISPATCH_TOKEN }}
+        run: |
+          if [[ -n "$DISPATCH_TOKEN" ]]; then
+            GH_TOKEN="$DISPATCH_TOKEN" gh api --method POST repos/aalsiyodha/upsc-study-lab/dispatches -f event_type=study-database-stable-release || echo "::warning::Study Lab dispatch failed"
+          else
+            echo "::warning::Study Lab dispatch token unavailable; polling fallback"
+          fi

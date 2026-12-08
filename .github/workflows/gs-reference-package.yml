@@ -1,0 +1,22 @@
+name: GS full reference package
+on:
+  push:
+    branches: [feature/explanation-library]
+    paths: ['.github/workflows/gs-reference-package.yml','scripts/package_gs_reference_input.py']
+permissions:
+  contents: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh release download v1.0.2 --dir input --pattern questions.jsonl --pattern manifest.json
+          python3 scripts/package_gs_reference_input.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GS-Gemini-full-reference
+          path: gs-gemini-package/
+          if-no-files-found: error
