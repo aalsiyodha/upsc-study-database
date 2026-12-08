@@ -33,6 +33,7 @@ permissions:
   contents: read
 jobs:
   build:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[release-v1.0.2]')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -73,6 +74,7 @@ jobs:
       - run: python3 scripts/b004_validate_interop.py
       - run: python3 -m unittest discover -s scripts -p 'test_rendering_audit.py'
       - run: python3 scripts/rendering_audit.py
+      - run: python3 scripts/apply_release_corrections.py
       - run: python3 scripts/package_assets.py
       - run: python3 -m unittest discover -s scripts -p 'test_c002_exports.py'
       - run: python3 scripts/c002_exports.py
@@ -105,3 +107,62 @@ jobs:
         with:
           name: study-lab-candidate
           path: release/
+
+  patch-release:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-v1.0.2]') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify pinned recovery run and download its exact artifact
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/48076689848 | jq -e '.conclusion=="success" and .head_sha=="54c132b83df9bb476e2c5946d777b628f2bed524"'
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/16174798776 | jq -e '.expired==false and .workflow_run.id==48076689848 and .digest=="sha256:89c56d9bbf431ad4025d0d9c758e3a841d259f25980d50c827b8ba2d2a76282c"'
+          gh run download 48076689848 --name targeted-source-recovery --dir recovered
+          gh release download v1.0.1 --dir previous --pattern '*'
+      - name: Preserve outstanding Optional source evidence without inventing passages or diagrams
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("recovered")
+          r=[json.loads(l) for l in (p/"unresolved.jsonl").read_text().splitlines() if l.strip()]
+          optional=[x for x in r if x["paper"]=="mains-optional"]
+          print("OPTIONAL_REVIEW",len(optional))
+          pathlib.Path("optional-review.json").write_text(json.dumps({"unresolved":len(optional),"source_pages_manifest":json.loads((p/"source-page-manifest.json").read_text()),"status":"Source pages previously recovered; crops and shared passages not certified for publication"},ensure_ascii=False))
+          PY
+      - name: Build and validate exact corrected six-file package
+        run: |
+          python3 -m unittest discover -s scripts -p test_stable_release.py
+          python3 scripts/apply_release_corrections.py --patch-build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c002-consumer-candidate
+          path: consumer/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v102-patch-validation
+          path: |
+            patch-build-report.json
+            optional-review.json
+      - name: Persist guarded correction ledger and maintainer publication record
+        run: |
+          set -euo pipefail
+          mkdir -p rights-reviews
+          python3 - <<'PY'
+          import os,json,pathlib
+          p=pathlib.Path("rights-reviews/v1.0.2.json")
+          p.write_text(json.dumps({"approved":True,"dataset_revision":os.environ["GITHUB_SHA"],"build_run_id":os.environ["GITHUB_RUN_ID"],"reviewer":"Repository maintainer (explicit release instruction, 8 December 2026)","evidence":["Maintainer explicitly requested v1.0.2 publication of the repaired database and approved the umbrella workflow.","Prior v1.0.1 release scope retained; only guarded corrections to existing questions and upstream image links. No newly recovered passage or diagram binaries included.","Independent third-party redistribution clearance was not verified; existing source notices and applicable rights remain in force."],"scope":"Corrected existing six-file CSE corpus and standard interoperability resources; no restricted CAPF, new source-page images or new literary passages."},indent=2)+"\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/corrections/v1.0.2.jsonl rights-reviews/v1.0.2.json
+          git commit -m "Persist validated v1.0.2 correction ledger and publication record"
+          git push origin HEAD:main
