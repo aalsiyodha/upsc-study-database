@@ -20,3 +20,6 @@ Use scoring_eligible conservatively, preserve answer status, options, source and
 
 ## References
 README.md, ENGINE.md, INTEGRATION.md, DATA_DICTIONARY.md, TAXONOMY.md, schema/question.schema.json, docs/C003-C004.md, docs/RC1-FREEZE.md, THIRD_PARTY_NOTICES.md, LICENSE.md.
+
+## Permanent release infrastructure
+Follow RELEASE_POLICY.md. Discover stable versions using GitHub Releases latest API, pin exact tag and revision, validate six-file package hashes, schema and compatibility, resolve redirects and atomically activate with rollback. Never silently overwrite a published release or promote an experimental artifact. ConceptMap™ branding is versionless. A stable distribution does not certify semantic accuracy or official answers.

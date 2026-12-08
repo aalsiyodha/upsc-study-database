@@ -51,3 +51,6 @@ B004 formatting and CI recovery: run 47678119968 integrated 35,756 CSE items, 1,
 
 ## Consolidated 0.0.5 candidate — 2026-12-07
 C001–C004 passed (runs 47811975637, 47812290717, 47812761439); 35,756 questions, 7,605 concepts, 38,526 links, 27,504 mapped and 25,969 microtopic mapped. Pinned main baseline 19,326; no removed IDs or changed original text/options/answers. Six-file consumer package and legacy contract retained. RC2 run 47816901621 passed: 650 co-occurrence proposals, 674 Hindi candidates (41% of GS), review queues preserved. Further Hindi acquisition deferred by maintainer. Main build trigger restored and six-file export/structural audit integrated into future builds; this workflow wiring requires post-merge run verification. No independent mapping accuracy, source rights clearance or actual app runtime certification claimed. Hindi and graph proposals stay review overlays; no automatic promotion. RC1 frozen at 18c28cf0b07855542950c02ae288edf54841de88. See README and docs/RC1-FREEZE.md.
+
+## 2026-12-08 — durable release infrastructure
+Mandatory release policy introduced; approved stable GitHub Releases replace temporary artifacts as the production distribution channel once publication gates are satisfied. No existing stable release was found. Source rights review remains required. See RELEASE_POLICY.md.

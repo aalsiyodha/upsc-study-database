@@ -14,3 +14,7 @@
 - [License](LICENSE.md) and [source notices](THIRD_PARTY_NOTICES.md).
 
 Verify manifest hashes; preserve IDs and historical scoring snapshots. Candidate coverage is not accuracy. Do not treat Hindi candidates as verified translations or co-occurrence as prerequisites. Keep CAPF restricted and personal learning logic downstream. Use the custom community/institutional license; previous valid grants and third-party rights remain unaffected. Artifacts expire; retain authorized copies.
+
+## Stable release contract
+- [Release policy](RELEASE_POLICY.md): mandatory for contributors and agents.
+- [Stable releases](https://github.com/aalsiyodha/upsc-study-database/releases): use only approved versions; verify checksums and schema, preserve IDs, never auto-ingest experimental artifacts. No stable release is assumed until published.

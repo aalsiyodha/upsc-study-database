@@ -7,3 +7,6 @@ For any contributor or AI assistant working in this repository:
 5. Never store secrets or private personal data. Preserve upstream attribution and rights; do not fabricate official verification.
 6. Before ending a session, leave a resumable checkpoint, including any pending workflow run IDs and blockers if applicable.
 7. New conversations can resume with: Read AGENTS.md and the four handover files, check live repository state, and continue the highest-priority unfinished task.
+
+## Mandatory release gate
+Read [RELEASE_POLICY.md](RELEASE_POLICY.md) before changing or distributing any dataset. Every production update must follow the stable release workflow, update the changelog and compatibility metadata, preserve IDs and check the previous release. Never substitute Actions artifacts for stable releases. Keep ConceptMap™ branding versionless.

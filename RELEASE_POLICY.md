@@ -1,0 +1,9 @@
+# Dataset release policy
+
+Stable dataset versions are published through versioned GitHub Releases, never through expiring Actions artifacts. Experimental builds stay in Actions; release candidates use pre-releases. ConceptMap™ branding remains versionless.
+
+A stable release requires a successful standard build from main, structural validation, source-specific redistribution clearance and explicit maintainer approval. Stable describes the distribution contract, not a claim of perfect mapping or official answer accuracy. Never publish restricted CAPF or other uncleared content.
+
+The synchronized six-file package remains unchanged in shape. The release manifest adds dataset_version, schema_version, dataset_revision, compatibility (previous release, breaking flag and changes), and SHA-256/byte counts for all five payloads. Publish CHANGELOG.md separately with the package. Preserve IDs, redirects, prior releases and historical answer snapshots. Do not overwrite existing release assets. Breaking changes require a new major schema version and documented migration; additive compatible improvements use minor versions, corrections use patch versions. Initial release may have no predecessor. Consumers pin exact versions and verify all files before atomically switching; never fall back to experimental builds automatically.
+
+Use the manually approved stable-release workflow with a successful main build run ID and dataset tag. The workflow must reject mismatched revisions, invalid checksums, missing files, unapproved rights and existing tags. Before publishing, compare the previous stable package for removed IDs, redirected concepts, core-field changes and contract compatibility; document changes explicitly. Until the first approved release exists, the Releases page is not a production download source. See INTEGRATION.md for candidate fallback.
