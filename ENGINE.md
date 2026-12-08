@@ -18,3 +18,6 @@ ConceptMap™ is the project’s descriptive engine branding; the ™ symbol doe
 
 ## Future development and publication
 ConceptMap™ branding remains versionless. Future proprietary implementation and advanced resources are reserved and must be developed privately unless expressly approved for public distribution. Existing public code remains accessible; separation is pending. See PUBLICATION_POLICY.md.
+
+## Public engine reuse
+The designated public basic engine scripts are [map_concepts.py](scripts/map_concepts.py), [semantic_map.py](scripts/semantic_map.py), [build_relationships.py](scripts/build_relationships.py) and supporting [build_release.py](scripts/build_release.py). See LICENSE.md for their explicit community reuse grant. They are offline pipeline components, not a packaged SDK; semantic components require their Python/model dependencies and the appropriate input files. The six-file export can be consumed without running the mapping pipeline. Advanced access inquiries: [contact the maintainer](https://github.com/aalsiyodha/upsc-study-database/issues/new?title=ConceptMap%20Advanced%20access%20enquiry); no access is automatic.

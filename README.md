@@ -142,3 +142,6 @@ Stable releases also support optional, checksummed identifier, correction, relat
 
 ## Public data and engine development
 Approved basic educational datasets and integration resources remain publicly accessible without registration. Future proprietary ConceptMap™ development and advanced outputs are reserved unless expressly approved and separately licensed. See [publication policy](PUBLICATION_POLICY.md) and [licence](LICENSE.md). Prior valid grants and upstream rights remain unaffected.
+
+## ConceptMap™ access
+The designated basic mapping scripts are publicly reusable under the community licence; see [engine reuse](ENGINE.md#public-engine-reuse). For private ConceptMap™ Advanced access or separate licensing enquiries, [contact the maintainer](https://github.com/aalsiyodha/upsc-study-database/issues/new?title=ConceptMap%20Advanced%20access%20enquiry). Do not post confidential details in public issues. A dedicated email will be added once confirmed.
