@@ -1,0 +1,26 @@
+name: Prelims priority question repairs
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix/question-structural-repair]
+    paths: ['.github/workflows/prelims-repair.yml','scripts/repair_prelims_priority.py']
+permissions:
+  contents: read
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  apply-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p prior
+          gh run download 48064075163 --name repaired-question-corpus --dir prior
+          python3 scripts/repair_prelims_priority.py
+          cat next-repair/report.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prelims-priority-repaired-corpus
+          path: next-repair/
