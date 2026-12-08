@@ -1,0 +1,41 @@
+name: Dataset gap audit umbrella
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dataset-gap-audit.yml'
+      - 'scripts/dataset_gap_audit.py'
+      - 'scripts/test_dataset_gap_audit.py'
+  release:
+    types: [published]
+permissions:
+  contents: read
+concurrency:
+  group: dataset-gap-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test audit
+        run: python3 -m unittest discover -s scripts -p test_dataset_gap_audit.py
+      - name: Download latest published corpus
+        run: |
+          set -euo pipefail
+          tag=$(gh release view --json tagName --jq .tagName)
+          gh release download "$tag" --dir input --pattern manifest.json --pattern questions.jsonl --pattern question-mappings.jsonl
+          if gh release view "$tag" --json assets --jq '.assets[].name' | grep -qx explanations.jsonl; then
+            gh release download "$tag" --dir input --pattern explanations.jsonl
+          fi
+      - name: Audit and prepare gap-only handoff
+        run: python3 scripts/dataset_gap_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dataset-gap-audit
+          path: gap-audit/
+          retention-days: 30
