@@ -1,0 +1,37 @@
+name: Content integrity repair
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix/content-integrity]
+    paths: ['.github/workflows/content-integrity.yml','scripts/content_integrity.py','scripts/test_content_integrity.py']
+permissions:
+  contents: read
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m unittest discover -s scripts -p 'test_content_integrity.py'
+          python3 -m unittest discover -s scripts -p 'test_apply_structural_repairs.py'
+          python3 -m unittest discover -s scripts -p 'test_b004_content_layout.py'
+  repair-and-validate:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p prior
+          gh run download 48065219457 --name prelims-priority-repaired-corpus --dir prior
+          python3 scripts/content_integrity.py
+          cp -r prior/assets integrity/
+          cp prior/image-assets.json integrity/
+          cat integrity/report.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: content-integrity-repaired-corpus
+          path: integrity/
