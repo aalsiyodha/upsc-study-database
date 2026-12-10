@@ -18,16 +18,16 @@
     {
       "year": 2013,
       "release_records": 79,
-      "explanations_drafted": 0,
-      "source_holds": 0,
-      "not_yet_accounted_for": 79
+      "explanations_drafted": 57,
+      "source_holds": 22,
+      "not_yet_accounted_for": 0
     },
     {
       "year": 2014,
       "release_records": 79,
-      "explanations_drafted": 0,
-      "source_holds": 0,
-      "not_yet_accounted_for": 79
+      "explanations_drafted": 45,
+      "source_holds": 34,
+      "not_yet_accounted_for": 0
     },
     {
       "year": 2015,
@@ -39,16 +39,16 @@
     {
       "year": 2016,
       "release_records": 80,
-      "explanations_drafted": 0,
-      "source_holds": 0,
-      "not_yet_accounted_for": 80
+      "explanations_drafted": 68,
+      "source_holds": 12,
+      "not_yet_accounted_for": 0
     },
     {
       "year": 2017,
       "release_records": 79,
-      "explanations_drafted": 0,
-      "source_holds": 0,
-      "not_yet_accounted_for": 79
+      "explanations_drafted": 63,
+      "source_holds": 16,
+      "not_yet_accounted_for": 0
     },
     {
       "year": 2018,
@@ -109,8 +109,8 @@
   ],
   "totals": {
     "release_records": 1189,
-    "explanations_drafted": 457,
-    "source_holds": 175,
-    "not_yet_accounted_for": 557
+    "explanations_drafted": 690,
+    "source_holds": 259,
+    "not_yet_accounted_for": 240
   }
 }
