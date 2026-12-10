@@ -1,0 +1,119 @@
+{
+"gs1":{
+"History and Culture":{
+"Ancient India":"ancient india;indus valley;harappan;vedic period;mauryan;gupta empire;ancient civilisation",
+"Art and Architecture":"temple architecture;rock cut;rock-cut;sculpture;indian art;architecture;paintings;stupa;art forms",
+"Literature and Heritage":"indian literature;sanskrit literature;literary tradition;cultural heritage;heritage sites",
+"Medieval India":"medieval india;delhi sultanate;mughal;vijayanagara;bhakti movement;sufi movement",
+"Colonial Rule":"colonial rule;british rule;colonial economy;east india company;deindustrialisation;land revenue",
+"Freedom Struggle":"freedom struggle;national movement;independence movement;mahatma gandhi;non cooperation;civil disobedience;quit india;revolutionaries",
+"Post Independence":"post independence;post-independence;integration of princely states;reorganisation of states;partition of india",
+"World History":"industrial revolution;world war;french revolution;american revolution;decolonisation;colonialism;unification of germany;unification of italy;communism;imperialism"
+},
+"Indian Society":{
+"Social Diversity":"indian society;social diversity;unity in diversity;multiculturalism;pluralism",
+"Caste and Social Structure":"caste system;caste discrimination;caste identity;social stratification;social mobility;tribal communities",
+"Women and Gender":"women empowerment;women's empowerment;patriarchy;gender inequality;gender discrimination;women's movement;working women;gender roles",
+"Population and Migration":"population growth;population dynamics;demographic transition;demographic dividend;migration;ageing population",
+"Poverty and Development":"poverty;social exclusion;human development;social empowerment",
+"Urbanisation":"urbanisation;urbanization;urban growth;urban poverty;slums;urbanisation problems",
+"Globalisation and Society":"globalisation;globalization;changing family;family structure;social change",
+"Communalism Regionalism Secularism":"communalism;regionalism;secularism;religious diversity"
+},
+"Geography":{
+"Geomorphology":"plate tectonics;continental drift;earthquake;volcano;volcanism;landforms;erosion;geomorphology",
+"Climatology":"monsoon;jet stream;cyclone;el nino;la nina;temperature inversion;climatic regions;heat wave;atmospheric circulation",
+"Oceanography":"ocean currents;ocean circulation;ocean temperature;ocean salinity;coral reefs;marine resources;tsunami",
+"Water Resources":"groundwater;ground water;water scarcity;water stress;water resources;water crisis;river systems;river interlinking;watershed;freshwater;water availability;water bodies",
+"Cryosphere":"himalayan glaciers;glacier;glacial retreat;cryosphere;ice sheets;polar ice;glacial lake",
+"Resource Distribution":"natural resources;mineral resources;resource distribution;coal deposits;oil reserves;iron ore;distribution of resources",
+"Industrial Location":"industrial location;location of industries;industrial regions;manufacturing industries;industrial corridors",
+"Physical Features":"mountain ranges;western ghats;eastern ghats;himalayas;coastal plains;desertification;soil erosion;physical geography",
+"Human Geography":"settlement patterns;human settlements;population distribution;urban settlements;human geography",
+"Geographical Changes":"changes in geographical features;urban flooding;coastal erosion;sea level rise;land degradation"
+}},
+"gs2":{
+"Polity and Constitution":{
+"Constitutional Foundations":"constitution;constitutionalism;basic structure;constitutional morality;constitutional amendment;preamble;fundamental rights;directive principles",
+"Federalism":"federalism;centre state;center state;centre-state;interstate;inter-state;cooperative federalism;fiscal federalism;river water disputes",
+"Parliament and Legislature":"parliament;legislature;parliamentary committees;rajya sabha;lok sabha;anti defection;anti-defection;parliamentary accountability",
+"Executive":"prime minister;president of india;governor;council of ministers;executive accountability",
+"Judiciary":"judiciary;judicial review;judicial independence;judicial appointments;judicial activism;public interest litigation;supreme court",
+"Local Government":"panchayati raj;panchayat;urban local bodies;local government;municipalities;decentralisation",
+"Elections":"electoral reforms;election commission;representation of the people;electoral bonds;elections",
+"Constitutional and Statutory Bodies":"finance commission;comptroller and auditor general;national human rights commission;constitutional bodies;statutory bodies;tribunals",
+"Comparative Constitution":"comparative constitution;constitutional system;separation of powers;checks and balances"
+},
+"Governance and Social Justice":{
+"Transparency and Accountability":"right to information;social audit;citizen charter;citizens charter;transparency;accountability;whistleblower",
+"E Governance and Administration":"e-governance;e governance;digital governance;public service delivery;citizen centric;bureaucracy;civil services",
+"Civil Society":"civil society;non governmental organisations;non-governmental organisations;ngo;pressure groups;self help groups;self-help groups",
+"Welfare Schemes":"welfare schemes;vulnerable sections;social protection;social justice;welfare programmes;beneficiaries",
+"Health":"public health;healthcare;health care;health services;health infrastructure;universal health;malnutrition",
+"Education":"education policy;higher education;school education;learning outcomes;education system;education access",
+"Poverty and Hunger":"poverty alleviation;hunger;food insecurity;nutrition;poverty",
+"Gender and Vulnerable Groups":"women empowerment;child rights;persons with disabilities;scheduled castes;scheduled tribes;gender justice;elderly"
+},
+"International Relations":{
+"Neighbourhood":"neighbourhood;neighborhood;india and pakistan;india china;india nepal;india bangladesh;india sri lanka;india maldives;india bhutan;india myanmar",
+"Regional Groupings":"saarc;bimstec;asean;quad;brics;sco;g20;european union;regional cooperation;indo pacific;indo-pacific",
+"Global Institutions":"united nations;un security council;security council;world trade organization;world trade organisation;international institutions;multilateralism",
+"Bilateral Relations":"bilateral relations;india us;india usa;india russia;india japan;india france;india israel;india africa;strategic partnership",
+"Foreign Policy":"foreign policy;strategic autonomy;non alignment;non-alignment;international relations;diplomacy;global south",
+"Diaspora":"indian diaspora;diaspora;overseas indians",
+"International Agreements":"international agreements;international treaties;trade agreements;international conventions;global governance"
+}},
+"gs3":{
+"Economy":{
+"Growth and Development":"economic growth;inclusive growth;economic development;gdp;development strategy;human capital",
+"Employment":"employment generation;unemployment;jobless growth;labour market;labor market;informal sector;skill development",
+"Public Finance":"fiscal deficit;public expenditure;taxation;goods and services tax;gst;budget;fiscal policy;public debt",
+"Money and Banking":"monetary policy;inflation;banking sector;non performing assets;non-performing assets;reserve bank;financial inclusion;credit",
+"Industry and Investment":"industrial policy;manufacturing;investment models;foreign direct investment;fdi;liberalisation;liberalization;privatisation;privatization",
+"Infrastructure":"infrastructure;public private partnership;public-private partnership;logistics;ports;railways;energy infrastructure;investment models",
+"External Sector":"balance of payments;exchange rate;exports;imports;trade deficit;international trade"
+},
+"Agriculture":{
+"Cropping Systems":"cropping pattern;crop diversification;agricultural productivity;cropping systems;agro-climatic;agroclimatic",
+"Irrigation and Water Efficiency":"irrigation;micro irrigation;drip irrigation;water use efficiency;watershed management;agricultural water;irrigation systems",
+"Farm Economics":"minimum support price;msp;farm subsidies;agricultural marketing;farm income;agricultural markets;agricultural credit",
+"Food Security":"food security;public distribution system;buffer stocks;food subsidy;food processing;food supply chain;storage of food",
+"Land Reforms":"land reforms;land holdings;land fragmentation;tenancy reforms;land leasing",
+"Agricultural Technology":"precision agriculture;agricultural technology;digital agriculture;genetically modified crops;agricultural research;animal husbandry"
+},
+"Environment and Disaster Management":{
+"Biodiversity":"biodiversity;ecosystem;wildlife conservation;protected areas;species conservation;forest conservation",
+"Climate Change":"climate change;global warming;climate adaptation;climate mitigation;carbon markets;greenhouse gas;net zero",
+"Pollution":"pollution;air pollution;water pollution;plastic waste;solid waste;environmental degradation",
+"Conservation and Assessment":"environmental impact assessment;eia;environmental conservation;water conservation;wetlands;environmental governance",
+"Energy Transition":"renewable energy;solar energy;wind energy;green hydrogen;energy security;clean energy",
+"Disaster Management":"disaster management;disaster resilience;disaster risk;disaster preparedness;early warning;flood management;urban floods;landslides"
+},
+"Science and Technology":{
+"Digital Technologies":"artificial intelligence;machine learning;quantum computing;information technology;digital technology;semiconductors;robotics",
+"Space Technology":"space technology;space programme;satellite;isro;space exploration",
+"Biotechnology":"biotechnology;genetic engineering;gene editing;crispr;vaccines;genomics",
+"Research and Innovation":"research and development;intellectual property;patents;indigenisation;indigenization;nanotechnology"
+},
+"Internal Security":{
+"Terrorism and Extremism":"terrorism;terror financing;terrorist;left wing extremism;left-wing extremism;naxalism;radicalisation",
+"Border Management":"border management;border security;infiltration;cross border;cross-border;coastal security",
+"Cyber Security":"cyber security;cybersecurity;cyber crime;cybercrime;cyber attacks;information warfare",
+"Organised Crime":"organised crime;organized crime;money laundering;drug trafficking;human trafficking;illicit finance",
+"Security Institutions":"security forces;intelligence agencies;internal security;police reforms;insurgency"
+}},
+"gs4":{
+"Ethics and Human Interface":{
+"Ethical Foundations":"ethics;ethical principles;morality;moral values;human values;ethical conduct",
+"Attitude and Aptitude":"attitude;aptitude;persuasion;social influence;behaviour;behavior",
+"Emotional Intelligence":"emotional intelligence;emotional quotient;empathy;compassion",
+"Moral Thinkers":"moral thinkers;moral philosophers;kant;aristotle;gandhi;confucius;utilitarianism",
+"Public Service Values":"integrity;impartiality;objectivity;non partisanship;non-partisanship;dedication to public service;tolerance"
+},
+"Ethics in Governance":{
+"Probity":"probity;corruption;ethical governance;public funds;code of conduct;code of ethics",
+"Accountability":"accountability;transparency;right to information;citizen charter;work culture",
+"Ethical Dilemmas":"ethical dilemma;conflict of interest;ethical decision;ethical issues;whistleblowing",
+"Case Studies":"case study;ethical dilemma;course of action;options available;what would you do;ethical issues involved"
+}}
+}
