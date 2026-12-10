@@ -1,0 +1,24 @@
+name: USDS CSAT repair candidate
+on:
+  push:
+    branches: [data/csat-source-repairs]
+    paths: ['scripts/build_usds_csat_repair.py','.github/workflows/usds-csat-repair.yml','data/corrections/csat-source-repairs-v1.2.0.jsonl']
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh release download v1.2.0 --dir previous --pattern '*'
+          gh release download csat-explanations-v1.0.0 --dir companion --pattern '*'
+          python3 -m unittest discover -s scripts -p test_apply_csat_source_corrections.py
+          python3 scripts/build_usds_csat_repair.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: usds-csat-repair-candidate
+          path: repair-candidate/
+          if-no-files-found: error
