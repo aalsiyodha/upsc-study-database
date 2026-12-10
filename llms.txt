@@ -10,3 +10,5 @@ Application-independent UPSC question corpus and basic ConceptMap™ mapping pip
 Core files: questions.jsonl, taxonomy.json, question-mappings.jsonl, knowledge-graph.jsonl, papers.json, manifest.json. Validate checksums and stable IDs. Optional resources exist only when listed in manifest.optional_resources; do not assume a related-question index is present. Preserve math and tables, render rather than print markup, flag missing dependencies. Candidate associations are not verified truth. Restricted CAPF excluded.
 
 Free eligible non-commercial use with attribution; commercial and institutional use requires prior written permission. Contact conceptmapengine@gmail.com. Advanced access is separate.
+
+Future stable releases must include latest validated public GS and CSAT explanations under the same release tag (not separate add-ons). Follow USDS.md and RELEASE_POLICY.md; verify revision, content bindings, coverage and official/editorial separation. Automation must be verified before claiming enforcement.
