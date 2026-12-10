@@ -1,0 +1,30 @@
+name: Concept Map M13 RC2 editorial closure
+on:
+  push:
+    branches: [research/mains-paper-topic-mapping]
+    paths: ['scripts/experiment_mains_m13_rc2.py','.github/workflows/mains-topic-m13-rc2.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify pinned inputs
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/48605610542 | jq -e '.conclusion=="success" and .head_sha=="283c42b9ff040bb540d019642c5e80ee7424f523"'
+          gh run download 48605610542 --name concept-map-mains-m13-rc1 --dir m13
+          gh release download v1.2.0 --dir previous --pattern '*'
+          echo 'fd0ba1f8885e3fad76b49821159ac5028969de8e07727e7ba3a3a9669d82b53d  previous/questions.jsonl' | sha256sum -c -
+      - run: python3 scripts/experiment_mains_m13_rc2.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: concept-map-mains-m13-rc2
+          path: m13-rc2/
+          if-no-files-found: error
