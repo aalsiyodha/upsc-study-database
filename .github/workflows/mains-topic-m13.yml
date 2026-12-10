@@ -1,0 +1,30 @@
+name: Concept Map M13 final hardening
+on:
+  push:
+    branches: [research/mains-paper-topic-mapping]
+    paths: ['scripts/experiment_mains_m13.py','.github/workflows/mains-topic-m13.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  harden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify pinned candidate and stable corpus
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/48604910979 | jq -e '.conclusion=="success" and .head_sha=="285abbfceeea2b9fba18bfdc822921df2a0b4250"'
+          gh run download 48604910979 --name mains-m12-adjudicated-candidate --dir m12
+          gh release download v1.2.0 --dir previous --pattern '*'
+          echo 'fd0ba1f8885e3fad76b49821159ac5028969de8e07727e7ba3a3a9669d82b53d  previous/questions.jsonl' | sha256sum -c -
+      - run: python3 scripts/experiment_mains_m13.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: concept-map-mains-m13-rc1
+          path: m13/
+          if-no-files-found: error
