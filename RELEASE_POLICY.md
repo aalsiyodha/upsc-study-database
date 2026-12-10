@@ -28,3 +28,6 @@ Before approved publication, retain the exact applicable licence version and SHA
 
 ## Eligibility policy
 See [ELIGIBILITY.md](ELIGIBILITY.md). Revalidate eligibility after source corrections in every candidate build. The dedicated v1.2.0 main migration workflow validates the immutable predecessor and preserves content and licence bytes before publication; its optional eligibility-audit.json is an approved public metadata report.
+
+## Governing standard
+[USDS v1.0](USDS.md) is normative for future releases. Canonical main-build provenance and sole stable base publication are required; separately pinned non-latest companions are allowed. Existing historical releases are immutable. USDS gate automation is phased; do not claim a gate passed without evidence.
