@@ -63,3 +63,5 @@ Public basic dataset remains accessible; future proprietary engine development i
 2026-12-08: public community licence v2.0 strengthens reserved rights, attribution, commercial permissions and prospective termination; prior grants unaffected. Rights evidence policy recorded; legal review and automated evidence-gate implementation pending. No dataset release published by this change.
 
 2026-12-08: added rendering audit and consumer contract following Statistics PDF feedback. Audit is heuristic and does not recover missing reference assets. Main build and rights clearance pending; no stable publication yet.
+
+2026-12-10: USDS v1.0 adopted on main. Latest base v1.2.0; PR #5 merged and CSAT companion v1.0.0 published separately (1,189 notes, 328 review-required). PR #4 canonical publisher and PR #6 24 CSAT source repairs require USDS reconciliation. Next base release held for targeted CSAT review and maintainer approval.

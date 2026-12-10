@@ -1,0 +1,10 @@
+{
+  "paper": "prelims-csat",
+  "year": 2013,
+  "source_booklet_series": "A",
+  "source_question_number": 45,
+  "answer": "C",
+  "reason": "No stable v1.2.0 canonical record: Q45 is a visual question. Similar record explicitly tagged [2013/46], official answer B, is assigned only to Q46. Do not attach Q45 to Q46 or count this source gap inside 79 stable rows.",
+  "answer_key_url": "https://iasexamportal.com/sites/default/files/Official-Answer-Key-UPSC-Civil-Services-Pre-Exam-2013-CSAT-Paper-2-Series-A.jpeg",
+  "question_paper_url": "https://upsc2ias.com/evaluation/api/v1/user/exams/upsc-cse/cycles/2013/papers/prelims-csat/pdf"
+}

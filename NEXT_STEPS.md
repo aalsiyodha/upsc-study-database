@@ -60,3 +60,6 @@ Before new proprietary ConceptMap™ development, establish and verify a separat
 Before first stable release, implement automated licence-version/hash packaging and verify asset-specific rights notices; obtain maintainer clearance and consider Indian IP counsel review of v2.0.
 
 Review rendering-summary.json and rendering-review.jsonl from the next successful main build; recover source dependencies where verified and cleared. Prepare v1.0.0 only after revision-specific redistribution clearance.
+
+## 2026-12-10 priorities (supersede historical release TODOs)
+USDS.md governs. Reconcile PR #4 with the separate CSAT companion lane and current main validators; integrate PR #6 repairs with rendering/eligibility and explanation dependency checks. Audit 328 CSAT review reasons, resolve source/key conflicts before next stable release. Do not release until approved. Add resource schemas, quality report and consumer regression gates progressively.

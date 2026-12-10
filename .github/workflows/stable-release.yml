@@ -109,7 +109,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          args=(--candidate candidate --tag "$TAG" --schema "$SCHEMA" --revision "$REV" --release-revision "$(git rev-parse HEAD)" --run-id "$RUN_ID" --rights "$RIGHTS")
+          args=(--candidate candidate --tag "$TAG" --schema "$SCHEMA" --revision "$REV" --release-revision "$(git rev-parse HEAD)" --run-id "$RUN_ID" --rights "$RIGHTS" --require-explanations)
           # Optional index is never rebound to a different source hash without evidence.
           if [[ -f legacy/question-relationships.json && -f legacy/questions.jsonl ]] && python3 -c 'import hashlib,json; from pathlib import Path; assert json.loads(Path("legacy/question-relationships.json").read_text())["corpus_sha256"] == hashlib.sha256(Path("legacy/questions.jsonl").read_bytes()).hexdigest()'; then
             args+=(--related legacy/question-relationships.json --source-questions legacy/questions.jsonl)

@@ -20,3 +20,9 @@ Preserve original authorship evidence, rights notices and exact release licence 
 
 ## Canonical provenance
 Follow [the permanent stable release contract](docs/STABLE-RELEASE-CONTRACT.md). Internal workflows must only produce candidate artifacts; build-release.yml is the permanent provenance identity and stable-release.yml is the sole publisher. Do not add version-specific publishers or notifications. Run release contract tests before merge.
+
+## Governing standard
+[USDS v1.0](USDS.md) governs all database changes, reviews and publication. Apply its release gates and disclose incomplete implementation. Follow the rights and private-IP policies as well. Do not publish a stable update until the maintainer approves the exact candidate.
+
+## Mandatory explanation release checklist
+For every request to generate a new stable release, follow the USDS-06/07 integrated explanation amendment: reconcile latest approved GS/CSAT explanations and adjudications, include them in the same stable tag, validate bindings and coverage against the predecessor, and block approval if mandatory assets are missing or stale. Never treat a separate companion as completion. Disclose implementation gaps; do not claim automation or semantic verification without evidence.
