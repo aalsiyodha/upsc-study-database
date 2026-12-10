@@ -75,7 +75,60 @@ def validate(folder, revision=None):
     return m, qs, nodes, redirects, pairs, triples
 
 OPTIONAL_REQUIRED = {"identifiers.json", "corrections.json", "relationship-types.json"}
-OPTIONAL_ALLOWED = OPTIONAL_REQUIRED | {"question-relationships.json", "explanations.jsonl", "eligibility-audit.json"}
+CSAT_EXPLANATIONS = "csat-explanations.jsonl"
+CSAT_PAPER = "prelims-csat"
+OPTIONAL_ALLOWED = OPTIONAL_REQUIRED | {"question-relationships.json", "explanations.jsonl", "eligibility-audit.json", CSAT_EXPLANATIONS}
+
+CSAT_LETTERS = {"A", "B", "C", "D"}
+CSAT_CLEAN_FIELDS = {"question_id", "answer", "status", "explanation"}
+CSAT_REVIEW_FIELDS = {"review_reasons", "explanation_applies_to", "official_accepted_answers"}
+
+def validated_csat_explanations(rows, questions, *, authoring=False):
+    expected = {i for i,q in questions.items() if q.get("paper") == CSAT_PAPER}
+    entries = index(rows, "question_id")
+    require(bool(expected) and entries.keys() == expected, "CSAT explanation coverage mismatch")
+    clean = []
+    for i, r in sorted(entries.items()):
+        answer = questions[i].get("answer")
+        clean_status = "unscored" if answer is None else "ok"
+        status = r.get("status", clean_status if authoring else None)
+        review = status == "review_required"
+        public_fields = CSAT_CLEAN_FIELDS | (CSAT_REVIEW_FIELDS if review else set())
+        require("answer" in r and r["answer"] == answer and
+                (answer is None or isinstance(answer, str) and answer in CSAT_LETTERS) and
+                (review or status == clean_status) and
+                isinstance(r.get("explanation"), str) and r["explanation"].strip() and
+                "short_explanation" not in r and "detailed_explanation" not in r and
+                (review or not CSAT_REVIEW_FIELDS.intersection(r)) and
+                (authoring or set(r) == public_fields),
+                "invalid CSAT explanation: " + i)
+        row = {"question_id": i, "answer": answer, "status": status,
+               "explanation": r["explanation"].strip()}
+        if review:
+            reasons, accepted = r.get("review_reasons"), r.get("official_accepted_answers")
+            require(isinstance(reasons, list) and bool(reasons)
+                    and all(isinstance(reason, str) and reason.strip() for reason in reasons)
+                    and r.get("explanation_applies_to") == "official_booklet"
+                    and isinstance(accepted, list)
+                    and all(isinstance(letter, str) and letter in CSAT_LETTERS for letter in accepted)
+                    and len(set(accepted)) == len(accepted),
+                    "invalid CSAT review metadata: " + i)
+            # Editorial context is not a scoring override, even when the letters disagree.
+            row.update(review_reasons=[reason.strip() for reason in reasons],
+                       explanation_applies_to="official_booklet",
+                       official_accepted_answers=accepted)
+        clean.append(row)
+    return clean
+
+def emit_csat_explanations(folder, manifest, questions, source):
+    rows = validated_csat_explanations(lines(source), questions, authoring=True)
+    raw = "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows).encode("utf-8")
+    (folder / CSAT_EXPLANATIONS).write_bytes(raw)
+    manifest["optional_resources"][CSAT_EXPLANATIONS] = {
+        "schema_version": 1, "dataset_revision": manifest["dataset_revision"],
+        "scope": CSAT_PAPER, "corpus_sha256": manifest["resources"]["questions.jsonl"]["sha256"],
+        "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "records": len(rows),
+    }
 
 def validate_extensions(folder, manifest):
     specs = manifest.get("optional_resources")
@@ -94,6 +147,15 @@ def validate_extensions(folder, manifest):
             require(info.get("records") == len(ex) and set(ex) == {i for i,q in qs.items() if q.get("paper") == "prelims-gs1"}, "explanation coverage mismatch")
             for i,r in ex.items():
                 require(r.get("answer") == qs[i].get("answer") and r.get("status") in {"ok","unscored"} and (r["status"] == "unscored") == (r["answer"] is None) and all(isinstance(r.get(k),str) and r[k].strip() for k in ("short_explanation","detailed_explanation")), "invalid explanation: "+i)
+            continue
+        if name == CSAT_EXPLANATIONS:
+            require(info.get("schema_version") == 1 and info.get("scope") == CSAT_PAPER
+                    and info.get("dataset_revision") == manifest["dataset_revision"]
+                    and info.get("corpus_sha256") == manifest["resources"]["questions.jsonl"]["sha256"],
+                    "CSAT explanation revision/scope mismatch")
+            qs = index(lines(folder / "questions.jsonl"), "id")
+            ex = validated_csat_explanations(lines(folder / name), qs)
+            require(info.get("records") == len(ex), "CSAT explanation count mismatch")
             continue
         payload = json.loads(raw)
         require(info.get("schema_version") == payload.get("schema_version") == 1
@@ -127,7 +189,7 @@ def compare(old, new):
         "graph_edges_added":len(ng-og), "graph_edges_removed":len(og-ng)
     }
 
-def prepare(folder, previous, tag, schema, revision, run_id, rights, changelog, breaking, related=None, source_questions=None, release_revision=None):
+def prepare(folder, previous, tag, schema, revision, run_id, rights, changelog, breaking, related=None, source_questions=None, release_revision=None, csat_explanations=None):
     require({p.name for p in folder.iterdir()} == FILES, "candidate must contain exactly six files")
     require(tag.startswith("v"), "tag must be vMAJOR.MINOR.PATCH")
     dv = version(tag[1:])
@@ -181,6 +243,8 @@ def prepare(folder, previous, tag, schema, revision, run_id, rights, changelog, 
     else:
         source_info = None
     m["optional_resources"] = build_extensions(folder,current,old,previous,load(related) if related is not None else None,source_info)
+    if csat_explanations is not None:
+        emit_csat_explanations(folder, m, current[1], csat_explanations)
     (folder/"manifest.json").write_text(json.dumps(m,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
     counts = {k:len(v) if isinstance(v,(list,dict)) else v for k,v in changes.items()}
     text = "# Dataset changelog\n\n## "+notes.rstrip()+"\n\n"
@@ -204,9 +268,10 @@ def main():
     p.add_argument("--breaking",action="store_true")
     p.add_argument("--related",type=pathlib.Path)
     p.add_argument("--source-questions",type=pathlib.Path)
+    p.add_argument("--csat-explanations",type=pathlib.Path)
     a=p.parse_args()
     prepare(a.candidate,a.previous,a.tag,a.schema,a.revision,a.run_id,load(a.rights),
-            a.changelog.read_text(encoding="utf-8"),a.breaking,a.related,a.source_questions,a.release_revision)
+            a.changelog.read_text(encoding="utf-8"),a.breaking,a.related,a.source_questions,a.release_revision,a.csat_explanations)
     print("STABLE_RELEASE_VALIDATED",a.tag,a.revision)
 
 if __name__=="__main__":

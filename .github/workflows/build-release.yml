@@ -35,7 +35,7 @@ permissions:
   contents: read
 jobs:
   build:
-    if: github.event_name != 'push' || (!contains(github.event.head_commit.message, '[release-v1.0.2]') && !contains(github.event.head_commit.message, '[release-v1.1.0]'))
+    if: github.event_name != 'push' || (!contains(github.event.head_commit.message, '[release-v1.0.2]') && !contains(github.event.head_commit.message, '[release-v1.1.0]') && !contains(github.event.head_commit.message, '[release-csat-explanations-v1.0.0]'))
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -194,3 +194,82 @@ jobs:
         with:
           name: gs-v110-main-validated
           path: candidate/
+
+  csat-companion-build:
+    if: github.repository == 'aalsiyodha/upsc-study-database' && github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release-csat-explanations-v1.0.0]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Retrieve and validate pinned stable predecessor
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh release view --json tagName --jq .tagName)" = v1.2.0
+          test "$(gh api repos/$GITHUB_REPOSITORY/commits/v1.2.0 --jq .sha)" = 869200589fcad169f0ba95a1cad64ff2de97427b
+          gh release download v1.2.0 --dir previous --pattern '*'
+          python3 -m unittest discover -s scripts -p test_stable_release.py
+      - name: Assemble and validate companion
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assembled
+          python3 scripts/assemble_csat_release.py --corpus previous/questions.jsonl --manifest previous/manifest.json --drafts data/explanations --output assembled/csat-explanations.jsonl
+          python3 scripts/build_csat_companion.py --previous previous --source assembled/csat-explanations.jsonl --output companion
+      - uses: actions/upload-artifact@v4
+        with:
+          name: csat-explanations-v1.0.0-companion
+          path: companion/
+          if-no-files-found: error
+
+  csat-companion-publish:
+    if: github.repository == 'aalsiyodha/upsc-study-database' && github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release-csat-explanations-v1.0.0]')
+    needs: csat-companion-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    concurrency:
+      group: stable-dataset-release
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: csat-explanations-v1.0.0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: csat-explanations-v1.0.0-companion
+          path: companion
+      - name: Publish immutable optional companion without switching latest stable
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_SHA" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+          test "$(gh release view --json tagName --jq .tagName)" = v1.2.0
+          test "$(gh api repos/$GITHUB_REPOSITORY/commits/v1.2.0 --jq .sha)" = 869200589fcad169f0ba95a1cad64ff2de97427b
+          test -z "$(git ls-remote origin "refs/tags/$TAG")"
+          releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100")
+          jq -se --arg tag "$TAG" 'all(.[][]; .tag_name != $tag)' <<<"$releases"
+          gh release download v1.2.0 --dir previous --pattern '*'
+          python3 scripts/build_csat_companion.py --previous previous --output companion --verify
+          gh release create "$TAG" --target "$GITHUB_SHA" --draft --prerelease --latest=false --title "CSAT explanations 1.0.0 (companion to Database v1.2.0)" --notes-file companion/README.md companion/*
+          gh release view "$TAG" --json isDraft,isPrerelease,targetCommitish | jq -e --arg sha "$GITHUB_SHA" '.isDraft and .isPrerelease and .targetCommitish == $sha'
+          gh release download "$TAG" --dir uploaded --pattern '*'
+          diff -qr companion uploaded
+          python3 scripts/build_csat_companion.py --previous previous --output uploaded --verify
+          test "$(gh release view --json tagName --jq .tagName)" = v1.2.0
+          test "$GITHUB_SHA" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+          gh release edit "$TAG" --draft=false --prerelease --latest=false
+          gh release view "$TAG" --json isDraft,isPrerelease | jq -e '.isDraft == false and .isPrerelease == true'
+          test "$(gh api repos/$GITHUB_REPOSITORY/commits/$TAG --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh release view --json tagName --jq .tagName)" = v1.2.0
