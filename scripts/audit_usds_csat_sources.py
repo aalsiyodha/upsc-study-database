@@ -12,8 +12,8 @@ def download(url):
  name=hashlib.sha256(u.encode()).hexdigest()[:20]
  p=out/name
  if not p.exists():
-  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; USDS source audit)'}),timeout=35) as f:raw=f.read(25*1024*1024+1)
-  if len(raw)>25*1024*1024:raise ValueError('source too large')
+  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; USDS source audit)'}),timeout=35) as f:raw=f.read(80*1024*1024+1)
+  if len(raw)>80*1024*1024:raise ValueError('source too large')
   p.write_bytes(raw)
  raw=p.read_bytes()
  if raw.startswith(b'%PDF'):
@@ -34,6 +34,10 @@ def year_task(item):
    if h.get(k):urls.add(urllib.parse.urldefrag(h[k])[0])
  urls.add('https://habitatias.com/upsc/csat/year/'+str(year)+'/')
  urls.add('https://www.firstprinciplesias.com/resources/prelims-pyqs/csat/'+str(year))
+ urls.add('https://www.writeupsc.app/upsc-csat-pyq/'+str(year))
+ urls.add('https://www.ungist.com/uploads/pdfs/UPSC_CSAT_'+str(year)+'_Question_Paper_with_Answer_Key.pdf')
+ if year==2021:urls.add('https://forumias.com/blog/download-pdf-upsc-cse-prelims-2021-csat-question-paper/')
+ if year==2025:urls.add('https://www.drishtiias.com/images/pdf/02%20CSAT%20UPSC%202025_Answer%20Key_Eng.pdf')
  results=[]
  for u in sorted(urls):
   try:results.append(download(u))
