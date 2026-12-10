@@ -25,3 +25,12 @@ Sources: [Series A booklet](https://www.upsc.gov.in/uploads/2026/07/general-stud
 - Q74 (`cse-c067fd6f689cc81ce12b5208`): official expression is 2 to the power 192; corpus gives 21 to the power 92, whose residue is not the official option. Restore source expression.
 - Q75 (`cse-67daa72b0652a8ee0a52f4c7`): official distractor A is DACB; corpus gives DACE. Correct option D agrees, but the displayed option set needs repair.
 - Q79 (`cse-763943ab7cf0e76725fab002`): the first two face dimensions omit numbers in the corpus. Restore 7×5 and 5×3 respectively before attaching the explanation.
+
+## Additional issues found on direct passage review
+
+- Q1 (`cse-f1cd5e5ef8f776fb592f0ce8`): the official passage says **75%** of the population; the released passage omits the percentage.
+- Q2 (`cse-88e6099c36643d0745670cfd`): the published productivity range is garbled as “S-IS%”; official source says 5–15%.
+- Q3 (`cse-682086b675461e7b61a19bec`): official option C includes “taking” and option D includes “up with”; both are absent in the corpus.
+- Q21 (`cse-2d8a4bb08e204830436735a5`): the official passage gives **15** years as the old-vehicle threshold; the corpus gives **13**. Its correct option also reads “hut” instead of “but.”
+- Q31 (`cse-b4892ddbc61180e043f3c240`): shared official passage gives “50 per cent”; corpus reads “SO per cent.”
+- Q32 (`cse-2f3e942210545434cf1592fa`): same corrupted shared passage as Q31; official distractor D says “energy from waste,” where the corpus omits “from waste.”

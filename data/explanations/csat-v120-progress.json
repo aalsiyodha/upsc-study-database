@@ -1,0 +1,116 @@
+{
+  "dataset_revision": "869200589fcad169f0ba95a1cad64ff2de97427b",
+  "years": [
+    {
+      "year": 2011,
+      "release_records": 80,
+      "explanations_drafted": 0,
+      "source_holds": 0,
+      "not_yet_accounted_for": 80
+    },
+    {
+      "year": 2012,
+      "release_records": 80,
+      "explanations_drafted": 0,
+      "source_holds": 0,
+      "not_yet_accounted_for": 80
+    },
+    {
+      "year": 2013,
+      "release_records": 79,
+      "explanations_drafted": 0,
+      "source_holds": 0,
+      "not_yet_accounted_for": 79
+    },
+    {
+      "year": 2014,
+      "release_records": 79,
+      "explanations_drafted": 0,
+      "source_holds": 0,
+      "not_yet_accounted_for": 79
+    },
+    {
+      "year": 2015,
+      "release_records": 80,
+      "explanations_drafted": 0,
+      "source_holds": 0,
+      "not_yet_accounted_for": 80
+    },
+    {
+      "year": 2016,
+      "release_records": 80,
+      "explanations_drafted": 0,
+      "source_holds": 0,
+      "not_yet_accounted_for": 80
+    },
+    {
+      "year": 2017,
+      "release_records": 79,
+      "explanations_drafted": 0,
+      "source_holds": 0,
+      "not_yet_accounted_for": 79
+    },
+    {
+      "year": 2018,
+      "release_records": 80,
+      "explanations_drafted": 0,
+      "source_holds": 0,
+      "not_yet_accounted_for": 80
+    },
+    {
+      "year": 2019,
+      "release_records": 78,
+      "explanations_drafted": 0,
+      "source_holds": 0,
+      "not_yet_accounted_for": 78
+    },
+    {
+      "year": 2020,
+      "release_records": 78,
+      "explanations_drafted": 64,
+      "source_holds": 14,
+      "not_yet_accounted_for": 0
+    },
+    {
+      "year": 2021,
+      "release_records": 80,
+      "explanations_drafted": 52,
+      "source_holds": 28,
+      "not_yet_accounted_for": 0
+    },
+    {
+      "year": 2022,
+      "release_records": 80,
+      "explanations_drafted": 64,
+      "source_holds": 16,
+      "not_yet_accounted_for": 0
+    },
+    {
+      "year": 2023,
+      "release_records": 80,
+      "explanations_drafted": 53,
+      "source_holds": 27,
+      "not_yet_accounted_for": 0
+    },
+    {
+      "year": 2024,
+      "release_records": 76,
+      "explanations_drafted": 52,
+      "source_holds": 24,
+      "not_yet_accounted_for": 0
+    },
+    {
+      "year": 2025,
+      "release_records": 80,
+      "explanations_drafted": 60,
+      "source_holds": 20,
+      "not_yet_accounted_for": 0
+    }
+  ],
+  "totals": {
+    "release_records": 1189,
+    "explanations_drafted": 345,
+    "source_holds": 129,
+    "not_yet_accounted_for": 715
+  }
+}
