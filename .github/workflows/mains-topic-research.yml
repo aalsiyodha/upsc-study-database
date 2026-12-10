@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/experiment_mains_topic_map.py'
       - 'scripts/experiment_mains_umbrella.py'
+      - 'scripts/experiment_mains_m06.py'
       - 'taxonomy/mains-paper-topics-v1.json'
       - '.github/workflows/mains-topic-research.yml'
 permissions:
@@ -12,7 +13,7 @@ permissions:
 jobs:
   experiment:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -21,6 +22,7 @@ jobs:
       - run: python3 scripts/experiment_mains_topic_map.py
       - run: python3 -m pip install beautifulsoup4==4.13.4
       - run: python3 scripts/experiment_mains_umbrella.py
+      - run: python3 scripts/experiment_mains_m06.py
       - uses: actions/upload-artifact@v4
         with:
           name: mains-topic-research-candidate
