@@ -1,0 +1,68 @@
+name: CSAT external adjudication packet
+on:
+  push:
+    branches: [data/csat-source-repairs]
+    paths: ['.github/workflows/csat-adjudication-packet.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  packet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download validated internal candidate
+        run: gh run download 48518845518 --name usds-csat-dedicated-recovery --dir incoming
+      - name: Assemble portable question dossiers
+        run: |
+          python3 - <<'PY'
+          import collections, concurrent.futures, hashlib, json, pathlib, re, urllib.request
+          P=pathlib.Path
+          root=next(P('incoming').rglob('remaining.jsonl')).parent
+          def rows(p):return [json.loads(s) for s in p.read_text().splitlines() if s.strip()]
+          def write(p,rs):p.write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in rs))
+          pending=rows(root/'remaining.jsonl'); assert len(pending)==207
+          ids={r['question_id'] for r in pending}
+          q={r['id']:r for r in rows(root/'questions.jsonl') if r['id'] in ids}
+          ex={r['question_id']:r for r in rows(root/'csat-explanations.jsonl') if r['question_id'] in ids}
+          holds={r['question_id']:r for p in P('data/explanations').glob('csat-*-holds.jsonl') for r in rows(p)}
+          notes={r['question_id']:r for p in P('data/explanations/review').glob('csat-*.jsonl') for r in rows(p) if r.get('question_id')}
+          out=P('csat-adjudication');out.mkdir();(out/'images').mkdir();(out/'batches').mkdir()
+          def dossier(r):
+            i=r['question_id']; x=q[i];h=holds[i];n=notes[i]; e=ex[i]
+            reason=h['reason']; img=x.get('image_reference')
+            category='visual' if img or re.search(r'figure|diagram|graph|image|visual|matrix|table',reason,re.I) else 'context' if x.get('passage') or x.get('shared_stem') or re.search(r'passage|shared stem',reason,re.I) else 'editorial' if re.search(r'ambig|disput|interpretation|multiple accepted',reason,re.I) else 'text_math'
+            d={'question_id':i,'year':r['year'],'series':h['source_booklet_series'],'number':r['number'],'category':category,'reason':reason,'text':x['text'],'options':x.get('options'),'passage':x.get('passage'),'shared_stem':x.get('shared_stem'),'current_answer':x.get('answer'),'answer_evidence':x.get('answer_evidence'),'current_explanation':e.get('explanation'),'editorial_review':n,'source_paper':h.get('question_paper_url'),'source_key':h.get('answer_key_url'),'image_reference':img,'image_path':None,'image_status':'not_provided','content_sha256':hashlib.sha256(json.dumps([x['text'],x.get('options'),x.get('passage'),x.get('shared_stem')],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()}
+            if isinstance(img,str) and img.startswith('https://'):
+              try:
+                with urllib.request.urlopen(urllib.request.Request(img,headers={'User-Agent':'Mozilla/5.0 USDS'}),timeout=20) as f:raw=f.read(8*1024*1024+1);typ=f.headers.get_content_type()
+                ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif'}.get(typ)
+                if not ext or len(raw)>8*1024*1024:raise ValueError('unsupported image')
+                p=out/'images'/(i+'.'+ext);p.write_bytes(raw);d.update(image_path=str(p.relative_to(out)),image_sha256=hashlib.sha256(raw).hexdigest(),image_status='retrieved_identity_unverified')
+              except Exception as err:d['image_status']='retrieval_failed';d['image_error']=str(err)
+            return d
+          with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool: ds=list(pool.map(dossier,pending))
+          ds.sort(key=lambda d:(d['category'],d['year'],d['number']))
+          write(out/'all-207.jsonl',ds)
+          counts=collections.Counter(d['category'] for d in ds)
+          for category in counts:
+            group=[d for d in ds if d['category']==category]
+            for i in range(0,len(group),12):
+              write(out/'batches'/f'{category}-{i//12+1:02}.jsonl',group[i:i+12])
+          report={'records':len(ds),'categories':dict(counts),'images':dict(collections.Counter(d['image_status'] for d in ds)),'input_run':48518845518,'internal_review_only':True}
+          (out/'inventory.json').write_text(json.dumps(report,indent=2)+'\n')
+          (out/'README.md').write_text("""# CSAT adjudication packet
+          Internal review only. No automatic publication. Work in batches of 12. For visual batches use a model that actually accepts images; attach relevant image files, not just the JSONL. Verify each image against the original paper before relying on it. Missing images must remain held. See PROMPT.md. Return JSONL only, preserve IDs and input content hashes.
+          """)
+          (out/'PROMPT.md').write_text("""Act as an independent CSAT examiner and data-repair reviewer. For every input record, inspect the question, ordered options, shared passage and supplied image if applicable. Compare against the cited original paper or faithful reproductions where accessible. Independently solve the question. Distinguish official accepted answers from editorial answers; never infer official status from your own solution. Do not invent missing content or claim source access you lack. Return one JSONL record per input with question_id, content_sha256, status (repair_proposed, verified_no_change, genuine_disagreement, or unresolved), corrected_text, corrected_options, corrected_passage, corrected_shared_stem (null if unchanged), official_accepted_answers (null if unverifiable), editorial_answer, original_explanation, evidence_urls, evidence_locator, image_verified (true only after actual comparison), unresolved_reason. Use exact exam wording for source-backed corrections, not coaching-site explanations. Leave unclear diagrams unresolved. Never drop IDs or change option order without explicitly reporting it. Return a complete batch even when some questions remain unresolved.
+          """)
+          print('CSAT_PACKET',json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: csat-adjudication-packet
+          path: csat-adjudication/
+          if-no-files-found: error
