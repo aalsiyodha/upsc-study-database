@@ -1,0 +1,39 @@
+name: Concept Map M14 hybrid retrieval
+on:
+  push:
+    branches: [research/mains-paper-topic-mapping]
+    paths: ['scripts/experiment_mains_m14.py','.github/workflows/mains-topic-m14.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  hybrid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OMP_NUM_THREADS: '2'
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download pinned RC2 and stable corpus
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/48606549527 | jq -e '.conclusion=="success" and .head_sha=="e2a71d135335af3233d927eebb95bd5c3eed0b29"'
+          gh run download 48606549527 --name concept-map-mains-m13-rc2 --dir m13-rc2
+          gh release download v1.2.0 --dir previous --pattern '*'
+          echo 'fd0ba1f8885e3fad76b49821159ac5028969de8e07727e7ba3a3a9669d82b53d  previous/questions.jsonl' | sha256sum -c -
+      - name: Install CPU embedding runtime
+        run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install sentence-transformers==3.4.1 transformers==4.48.3 numpy==1.26.4
+      - run: python scripts/experiment_mains_m14.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: concept-map-mains-m14-hybrid
+          path: m14/
+          if-no-files-found: error
