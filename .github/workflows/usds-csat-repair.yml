@@ -2,7 +2,7 @@ name: USDS CSAT repair candidate
 on:
   push:
     branches: [data/csat-source-repairs]
-    paths: ['scripts/build_usds_csat_repair.py','scripts/audit_usds_csat_sources.py','.github/workflows/usds-csat-repair.yml','data/corrections/csat-source-repairs-v1.2.0.jsonl']
+    paths: ['scripts/build_usds_csat_repair.py','scripts/audit_usds_csat_sources.py','scripts/reconcile_usds_csat_independent.py','.github/workflows/usds-csat-repair.yml','data/corrections/csat-source-repairs-v1.2.0.jsonl']
 permissions:
   contents: read
 jobs:
@@ -21,6 +21,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y poppler-utils
           python3 -m pip install beautifulsoup4==4.13.4
           python3 scripts/audit_usds_csat_sources.py
+          python3 scripts/reconcile_usds_csat_independent.py
       - uses: actions/upload-artifact@v4
         with:
           name: usds-csat-repair-candidate
