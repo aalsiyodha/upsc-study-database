@@ -1,0 +1,44 @@
+name: CSAT DeepSeek plain text packet
+on:
+  push:
+    branches: [data/csat-source-repairs]
+    paths: ['.github/workflows/csat-deepseek-text.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh run download 48522899060 --name csat-adjudication-packet --dir incoming
+      - run: |
+          python3 - <<'PY'
+          import json,pathlib,collections
+          P=pathlib.Path
+          src=next(P('incoming').rglob('all-207.jsonl'))
+          ds=[json.loads(l) for l in src.read_text().splitlines() if l.strip()]
+          assert len(ds)==207
+          out=P('deepseek-text');out.mkdir()
+          prompt=(src.parent/'PROMPT.md').read_text()
+          def render(d):
+            fields=['question_id','content_sha256','year','series','number','category','reason','text','options','passage','shared_stem','current_answer','answer_evidence','current_explanation','editorial_review','source_paper','source_key','image_reference','image_status']
+            return '\n'.join(k.upper()+': '+(d[k] if isinstance(d.get(k),str) else json.dumps(d.get(k),ensure_ascii=False)) for k in fields)
+          nonvisual=[d for d in ds if d['category']!='visual'];visual=[d for d in ds if d['category']=='visual']
+          assert len(nonvisual)==132 and len(visual)==75
+          header=prompt+'\n\nProcess in groups of 12, preserve IDs, return JSONL, do not guess missing visual or source evidence.\n'
+          def save(name,items,extra=''):
+            (out/name).write_text(header+extra+'\n\n'+('\n\n'+'='*72+'\n\n').join(map(render,items)),encoding='utf-8')
+          save('CSAT-DeepSeek-132.txt',nonvisual)
+          for i in range(0,len(nonvisual),24):
+            save(f'CSAT-DeepSeek-part-{i//24+1:02}.txt',nonvisual[i:i+24])
+          save('CSAT-visual-75-reference-only.txt',visual,'VISUAL QUESTIONS: do not solve without actually inspecting necessary images. Image files are in the original adjudication packet.')
+          print('CSAT_TEXT_EXPORT',json.dumps({p.name:p.stat().st_size for p in sorted(out.iterdir())}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: csat-deepseek-text
+          path: deepseek-text/
+          if-no-files-found: error
