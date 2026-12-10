@@ -31,3 +31,6 @@ See [ELIGIBILITY.md](ELIGIBILITY.md). Revalidate eligibility after source correc
 
 ## Governing standard
 [USDS v1.0](USDS.md) is normative for future releases. Canonical main-build provenance and sole stable base publication are required; separately pinned non-latest companions are allowed. Existing historical releases are immutable. USDS gate automation is phased; do not claim a gate passed without evidence.
+
+## Mandatory integrated explanations (future stable releases)
+GS and CSAT explanation resources are mandatory assets of every future stable release, under the same tag and revision, discovered in `manifest.optional_resources` without breaking the six-file interface. Do not issue a separate explanation add-on as a substitute. Before candidate approval, reconcile the latest reviewed adjudications and source corrections, validate ID/content bindings, official/editorial separation, rights, coverage and predecessor non-regression, and record exact status counts. A missing mandatory asset or unexplained regression blocks publication; documented ambiguity is allowed with truthful status. The canonical build and sole stable publisher must enforce this rule; automation is pending until implemented and tested. Retain historical companions unchanged.
