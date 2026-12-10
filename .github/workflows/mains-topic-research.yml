@@ -1,0 +1,25 @@
+name: Concept Map Mains topic research
+on:
+  push:
+    branches: [research/mains-paper-topic-mapping]
+    paths:
+      - 'scripts/experiment_mains_topic_map.py'
+      - 'taxonomy/mains-paper-topics-v1.json'
+      - '.github/workflows/mains-topic-research.yml'
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release download v1.2.0 --dir previous --pattern '*'
+      - run: python3 scripts/experiment_mains_topic_map.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mains-topic-research-candidate
+          path: mains-topic-experiment/
+          if-no-files-found: error
