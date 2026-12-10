@@ -1,0 +1,34 @@
+name: Concept Map M10 consolidation
+on:
+  push:
+    branches: [research/mains-paper-topic-mapping]
+    paths: ['scripts/experiment_mains_m10.py','.github/workflows/mains-topic-m10.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  consolidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and download pinned inputs
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/48549777246 | jq -e '.conclusion=="success" and .head_sha=="59c9f63018f99ac2d27535e41fa732cfa9d71dae"'
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/48554314749 | jq -e '.conclusion=="success" and .head_sha=="d1ec15c5086f712c70c45164dfba373f83ba95fe"'
+          gh run download 48548777075 --name mains-m07-candidate --dir m07
+          gh run download 48549777246 --name mains-m08-candidate --dir m08
+          for track in external legacy psir retrieval; do
+            gh run download 48554314749 --name mains-m09-$track --dir m09-$track
+          done
+          gh release download v1.2.0 --dir previous --pattern '*'
+      - run: python3 scripts/experiment_mains_m10.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mains-m10-consolidated-candidate
+          path: m10/
+          if-no-files-found: error
