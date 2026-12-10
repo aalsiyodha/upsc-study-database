@@ -1,0 +1,80 @@
+name: USDS CSAT dedicated recovery umbrella
+on:
+  push:
+    branches: [data/csat-source-repairs]
+    paths:
+      - '.github/workflows/usds-csat-dedicated-recovery.yml'
+      - 'scripts/recover_usds_csat_*.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: usds-csat-dedicated-recovery
+  cancel-in-progress: false
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INPUT_RUN: '48517763250'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and import completed Run 5 candidate
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$INPUT_RUN" | jq -e '.status=="completed" and .conclusion=="success" and .head_branch=="data/csat-source-repairs" and .head_sha=="a6823807406610ca277c0192e1e5c71956e3ab8f" and .path==".github/workflows/usds-csat-repair.yml"'
+          gh run download "$INPUT_RUN" --name usds-csat-repair-candidate --dir incoming
+          root=$(find incoming -name remaining.jsonl -type f -printf '%h\n')
+          test "$(printf '%s\n' "$root" | wc -l)" -eq 1
+          test -n "$root"
+          cp -a "$root" repair-candidate
+          test "$(wc -l < repair-candidate/remaining.jsonl)" -eq 216
+          gh release download v1.2.0 --dir previous --pattern '*'
+      - name: Install parsers and run dedicated recovery
+        run: |
+          set -euo pipefail
+          python3 -m pip install beautifulsoup4==4.13.4
+          python3 -m py_compile scripts/recover_usds_csat_numbered.py scripts/recover_usds_csat_content.py
+          python3 -m unittest discover -s scripts -p test_apply_csat_source_corrections.py
+          python3 scripts/recover_usds_csat_numbered.py
+          python3 scripts/recover_usds_csat_content.py
+      - name: Build and validate synchronized core candidate
+        run: |
+          set -euo pipefail
+          PYTHONPATH=scripts python3 - <<'PY'
+          import hashlib,json,os,shutil
+          from pathlib import Path
+          from stable_release import validate,validate_extensions,validated_csat_explanations,lines
+          base=Path('previous'); root=Path('repair-candidate')
+          old=validate(base);validate_extensions(base,old[0])
+          out=Path('validated-core');out.mkdir()
+          m=dict(old[0])
+          for k in ('dataset_version','release_revision','build_run_id','compatibility','optional_resources'):
+              m.pop(k,None)
+          m.update(dataset_revision=os.environ['GITHUB_SHA'],distribution_status='candidate',status='candidate_review_required')
+          for name in m['resources']:
+              src=root/name if (root/name).is_file() else base/name
+              shutil.copyfile(src,out/name)
+              raw=(out/name).read_bytes()
+              m['resources'][name]={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
+          (out/'manifest.json').write_text(json.dumps(m,indent=2)+'\n')
+          current=validate(out,os.environ['GITHUB_SHA'])
+          assert current[1].keys()==old[1].keys()
+          assert all(q==old[1][i] for i,q in current[1].items() if q['paper']!='prelims-csat')
+          ex=validated_csat_explanations(lines(root/'csat-explanations.jsonl'),current[1])
+          pending=lines(root/'remaining.jsonl')
+          assert {r['question_id'] for r in pending}=={r['question_id'] for r in ex if r['status']=='review_required'}
+          summary={'input_run':os.environ['INPUT_RUN'],'candidate_revision':os.environ['GITHUB_SHA'],'questions':len(current[1]),'explanations':len(ex),'original_review':328,'remaining':len(pending),'resolved_total':328-len(pending),'candidate_only':True,'resources':m['resources'],'csat_explanations_sha256':hashlib.sha256((root/'csat-explanations.jsonl').read_bytes()).hexdigest()}
+          (root/'final-validation.json').write_text(json.dumps(summary,indent=2)+'\n')
+          print('USDS_RECOVERY_FINAL',json.dumps(summary))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: usds-csat-dedicated-recovery
+          path: |
+            repair-candidate/
+            validated-core/
+          if-no-files-found: error
