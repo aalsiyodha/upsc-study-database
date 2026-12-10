@@ -4,9 +4,9 @@
     {
       "year": 2011,
       "release_records": 80,
-      "explanations_drafted": 37,
-      "source_holds": 23,
-      "not_yet_accounted_for": 20
+      "explanations_drafted": 47,
+      "source_holds": 33,
+      "not_yet_accounted_for": 0
     },
     {
       "year": 2012,
@@ -109,8 +109,8 @@
   ],
   "totals": {
     "release_records": 1189,
-    "explanations_drafted": 851,
-    "source_holds": 318,
-    "not_yet_accounted_for": 20
+    "explanations_drafted": 861,
+    "source_holds": 328,
+    "not_yet_accounted_for": 0
   }
 }
