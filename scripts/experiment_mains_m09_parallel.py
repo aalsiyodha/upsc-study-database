@@ -111,6 +111,7 @@ elif track=='psir':
   for a in aliases:
    cid=c+'.m09-'+hashlib.sha256(a.encode()).hexdigest()[:10]
    micro.append({'id':cid,'label':a,'parent_id':c,'scope':'opt.psir','paper_number':n['paper_number'],'level':'microtopic','aliases':[a]})
+   nodes[cid]=micro[-1]
    for i,q in target.items():
     if group(q)!=ng(n) or not phrase(a,norm(q['text'])):continue
     if c in prior[i]:
