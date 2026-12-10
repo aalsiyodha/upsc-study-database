@@ -1,0 +1,31 @@
+name: Concept Map M07 taxonomy alignment
+on:
+  push:
+    branches: [research/mains-paper-topic-mapping]
+    paths:
+      - 'scripts/experiment_mains_m07.py'
+      - '.github/workflows/mains-topic-m07.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  alignment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import pinned M06 evidence and stable base
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/48547750013 | jq -e '.status=="completed" and .conclusion=="success" and .head_sha=="1f950e0cc5f66af32b5b1ef11ed00abf5f3db738"'
+          gh run download 48547750013 --name mains-topic-research-candidate --dir m06
+          gh release download v1.2.0 --dir previous --pattern '*'
+      - run: python3 scripts/experiment_mains_m07.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mains-m07-candidate
+          path: m07/
+          if-no-files-found: error
