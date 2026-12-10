@@ -79,6 +79,10 @@ CSAT_EXPLANATIONS = "csat-explanations.jsonl"
 CSAT_PAPER = "prelims-csat"
 OPTIONAL_ALLOWED = OPTIONAL_REQUIRED | {"question-relationships.json", "explanations.jsonl", "eligibility-audit.json", CSAT_EXPLANATIONS}
 
+CSAT_LETTERS = {"A", "B", "C", "D"}
+CSAT_CLEAN_FIELDS = {"question_id", "answer", "status", "explanation"}
+CSAT_REVIEW_FIELDS = {"review_reasons", "explanation_applies_to", "official_accepted_answers"}
+
 def validated_csat_explanations(rows, questions, *, authoring=False):
     expected = {i for i,q in questions.items() if q.get("paper") == CSAT_PAPER}
     entries = index(rows, "question_id")
@@ -86,16 +90,34 @@ def validated_csat_explanations(rows, questions, *, authoring=False):
     clean = []
     for i, r in sorted(entries.items()):
         answer = questions[i].get("answer")
-        status = "unscored" if answer is None else "ok"
+        clean_status = "unscored" if answer is None else "ok"
+        status = r.get("status", clean_status if authoring else None)
+        review = status == "review_required"
+        public_fields = CSAT_CLEAN_FIELDS | (CSAT_REVIEW_FIELDS if review else set())
         require("answer" in r and r["answer"] == answer and
-                (answer is None or isinstance(answer, str) and answer in {"A", "B", "C", "D"}) and
-                r.get("status", status if authoring else None) == status and
+                (answer is None or isinstance(answer, str) and answer in CSAT_LETTERS) and
+                (review or status == clean_status) and
                 isinstance(r.get("explanation"), str) and r["explanation"].strip() and
                 "short_explanation" not in r and "detailed_explanation" not in r and
-                (authoring or set(r) == {"question_id", "answer", "status", "explanation"}),
+                (review or not CSAT_REVIEW_FIELDS.intersection(r)) and
+                (authoring or set(r) == public_fields),
                 "invalid CSAT explanation: " + i)
-        clean.append({"question_id": i, "answer": answer, "status": status,
-                      "explanation": r["explanation"].strip()})
+        row = {"question_id": i, "answer": answer, "status": status,
+               "explanation": r["explanation"].strip()}
+        if review:
+            reasons, accepted = r.get("review_reasons"), r.get("official_accepted_answers")
+            require(isinstance(reasons, list) and bool(reasons)
+                    and all(isinstance(reason, str) and reason.strip() for reason in reasons)
+                    and r.get("explanation_applies_to") == "official_booklet"
+                    and isinstance(accepted, list)
+                    and all(isinstance(letter, str) and letter in CSAT_LETTERS for letter in accepted)
+                    and len(set(accepted)) == len(accepted),
+                    "invalid CSAT review metadata: " + i)
+            # Editorial context is not a scoring override, even when the letters disagree.
+            row.update(review_reasons=[reason.strip() for reason in reasons],
+                       explanation_applies_to="official_booklet",
+                       official_accepted_answers=accepted)
+        clean.append(row)
     return clean
 
 def emit_csat_explanations(folder, manifest, questions, source):

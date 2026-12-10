@@ -174,4 +174,51 @@ class TestRelease(unittest.TestCase):
                     self.release(p, csat_explanations=self.csat_source(root, rows))
                 self.assertFalse((p / CSAT_EXPLANATIONS).exists())
 
+    def test_csat_review_fields_stay_separate_from_canonical_answer_and_gs(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            p = self.fixture(root / "candidate", csat=True)
+            canonical_before = (p / "questions.jsonl").read_bytes()
+            rows = [
+                {"question_id": "csat-a", "answer": "A", "status": "review_required",
+                 "explanation": "Original work for the printed booklet",
+                 "review_reasons": ["  Source choice order differs  "],
+                 "explanation_applies_to": "official_booklet", "official_accepted_answers": ["B", "D"]},
+                {"question_id": "csat-unscored", "answer": None, "status": "review_required",
+                 "explanation": "Original note for item with no confirmed accepted key",
+                 "review_reasons": ["Official disposition not verified"],
+                 "explanation_applies_to": "official_booklet", "official_accepted_answers": []},
+            ]
+            self.release(p, csat_explanations=self.csat_source(root, rows))
+            released = [json.loads(line) for line in (p / CSAT_EXPLANATIONS).read_text().splitlines()]
+            self.assertEqual([q["answer"] for q in released], ["A", None])
+            self.assertEqual([q["official_accepted_answers"] for q in released], [["B", "D"], []])
+            self.assertEqual(released[0]["review_reasons"], ["Source choice order differs"])
+            self.assertEqual((p / "questions.jsonl").read_bytes(), canonical_before)
+            validate_extensions(p, validate(p)[0])
+
+    def test_csat_review_metadata_is_required_and_never_changes_key_or_clean_shape(self):
+        a = {"question_id": "csat-a", "answer": "A", "status": "review_required",
+             "explanation": "Original note", "review_reasons": ["Official key differs"],
+             "explanation_applies_to": "official_booklet", "official_accepted_answers": ["B"]}
+        b = {"question_id": "csat-unscored", "answer": None, "explanation": "Clean note"}
+        for changes, error in (
+            ({"answer": "B"}, "invalid CSAT explanation"),
+            ({"status": "ok"}, "invalid CSAT explanation"),
+            ({"review_reasons": []}, "invalid CSAT review metadata"),
+            ({"review_reasons": [" "]}, "invalid CSAT review metadata"),
+            ({"review_reasons": "not an array"}, "invalid CSAT review metadata"),
+            ({"explanation_applies_to": "canonical_snapshot"}, "invalid CSAT review metadata"),
+            ({"official_accepted_answers": None}, "invalid CSAT review metadata"),
+            ({"official_accepted_answers": ["B", "B"]}, "invalid CSAT review metadata"),
+            ({"official_accepted_answers": ["E"]}, "invalid CSAT review metadata"),
+            ({"official_accepted_answers": "B"}, "invalid CSAT review metadata"),
+        ):
+            with self.subTest(changes=changes), tempfile.TemporaryDirectory() as d:
+                root = pathlib.Path(d)
+                p = self.fixture(root / "candidate", csat=True)
+                with self.assertRaisesRegex(ValueError, error):
+                    self.release(p, csat_explanations=self.csat_source(root, [{**a, **changes}, b]))
+                self.assertFalse((p / CSAT_EXPLANATIONS).exists())
+
 if __name__=="__main__":unittest.main()
