@@ -1,0 +1,38 @@
+name: Concept Map M12 adjudication validation
+on:
+  push:
+    branches: [research/mains-paper-topic-mapping]
+    paths:
+      - 'scripts/experiment_mains_m12.py'
+      - 'scripts/decode_m11_adjudications.py'
+      - 'research/m11-results/normalized-adjudications.b64'
+      - '.github/workflows/mains-topic-m12.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and download pinned source packets
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/48597920974 | jq -e '.conclusion=="success" and .head_sha=="fa9783ea29ac4cc89ffb8adc5c0654ed72359ac3"'
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/48599162973 | jq -e '.conclusion=="success" and .head_sha=="4a11eef35c90c65dfde64f5ddac7b4eb77b21afe"'
+          gh run download 48597920974 --name mains-m10-consolidated-candidate --dir m10
+          gh run download 48599162973 --name CM-M11-bulk-classification --dir m11-bulk
+          gh run download 48599162973 --name CM-M11-blind-adjudication --dir m11-blind
+          gh release download v1.2.0 --dir previous --pattern '*'
+          echo 'fd0ba1f8885e3fad76b49821159ac5028969de8e07727e7ba3a3a9669d82b53d  previous/questions.jsonl' | sha256sum -c -
+      - run: python3 scripts/decode_m11_adjudications.py
+      - run: python3 scripts/experiment_mains_m12.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mains-m12-adjudicated-candidate
+          path: m12/
+          if-no-files-found: error
