@@ -18,6 +18,9 @@ Read PUBLICATION_POLICY.md before any development or publication. Keep new propr
 
 Preserve original authorship evidence, rights notices and exact release licence versions under RIGHTS_RECORDS.md. No automated enforcement or formal legal notice without explicit maintainer approval.
 
+## Canonical provenance
+Follow [the permanent stable release contract](docs/STABLE-RELEASE-CONTRACT.md). Internal workflows must only produce candidate artifacts; build-release.yml is the permanent provenance identity and stable-release.yml is the sole publisher. Do not add version-specific publishers or notifications. Run release contract tests before merge.
+
 ## Governing standard
 [USDS v1.0](USDS.md) governs all database changes, reviews and publication. Apply its release gates and disclose incomplete implementation. Follow the rights and private-IP policies as well. Do not publish a stable update until the maintainer approves the exact candidate.
 

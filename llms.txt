@@ -3,7 +3,8 @@
 Application-independent UPSC question corpus and basic ConceptMap™ mapping pipeline.
 
 - [Stable releases](https://github.com/aalsiyodha/upsc-study-database/releases): prefer published stable tags; verify status before downloading.
-- [Validated candidate](https://github.com/aalsiyodha/upsc-study-database/actions/runs/48021621376): c002-consumer-candidate; temporary fallback only.
+- [Latest stable release](https://github.com/aalsiyodha/upsc-study-database/releases/latest): default production entry point.
+- [Permanent stable consumer contract](docs/STABLE-RELEASE-CONTRACT.md): canonical provenance, immutable versions and atomic adoption.
 - [Integration](INTEGRATION.md), [rendering](RENDERING.md), [engine](ENGINE.md), [taxonomy](TAXONOMY.md), [data dictionary](DATA_DICTIONARY.md), [full AI guide](llms-full.txt).
 - [Licence](LICENSE.md), [source notices](THIRD_PARTY_NOTICES.md).
 

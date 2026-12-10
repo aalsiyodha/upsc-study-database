@@ -221,4 +221,55 @@ class TestRelease(unittest.TestCase):
                     self.release(p, csat_explanations=self.csat_source(root, [{**a, **changes}, b]))
                 self.assertFalse((p / CSAT_EXPLANATIONS).exists())
 
+    def test_candidate_rejects_stable_and_unlisted_assets(self):
+        from stable_release import validate_candidate
+        with tempfile.TemporaryDirectory() as d:
+            p=self.fixture(pathlib.Path(d)/"candidate")
+            validate_candidate(p,self.revision)
+            (p/"unexpected.json").write_text("{}")
+            with self.assertRaises(ValueError):validate_candidate(p,self.revision)
+            (p/"unexpected.json").unlink()
+            self.release(p)
+            with self.assertRaises(ValueError):validate_candidate(p,self.revision)
+    def test_explanations_preserved_only_for_unchanged_core(self):
+        from release_extensions import digest
+        from stable_release import validate_extensions
+        with tempfile.TemporaryDirectory() as d:
+            r=pathlib.Path(d)
+            old=self.fixture(r/"old")
+            self.release(old)
+            ex=old/"explanations.jsonl"
+            ex.write_text(json.dumps({"question_id":"q","answer":None,"status":"unscored","short_explanation":"Short","detailed_explanation":"Detailed"})+"\n")
+            m=validate(old)[0]
+            m["optional_resources"]["explanations.jsonl"]={**digest(ex),"schema_version":1,"dataset_revision":self.revision,"corpus_sha256":m["resources"]["questions.jsonl"]["sha256"],"records":1}
+            (old/"manifest.json").write_text(json.dumps(m))
+            validate_extensions(old,m)
+            new=self.fixture(r/"new")
+            self.release(new,old,"v1.0.1")
+            self.assertEqual((new/"explanations.jsonl").read_bytes(),ex.read_bytes())
+            bad=self.fixture(r/"bad")
+            q=json.loads((bad/"questions.jsonl").read_text());q["text"]="Changed"
+            (bad/"questions.jsonl").write_text(json.dumps(q)+"\n")
+            m=json.loads((bad/"manifest.json").read_text());m["resources"]["questions.jsonl"]=digest(bad/"questions.jsonl")
+            (bad/"manifest.json").write_text(json.dumps(m))
+            with self.assertRaisesRegex(ValueError,"updated explanation asset required"):
+                self.release(bad,old,"v1.0.1")
+    def test_single_publication_contract(self):
+        root=pathlib.Path(__file__).resolve().parents[1]/".github/workflows"
+        for p in root.glob("*.yml"):
+            if p.name!="stable-release.yml":
+                for forbidden in ("gh release create", "gh release edit", "gh release upload", "STUDY_LAB_DISPATCH_TOKEN"):
+                    self.assertNotIn(forbidden,p.read_text(),p.name)
+        publisher=(root/"stable-release.yml").read_text()
+        self.assertIn('.path==".github/workflows/build-release.yml"',publisher)
+        self.assertIn("study-database-stable-release",publisher)
+        self.assertIn("diff -qr candidate uploaded",publisher)
+        self.assertIn("STUDY_LAB_DISPATCH_TOKEN",publisher)
+
+    def test_mandatory_explanations_gate(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=self.fixture(pathlib.Path(d)/"candidate",csat=True)
+            with self.assertRaisesRegex(ValueError,"mandatory GS and CSAT"):
+                prepare(p,None,"v1.0.1","1.0.0",self.revision,"123",self.approval(), "## v1.0.1\n- Test\n",False,require_explanations=True)
+
 if __name__=="__main__":unittest.main()
