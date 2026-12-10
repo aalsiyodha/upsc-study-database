@@ -1,0 +1,35 @@
+name: Concept Map M09 parallel research
+on:
+  push:
+    branches: [research/mains-paper-topic-mapping]
+    paths: ['scripts/experiment_mains_m09_parallel.py','.github/workflows/mains-topic-m09.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        track: [external, legacy, psir, retrieval]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and reuse research inputs
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/48548777075 | jq -e '.status=="completed" and .conclusion=="success" and .head_sha=="42b14ab1e9714a1a7dfe510749746a8bc464f296"'
+          gh run download 48548777075 --name mains-m07-candidate --dir m07
+          gh run download 48547750013 --name mains-topic-research-candidate --dir m06
+          gh release download v1.2.0 --dir previous --pattern '*'
+      - run: python3 scripts/experiment_mains_m09_parallel.py "${{ matrix.track }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mains-m09-${{ matrix.track }}
+          path: parallel-${{ matrix.track }}/
+          if-no-files-found: error
