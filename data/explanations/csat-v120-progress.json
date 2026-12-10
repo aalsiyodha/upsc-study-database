@@ -53,16 +53,16 @@
     {
       "year": 2018,
       "release_records": 80,
-      "explanations_drafted": 0,
-      "source_holds": 0,
-      "not_yet_accounted_for": 80
+      "explanations_drafted": 46,
+      "source_holds": 34,
+      "not_yet_accounted_for": 0
     },
     {
       "year": 2019,
       "release_records": 78,
-      "explanations_drafted": 0,
-      "source_holds": 0,
-      "not_yet_accounted_for": 78
+      "explanations_drafted": 66,
+      "source_holds": 12,
+      "not_yet_accounted_for": 0
     },
     {
       "year": 2020,
@@ -109,8 +109,8 @@
   ],
   "totals": {
     "release_records": 1189,
-    "explanations_drafted": 345,
-    "source_holds": 129,
-    "not_yet_accounted_for": 715
+    "explanations_drafted": 457,
+    "source_holds": 175,
+    "not_yet_accounted_for": 557
   }
 }
