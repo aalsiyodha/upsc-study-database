@@ -20,3 +20,6 @@ Preserve original authorship evidence, rights notices and exact release licence 
 
 ## Governing standard
 [USDS v1.0](USDS.md) governs all database changes, reviews and publication. Apply its release gates and disclose incomplete implementation. Follow the rights and private-IP policies as well. Do not publish a stable update until the maintainer approves the exact candidate.
+
+## Mandatory explanation release checklist
+For every request to generate a new stable release, follow the USDS-06/07 integrated explanation amendment: reconcile latest approved GS/CSAT explanations and adjudications, include them in the same stable tag, validate bindings and coverage against the predecessor, and block approval if mandatory assets are missing or stale. Never treat a separate companion as completion. Disclose implementation gaps; do not claim automation or semantic verification without evidence.
