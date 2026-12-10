@@ -1,0 +1,40 @@
+name: Concept Map M11 adjudication packet
+on:
+  push:
+    branches: [research/mains-paper-topic-mapping]
+    paths: ['scripts/prepare_mains_m11_packet.py','.github/workflows/mains-topic-m11-packet.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  packet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and download pinned evidence
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/48597920974 | jq -e '.conclusion=="success" and .head_sha=="fa9783ea29ac4cc89ffb8adc5c0654ed72359ac3"'
+          gh run download 48597920974 --name mains-m10-consolidated-candidate --dir m10
+          gh run download 48547750013 --name mains-topic-research-candidate --dir m06
+          gh release download v1.2.0 --dir previous --pattern '*'
+      - run: python3 scripts/prepare_mains_m11_packet.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CM-M11-blind-adjudication
+          path: m11/blind/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CM-M11-bulk-classification
+          path: m11/classification/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CM-M11-packet-manifest
+          path: m11/report.json
+          if-no-files-found: error
