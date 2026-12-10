@@ -4,6 +4,7 @@ from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import shutil
 
 from stable_release import (
@@ -16,6 +17,7 @@ BASE_REV = "869200589fcad169f0ba95a1cad64ff2de97427b"
 BASE_REPO = "aalsiyodha/upsc-study-database"
 COMPANION = "csat-explanations-v1.0.0"
 BASE_HASHES = {
+    "CHANGELOG.md": "d425c1cd8ddbb05dce2958223d591548fe0a5edb140d179457e09b29cbfcb84c",
     "manifest.json": "1f573a3e3897f1894ec7bbd9559aef602d7785663f6b69a3e3b3da4e5d5f5337",
     "LICENSE.md": "c2aac7a9def5886bfab90ae96445bc75b7f6e332ae0549f5df1071909808e8fa",
     "THIRD_PARTY_NOTICES.md": "0d4bc2857be1fa7dfccb2f9ef4cd148c91cb6551b53d34920defd0308189a0b0",
@@ -33,15 +35,35 @@ def dump(path, payload):
     path.write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
 
 
-def read_base(base):
+def read_base(base, *, full=False):
     for name, sha in BASE_HASHES.items():
         require(digest(base / name)["sha256"] == sha, "Pinned predecessor asset mismatch: " + name)
-    old = validate(base, BASE_REV)
-    m = old[0]
+    m = load(base / "manifest.json")
     require(m["distribution_status"] == "stable" and "v" + m["dataset_version"] == BASE_TAG
-            and m["release_revision"] == BASE_REV, "Unexpected predecessor")
-    validate_extensions(base, m)
-    return old
+            and m["dataset_revision"] == m["release_revision"] == BASE_REV, "Unexpected predecessor")
+    # Companion release cannot mutate the base. Verify every published payload
+    # against the byte-pinned manifest, then decode only relevant canonical rows.
+    files = {**m["resources"], **m["optional_resources"]}
+    require({x.name for x in base.iterdir()} == set(files) | set(BASE_HASHES), "Unexpected predecessor asset inventory")
+    for name, info in files.items():
+        require(digest(base / name) == {k: info[k] for k in ("bytes", "sha256")},
+                "Pinned predecessor payload mismatch: " + name)
+    if full:
+        old = validate(base, BASE_REV)
+        validate_extensions(base, m)
+        return old
+    qs = {}
+    pattern = re.compile(rb'"paper"\s*:\s*"prelims-csat"')
+    with (base / "questions.jsonl").open("rb") as corpus:
+        for line in corpus:
+            if not pattern.search(line):
+                continue
+            q = json.loads(line)
+            if q.get("paper") == "prelims-csat":
+                require(q["id"] not in qs, "Duplicate canonical CSAT record")
+                qs[q["id"]] = q
+    require(len(qs) == 1189, "Unexpected pinned CSAT corpus inventory")
+    return m, qs
 
 
 def base_binding(m):
