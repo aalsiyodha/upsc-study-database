@@ -1,0 +1,25 @@
+# Complete database repair pipeline — implementation contract
+
+Status: design, not executable implementation. PR #8. Run all computational stages in one trusted Windows job (upsc-db-local), with checkpoints and resumable local cache. Do not execute untrusted fork code on the persistent runner. No automatic publication from audit or repair jobs.
+
+## Scope and baseline
+Freeze exact main commit, stable release hashes, question IDs, companion resources and source manifests. Prelims 2013–2026: nominal 100 GS and 80 CSAT per year (2,520 total). Audit Mains GS I–IV and Essay for the same period against actual official paper instructions, section counts and subparts; optional papers separately against declared coverage. Never count essay choices or multipart questions as identical to standalone questions. Record justified official exceptions. Deleted questions remain accessible, with official scoring status.
+
+Inventory run 49343229630 reports minimum 90 missing normalized-content records in five papers (2014 GS 4; 2013 CSAT 1; 2019 CSAT 1; 2024 CSAT 4; 2026 CSAT 80). GS has 46 excess raw records across eight years, including one exact normalized duplicate in 2013. Count alone cannot establish fidelity.
+
+## Execution stages
+1. Preflight: pinned checkout, dependencies, source permissions, disk and cache checks; snapshot baseline and run tests. Fail closed on mismatched schema/hash.
+2. Inventory: enumerate expected papers, source files, canonical IDs, normalized content and candidate duplicates; check passages, options, diagrams, math, language and numbering. Produce machine-readable paper ledger.
+3. Acquire references: use permitted HTML from PYQ Project, PYQ Astra, SolvePYQ, Habitat IAS and Sovereign IAS where adapters and terms are verified. Independent indexes are discovery aids; official UPSC booklets and official answer keys decide disputed wording, numbering and keys. Cache by URL/hash; respect robots, access limits and source rights; do not import proprietary explanations. Use PDF text extraction and targeted OCR only as needed for official evidence.
+4. Reconcile: map official booklet series and number to canonical IDs via exact match then ranked candidates and independent checks. Detect missing questions, extra variants, misplaced years, passage groups, broken options and diagrams. Mains compare section and question/subpart structure. Never infer a key from another booklet series without verified option mapping.
+5. Produce repair manifest: explicit before/after values, evidence hashes, reason, stable ID, approval and confidence. Allocate new IDs deterministically; preserve existing IDs and historical alias/redirect mapping for confirmed duplicates. Do not truncate to expected counts or silently drop questions. Unresolved evidence goes to review queue.
+6. Apply verified manifest to a candidate worktree only; idempotent application with old-value preconditions. Rebuild taxonomy/basic mappings, shared stems, official/editorial answer provenance and explanations; leave uncertain keys unscored or flagged. Keep private ConceptMap enrichment out of public dataset. Write original explanations only where supported.
+7. Validate: every expected booklet position represented exactly once (or documented exception), no orphan aliases, duplicate IDs, broken references, missing required options, malformed math/figures or unauthorized changes. Compare baseline coverage, IDs, answer availability, scoring and explanations. Verify Mains structure and all existing release contracts. Rebuild twice and compare deterministic content hashes.
+8. Package: candidate dataset, reconciliation ledger, repair manifest, unresolved queue, tests, diff summary, checksums and consumer compatibility report. Upload compact artifacts even if gates fail; persist raw permitted references locally, not in public artifacts.
+9. Review and publish: require clean completeness/fidelity gates, rights clearance and approved repair evidence. Use existing stable publisher only after candidate validation and owner approval; preserve immutable prior releases. Re-download and verify final assets, then check Study Lab synchronization and smoke tests.
+
+## Orchestration
+One local workflow job for stages 1–8, explicit timeouts and checkpoints per stage. Subsequent run resumes only when baseline/source/implementation hashes match. Use a persistent runner while developing, with trusted-branch-only workflow dispatch; no untrusted PR triggers. Never fake success when any provider is blocked or a paper is unresolved. Separate protected release job for stage 9. No paid hosted compute by default.
+
+## Deliverables and completion definition
+Implementation is incomplete until acquisition adapters, official booklet parser, Mains audit, reviewed repair manifest/applicator, candidate build, full regression and release compatibility tests are implemented and executed. Existing inventory and HTML reconciliation scripts are read-only prerequisites, not the repair pipeline. A green inventory run is not proof of database completeness.
