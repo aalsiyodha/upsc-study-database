@@ -21,25 +21,43 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+      - name: Resolve existing local Python without installing or modifying registry
+        shell: powershell
+        run: |
+          $candidates = @()
+          if (Get-Command py.exe -ErrorAction SilentlyContinue) {
+            foreach ($version in @('-3.11','-3')) {
+              $p = & py.exe $version -c "import sys; print(sys.executable)" 2>$null
+              if ($LASTEXITCODE -eq 0 -and $p) { $candidates += $p }
+            }
+          }
+          $candidates += @(Get-Command python.exe -All -ErrorAction SilentlyContinue | ForEach-Object Source)
+          $candidates += @(Get-ChildItem "$env:LOCALAPPDATA\Programs\Python\Python*\python.exe","C:\actions-runner-upsc-db\_work\_tool\Python\*\x64\python.exe" -ErrorAction SilentlyContinue | ForEach-Object FullName)
+          foreach ($p in ($candidates | Select-Object -Unique)) {
+            if (!$p -or $p -like '*\WindowsApps\*' -or !(Test-Path -LiteralPath $p)) { continue }
+            & $p -c "import sys,struct; assert sys.version_info >= (3,11) and struct.calcsize('P') == 8; print(sys.version)"
+            if ($LASTEXITCODE -eq 0) {
+              "LOCAL_PYTHON=$p" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+              exit 0
+            }
+          }
+          throw 'No working local 64-bit Python 3.11+ found. Install Python once outside CI.'
       - name: Test repair and inventory
         run: |
-          python -m unittest discover -s scripts -p test_repair_database_candidate.py
+          & $env:LOCAL_PYTHON -m unittest discover -s scripts -p test_repair_database_candidate.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -m unittest discover -s scripts -p test_audit_prelims_completeness.py
+          & $env:LOCAL_PYTHON -m unittest discover -s scripts -p test_audit_prelims_completeness.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Build isolated candidate and audit all Mains groups
         run: |
           if (Test-Path data/repairs/reviewed.json) {
-            python scripts/repair_database_candidate.py --manifest data/repairs/reviewed.json
+            & $env:LOCAL_PYTHON scripts/repair_database_candidate.py --manifest data/repairs/reviewed.json
           } else {
-            python scripts/repair_database_candidate.py
+            & $env:LOCAL_PYTHON scripts/repair_database_candidate.py
           }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: success()
         with:
           name: database-repair-report
           path: repair-candidate/repair-report.json
