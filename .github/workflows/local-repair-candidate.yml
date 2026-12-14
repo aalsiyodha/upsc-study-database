@@ -1,0 +1,47 @@
+name: Local database repair candidate
+on:
+  push:
+    branches: [audit/prelims-completeness-stable]
+    paths:
+      - '.github/workflows/local-repair-candidate.yml'
+      - 'scripts/repair_database_candidate.py'
+      - 'scripts/test_repair_database_candidate.py'
+      - 'data/repairs/**'
+permissions:
+  contents: read
+concurrency:
+  group: local-database-repair
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: github.repository == 'aalsiyodha/upsc-study-database'
+    runs-on: [self-hosted, Windows, X64, upsc-db-local]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test repair and inventory
+        run: |
+          python -m unittest discover -s scripts -p test_repair_database_candidate.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s scripts -p test_audit_prelims_completeness.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build isolated candidate and audit all Mains groups
+        run: |
+          if (Test-Path data/repairs/reviewed.json) {
+            python scripts/repair_database_candidate.py --manifest data/repairs/reviewed.json
+          } else {
+            python scripts/repair_database_candidate.py
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: database-repair-report
+          path: repair-candidate/repair-report.json
+          if-no-files-found: error
+          retention-days: 7
