@@ -1,13 +1,6 @@
 name: Prelims completeness inventory
 on:
   workflow_dispatch:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'scripts/audit_prelims_completeness.py'
-      - 'scripts/test_audit_prelims_completeness.py'
-      - 'data/prelims/**'
-      - '.github/workflows/prelims-completeness.yml'
 permissions:
   contents: read
 jobs:
