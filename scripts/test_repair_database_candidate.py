@@ -18,3 +18,16 @@ class RepairTest(unittest.TestCase):
     def test_add(self):
         e=dict(self.e,operation="add",id="y",after=dict(self.q,id="y",answer=None))
         self.assertEqual(len(apply([self.q],[e])),2)
+
+    def test_two_reference_evidence(self):
+        e=dict(self.e,evidence_url="",independent_sources_reviewed=True)
+        h=digest(e["after"])
+        e["references"]=[{"url":url,"sha256":"b"*64,"reviewed_record_sha256":h} for url in ("https://forumias.com/example","https://vajiramandravi.com/example")]
+        self.assertEqual(apply([self.q],[e])[0]["text"],"new")
+        with self.assertRaises(ValueError):apply([self.q],[dict(e,references=e["references"][:1])])
+        with self.assertRaises(ValueError):apply([self.q],[dict(e,references=[e["references"][0],e["references"][0]])])
+        with self.assertRaises(ValueError):apply([self.q],[dict(e,after=dict(e["after"],text="unreviewed change"))])
+    def test_no_false_official_claim(self):
+        e=dict(self.e,evidence_url="",independent_sources_reviewed=True,after=dict(self.e["after"],verification="official_checked"))
+        e["references"]=[{"url":url,"sha256":"c"*64,"reviewed_record_sha256":digest(e["after"])} for url in ("https://forumias.com/example","https://vajiramandravi.com/example")]
+        with self.assertRaises(ValueError):apply([self.q],[e])
