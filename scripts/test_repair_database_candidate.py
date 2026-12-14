@@ -36,3 +36,13 @@ class RepairTest(unittest.TestCase):
         with self.assertRaises(ValueError):apply([self.q],[e])
         e=dict(self.e,references=[self.e["references"][0],dict(self.e["references"][1],url="https://upsc.gov.in/example.pdf")])
         with self.assertRaises(ValueError):apply([self.q],[e])
+
+    def test_corroborated_answer_after_option_repair(self):
+        e=self.evidence(dict(self.e,after=dict(self.q,options=["a","B","c","d"])))
+        for r in e["references"]: r["answer_text"]="a"
+        self.assertEqual(apply([self.q],[e])[0]["answer"],"A")
+        e["references"][0]["answer_text"]="B"
+        with self.assertRaises(ValueError): apply([self.q],[e])
+    def test_case_sensitive_options(self):
+        from repair_database_candidate import option_norm
+        self.assertEqual(len(set(map(option_norm,["JuLY","jULy","jUly","jUlY"]))),4)
