@@ -1,6 +1,7 @@
 """Apply evidence-reviewed repairs to an isolated candidate; never publish."""
 import argparse, collections, copy, hashlib, json, pathlib, re, sys
 from audit_prelims_completeness import audit, norm
+from urllib.parse import urlsplit
 PAPERS={"prelims-gs1":100,"prelims-csat":80}
 def digest(x):
     return hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
@@ -8,12 +9,34 @@ def read(p): return json.loads(p.read_text(encoding="utf-8"))
 def write(p,x):
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+def evidence_ok(e):
+    if e.get("approved") is not True or not e.get("reviewer"):
+        return False
+    # Existing primary evidence remains supported, but is no longer required.
+    if re.fullmatch(r"[a-f0-9]{64}",e.get("evidence_sha256","")) and e.get("evidence_url","").startswith("https://upsc.gov.in/"):
+        return True
+    if e.get("independent_sources_reviewed") is not True:
+        return False
+    after_hash=digest(e.get("after"))
+    hosts=set()
+    for ref in e.get("references",[]):
+        url=urlsplit(ref.get("url",""))
+        if url.scheme!="https" or not url.hostname or not re.fullmatch(r"[a-f0-9]{64}",ref.get("sha256","")):
+            return False
+        if ref.get("reviewed_record_sha256")!=after_hash:
+            return False
+        hosts.add(url.hostname.removeprefix("www."))
+    return len(hosts)>=2
 def apply(rows, edits):
     result=copy.deepcopy(rows)
     ids=collections.Counter(q["id"] for q in result)
     for e in edits:
-        if e.get("approved") is not True or not re.fullmatch(r"[a-f0-9]{64}",e.get("evidence_sha256","")) or not e.get("evidence_url","").startswith("https://upsc.gov.in/") or not e.get("reviewer"):
-            raise ValueError("Missing reviewed official evidence")
+        if not evidence_ok(e):
+            raise ValueError("Missing reviewed primary or corroborated reference evidence")
+        if not e.get("evidence_url","").startswith("https://upsc.gov.in/"):
+            after=e.get("after",{})
+            if after.get("verification")=="official_checked" or after.get("answer_status")=="official":
+                raise ValueError("Reference-only repairs cannot assert official verification")
         op=e["operation"]; ident=e["id"]
         if op=="add":
             q=copy.deepcopy(e["after"])
@@ -56,7 +79,7 @@ def main():
                 if q.get("answer") not in (None,"A","B","C","D"):report["issues"].append({"id":q.get("id"),"error":"invalid answer"})
         if path.parent.name=="mains":
             counts=collections.Counter((str(q.get("paper")),str(q.get("year")),str(q.get("subject") or ""),str(q.get("paper_number") or "")) for q in rows if isinstance(q,dict))
-            report["mains"].extend({"file":rel,"paper":k[0],"year":k[1],"subject":k[2],"paper_number":k[3],"records":v,"status":"official structure reconciliation required"} for k,v in sorted(counts.items()))
+            report["mains"].extend({"file":rel,"paper":k[0],"year":k[1],"subject":k[2],"paper_number":k[3],"records":v,"status":"reference structure reconciliation required"} for k,v in sorted(counts.items()))
     if len(used)!=len(manifest): raise ValueError("Unknown manifest file")
     report["duplicate_ids"]=[k for k,v in all_ids.items() if v>1]
     report["candidate"]=audit(a.out)
