@@ -1,5 +1,5 @@
 """Apply evidence-reviewed repairs to an isolated candidate; never publish."""
-import argparse, collections, copy, hashlib, json, pathlib, re, sys
+import argparse, collections, copy, hashlib, json, pathlib, re, sys, unicodedata
 from audit_prelims_completeness import audit, norm
 from urllib.parse import urlsplit
 PAPERS={"prelims-gs1":100,"prelims-csat":80}
@@ -30,6 +30,15 @@ def evidence_ok(e):
             return False
         hosts.add(url.hostname.removeprefix("www."))
     return len(hosts)>=2
+def option_norm(value):
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFC",str(value or ""))).strip()
+def answer_corroborated(e, q):
+    answer=q.get("answer")
+    opts=q.get("options") or []
+    if answer not in ("A","B","C","D") or len(opts)!=4:
+        return False
+    expected=option_norm(opts[ord(answer)-65])
+    return bool(expected) and all(option_norm(r.get("answer_text"))==expected for r in e["references"])
 def apply(rows, edits):
     result=copy.deepcopy(rows)
     ids=collections.Counter(q["id"] for q in result)
@@ -43,7 +52,7 @@ def apply(rows, edits):
         if op=="add":
             q=copy.deepcopy(e["after"])
             if ids[ident] or q["id"]!=ident: raise ValueError("ID collision")
-            if q.get("answer") is not None: raise ValueError("New answer requires separate verification")
+            if q.get("answer") is not None and not answer_corroborated(e,q): raise ValueError("New answer requires separate verification")
             result.append(q);ids[ident]+=1
         elif op=="replace":
             if ids[ident]!=1: raise ValueError("Ambiguous ID")
@@ -52,7 +61,7 @@ def apply(rows, edits):
             if digest(before)!=e["before_sha256"]: raise ValueError("Stale before hash")
             if any(before.get(k)!=after.get(k) for k in ("id","paper","year")): raise ValueError("Identity changed")
             if before.get("answer")!=after.get("answer") or before.get("options")!=after.get("options"):
-                if after.get("answer") is not None: raise ValueError("Changed options/answer must be separately verified")
+                if after.get("answer") is not None and not answer_corroborated(e,after): raise ValueError("Changed options/answer must be separately verified")
             result[i]=after
         else: raise ValueError("Unsupported operation; duplicate consolidation requires explicit alias migration")
         if not isinstance(q if op=="add" else after,dict): raise ValueError("Invalid record")
@@ -77,7 +86,7 @@ def main():
             if not all(q.get(k) for k in ("id","year","paper","text","source")): report["issues"].append({"id":q.get("id"),"error":"missing fields"})
             if q.get("paper") in PAPERS:
                 opts=q.get("options") or []
-                if len(opts)!=4 or len(set(map(norm,opts)))!=4 or not all(map(norm,opts)):report["issues"].append({"id":q.get("id"),"error":"invalid options"})
+                if len(opts)!=4 or len(set(map(option_norm,opts)))!=4 or not all(map(option_norm,opts)):report["issues"].append({"id":q.get("id"),"error":"invalid options"})
                 if q.get("answer") not in (None,"A","B","C","D"):report["issues"].append({"id":q.get("id"),"error":"invalid answer"})
         if path.parent.name=="mains":
             counts=collections.Counter((str(q.get("paper")),str(q.get("year")),str(q.get("subject") or ""),str(q.get("paper_number") or "")) for q in rows if isinstance(q,dict))
