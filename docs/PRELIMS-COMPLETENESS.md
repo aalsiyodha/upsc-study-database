@@ -8,4 +8,4 @@ Reconcile one explicitly identified official booklet per paper. Use independent 
 
 Before stable publication: demonstrate 28-paper booklet reconciliation, explain all exceptions, integrate corrected records into canonical main build, reconcile mappings and explanation resources, verify predecessor non-regression and rights clearance, then use the existing approved stable publisher. Do not label the inventory itself a completeness certificate.
 
-Run the inventory locally with python scripts/audit_prelims_completeness.py; the new workflow uses the proposed database-local Windows runner. No hosted compute is requested by this workflow.
+Run the inventory locally with python scripts/audit_prelims_completeness.py; the new workflow uses the proposed upsc-db-local Windows runner. No hosted compute is requested by this workflow.

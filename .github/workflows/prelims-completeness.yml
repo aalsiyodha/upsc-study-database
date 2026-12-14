@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   inventory:
-    runs-on: [self-hosted, Windows, X64, database-local]
+    runs-on: [self-hosted, Windows, X64, upsc-db-local]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

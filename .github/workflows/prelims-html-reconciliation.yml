@@ -12,7 +12,7 @@ permissions:
 jobs:
   compare:
     if: inputs.authorized_reference_access && github.ref == 'refs/heads/audit/prelims-completeness-stable'
-    runs-on: [self-hosted, Windows, X64, database-local]
+    runs-on: [self-hosted, Windows, X64, upsc-db-local]
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
