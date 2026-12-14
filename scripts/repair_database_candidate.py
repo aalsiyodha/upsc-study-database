@@ -9,19 +9,22 @@ def read(p): return json.loads(p.read_text(encoding="utf-8"))
 def write(p,x):
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+def direct_upsc(value):
+    host=(urlsplit(value).hostname or "").lower().rstrip(".")
+    return host=="upsc.gov.in" or host.endswith(".upsc.gov.in") or host=="upsconline.nic.in" or host.endswith(".upsconline.nic.in")
 def evidence_ok(e):
     if e.get("approved") is not True or not e.get("reviewer"):
         return False
-    # Existing primary evidence remains supported, but is no longer required.
-    if re.fullmatch(r"[a-f0-9]{64}",e.get("evidence_sha256","")) and e.get("evidence_url","").startswith("https://upsc.gov.in/"):
-        return True
+    # Direct UPSC acquisition and verification are disabled for this repair cycle.
+    if direct_upsc(e.get("evidence_url","")):
+        return False
     if e.get("independent_sources_reviewed") is not True:
         return False
     after_hash=digest(e.get("after"))
     hosts=set()
     for ref in e.get("references",[]):
         url=urlsplit(ref.get("url",""))
-        if url.scheme!="https" or not url.hostname or not re.fullmatch(r"[a-f0-9]{64}",ref.get("sha256","")):
+        if url.scheme!="https" or not url.hostname or direct_upsc(ref.get("url","")) or not re.fullmatch(r"[a-f0-9]{64}",ref.get("sha256","")):
             return False
         if ref.get("reviewed_record_sha256")!=after_hash:
             return False
@@ -32,11 +35,10 @@ def apply(rows, edits):
     ids=collections.Counter(q["id"] for q in result)
     for e in edits:
         if not evidence_ok(e):
-            raise ValueError("Missing reviewed primary or corroborated reference evidence")
-        if not e.get("evidence_url","").startswith("https://upsc.gov.in/"):
-            after=e.get("after",{})
-            if after.get("verification")=="official_checked" or after.get("answer_status")=="official":
-                raise ValueError("Reference-only repairs cannot assert official verification")
+            raise ValueError("Missing reviewed independent reference evidence; direct UPSC evidence disabled")
+        after=e.get("after",{})
+        if after.get("verification")=="official_checked" or after.get("answer_status")=="official":
+            raise ValueError("Reference-only repairs cannot assert official verification")
         op=e["operation"]; ident=e["id"]
         if op=="add":
             q=copy.deepcopy(e["after"])
