@@ -1,0 +1,67 @@
+"""Apply evidence-reviewed repairs to an isolated candidate; never publish."""
+import argparse, collections, copy, hashlib, json, pathlib, re, sys
+from audit_prelims_completeness import audit, norm
+PAPERS={"prelims-gs1":100,"prelims-csat":80}
+def digest(x):
+    return hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+def read(p): return json.loads(p.read_text(encoding="utf-8"))
+def write(p,x):
+    p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+def apply(rows, edits):
+    result=copy.deepcopy(rows)
+    ids=collections.Counter(q["id"] for q in result)
+    for e in edits:
+        if e.get("approved") is not True or not re.fullmatch(r"[a-f0-9]{64}",e.get("evidence_sha256","")) or not e.get("evidence_url","").startswith("https://upsc.gov.in/") or not e.get("reviewer"):
+            raise ValueError("Missing reviewed official evidence")
+        op=e["operation"]; ident=e["id"]
+        if op=="add":
+            q=copy.deepcopy(e["after"])
+            if ids[ident] or q["id"]!=ident: raise ValueError("ID collision")
+            if q.get("answer") is not None: raise ValueError("New answer requires separate verification")
+            result.append(q);ids[ident]+=1
+        elif op=="replace":
+            if ids[ident]!=1: raise ValueError("Ambiguous ID")
+            i=next(i for i,q in enumerate(result) if q["id"]==ident)
+            before=result[i]; after=copy.deepcopy(e["after"])
+            if digest(before)!=e["before_sha256"]: raise ValueError("Stale before hash")
+            if any(before.get(k)!=after.get(k) for k in ("id","paper","year")): raise ValueError("Identity changed")
+            if before.get("answer")!=after.get("answer") or before.get("options")!=after.get("options"):
+                if after.get("answer") is not None: raise ValueError("Changed options/answer must be separately verified")
+            result[i]=after
+        else: raise ValueError("Unsupported operation; duplicate consolidation requires explicit alias migration")
+        if not isinstance(q if op=="add" else after,dict): raise ValueError("Invalid record")
+    return result
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--root",type=pathlib.Path,default=pathlib.Path("."));p.add_argument("--out",type=pathlib.Path,default=pathlib.Path("repair-candidate"));p.add_argument("--manifest",type=pathlib.Path);a=p.parse_args()
+    manifest=read(a.manifest) if a.manifest else []
+    report={"baseline":audit(a.root),"mains":[],"issues":[],"applied":0}
+    files=sorted(list((a.root/"data/prelims").glob("*.json"))+list((a.root/"data/mains").glob("*.json")))
+    all_ids=collections.Counter(); used=set()
+    for path in files:
+        rows=read(path)
+        if not isinstance(rows,list): continue
+        rel=path.relative_to(a.root).as_posix()
+        edits=[e for e in manifest if e["file"]==rel]
+        used.update(i for i,e in enumerate(manifest) if e["file"]==rel)
+        rows=apply(rows,edits);report["applied"]+=len(edits)
+        write(a.out/rel,rows)
+        for q in rows:
+            if not isinstance(q,dict): report["issues"].append({"file":rel,"error":"non-record"});continue
+            all_ids[q.get("id")]+=1
+            if not all(q.get(k) for k in ("id","year","paper","text","source")): report["issues"].append({"id":q.get("id"),"error":"missing fields"})
+            if q.get("paper") in PAPERS:
+                opts=q.get("options") or []
+                if len(opts)!=4 or len(set(map(norm,opts)))!=4 or not all(map(norm,opts)):report["issues"].append({"id":q.get("id"),"error":"invalid options"})
+                if q.get("answer") not in (None,"A","B","C","D"):report["issues"].append({"id":q.get("id"),"error":"invalid answer"})
+        if path.parent.name=="mains":
+            counts=collections.Counter((str(q.get("paper")),str(q.get("year")),str(q.get("subject") or ""),str(q.get("paper_number") or "")) for q in rows if isinstance(q,dict))
+            report["mains"].extend({"file":rel,"paper":k[0],"year":k[1],"subject":k[2],"paper_number":k[3],"records":v,"status":"official structure reconciliation required"} for k,v in sorted(counts.items()))
+    if len(used)!=len(manifest): raise ValueError("Unknown manifest file")
+    report["duplicate_ids"]=[k for k,v in all_ids.items() if v>1]
+    report["candidate"]=audit(a.out)
+    report["unresolved_papers"]=[r for r in report["candidate"] if r["records"]!=r["expected"] or r["distinct_normalized_content"]!=r["expected"] or r["duplicate_ids"]]
+    report["status"]="review_required"
+    write(a.out/"repair-report.json",report)
+    print(json.dumps({"applied":report["applied"],"unresolved_papers":len(report["unresolved_papers"]),"mains_groups":len(report["mains"]),"issues":len(report["issues"]),"status":report["status"]}))
+if __name__=="__main__":main()
