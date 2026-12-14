@@ -6,6 +6,7 @@ on:
       - '.github/workflows/local-repair-candidate.yml'
       - 'scripts/repair_database_candidate.py'
       - 'scripts/test_repair_database_candidate.py'
+      - 'scripts/preferred_repair_sources.py'
       - 'data/repairs/**'
 permissions:
   contents: read
@@ -56,10 +57,16 @@ jobs:
             & $env:LOCAL_PYTHON scripts/repair_database_candidate.py
           }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Produce prioritized reference recovery queue
+        run: |
+          & $env:LOCAL_PYTHON scripts/preferred_repair_sources.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         if: success()
         with:
           name: database-repair-report
-          path: repair-candidate/repair-report.json
+          path: |
+            repair-candidate/repair-report.json
+            repair-candidate/reference-queue.json
           if-no-files-found: error
           retention-days: 7
