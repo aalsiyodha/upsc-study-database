@@ -20,7 +20,7 @@ def priority(url):
 def order(refs):
     return sorted(refs,key=lambda r:(priority(r["url"]),provider(r["url"]),r["url"]))
 def plan(inventory):
-    return {"source_policy":"ForumIAS and Vajiram & Ravi first; independent corroboration; no mandatory official PDF",
+    return {"source_policy":"ForumIAS and Vajiram & Ravi first; independent corroboration; direct UPSC PDF acquisition and verification disabled",
             "catalog":CATALOG,
             "papers":[{"year":r["year"],"paper":r["paper"],"minimum_shortfall":r["minimum_shortfall"],"excess_records":r["excess_records"],"preferred_sources":list(PREFERRED),"status":"reference_acquisition_pending"} for r in sorted(inventory,key=lambda r:(-r["minimum_shortfall"],-r["excess_records"],r["year"],r["paper"])) if r["minimum_shortfall"] or r["excess_records"] or r["duplicate_ids"]]}
 def main():
