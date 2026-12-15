@@ -40,5 +40,19 @@ def main():
             o=dict(observation,url=url)
             refs.append({"url":url,"sha256":digest(o),"hash_scope":"normalized manual observation, not page bytes","reviewed_record_sha256":digest(row),"observation":o,"answer_text":opts[ord(answer)-65]})
         manifest.append({"file":"data/prelims/prelims-csat.json","operation":"add","id":ident,"after":row,"approved":True,"reviewer":"AI manual HTML reference comparison; candidate only","independent_sources_reviewed":True,"references":refs,"reason":f"Recover missing {year} CSAT question"})
+    # 2013 CSAT Series A Q45: both reference pages identify the same figure
+    # sequence and key C. A textual accessibility adaptation is not the original image.
+    # Keep excluded from practice/scoring pending faithful visual reconstruction.
+    stem="Problem figures and answer figures (2013 CSAT, Q45): Choose the fifth figure in the sequence. Each figure contains a triangular outline, a circled plus at one vertex, and a vertical arrow. The four given figures have these marked-vertex and arrow positions: top/down; lower right/up; lower left/down; top/up."
+    opts=["Marked lower-right vertex, up arrow","Marked top vertex, down arrow","Marked lower-right vertex, down arrow","Marked upper-right vertex, down arrow"]
+    urls=["https://battleias.com/prelims-pyq/2013/csat/","https://www.firstprinciplesias.com/resources/prelims-pyqs/csat/2013"]
+    observation={"year":2013,"paper":"prelims-csat","text":stem,"options":opts,"answer":"C"}
+    ident="cse-"+digest({"year":2013,"paper":"prelims-csat","number":45,"series":"A"})[:24]
+    row=dict(observation,id=ident,number=45,answer_status="unverified",verification="unverified",topics=[],passage=None,image_reference=None,source={"url":urls[0],"revision":digest(observation)},requires_review=True,practice_eligible=False,scoring_eligible=False)
+    refs=[]
+    for url in urls:
+        o=dict(observation,url=url)
+        refs.append({"url":url,"sha256":digest(o),"hash_scope":"manual normalized observation, not page bytes","reviewed_record_sha256":digest(row),"observation":o,"answer_text":opts[2]})
+    manifest.append({"file":"data/prelims/prelims-csat.json","operation":"add","id":ident,"after":row,"approved":True,"reviewer":"manual comparison of two HTML references; accessibility adaptation only","independent_sources_reviewed":True,"references":refs,"reason":"Recover 2013 Series A Q45 as review-only textual figure adaptation; original visual pending"})
     write(Path("repair-candidate/combined-manifest.json"),manifest)
 if __name__=="__main__":main()
