@@ -8,6 +8,7 @@ on:
       - 'scripts/test_repair_database_candidate.py'
       - 'scripts/preferred_repair_sources.py'
       - 'scripts/consolidate_reviewed_gs_duplicates.py'
+      - 'scripts/recover_reviewed_gs_gaps.py'
       - 'data/repairs/**'
 permissions:
   contents: read
@@ -52,11 +53,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Build isolated candidate and audit all Mains groups
         run: |
-          if (Test-Path data/repairs/reviewed.json) {
-            & $env:LOCAL_PYTHON scripts/repair_database_candidate.py --manifest data/repairs/reviewed.json
-          } else {
-            & $env:LOCAL_PYTHON scripts/repair_database_candidate.py
-          }
+          & $env:LOCAL_PYTHON scripts/recover_reviewed_gs_gaps.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:LOCAL_PYTHON scripts/repair_database_candidate.py --manifest repair-candidate/combined-manifest.json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Consolidate reviewed same-year variants and audit cross-year repeats
         run: |
@@ -74,5 +73,6 @@ jobs:
             repair-candidate/repair-report.json
             repair-candidate/reference-queue.json
             repair-candidate/duplicate-aliases.json
+            repair-candidate/combined-manifest.json
           if-no-files-found: error
           retention-days: 7
