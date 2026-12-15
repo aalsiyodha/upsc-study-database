@@ -10,6 +10,7 @@ on:
       - 'scripts/consolidate_reviewed_gs_duplicates.py'
       - 'scripts/recover_reviewed_gs_gaps.py'
       - 'scripts/reconcile_open_reference.py'
+      - 'scripts/eligibility_policy.py'
       - 'data/repairs/**'
 permissions:
   contents: read
@@ -51,6 +52,10 @@ jobs:
           & $env:LOCAL_PYTHON -m unittest discover -s scripts -p test_repair_database_candidate.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $env:LOCAL_PYTHON -m unittest discover -s scripts -p test_audit_prelims_completeness.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Validate case-sensitive option eligibility
+        run: |
+          & $env:LOCAL_PYTHON -c "import sys; sys.path.insert(0,'scripts'); from eligibility_policy import valid_options; assert valid_options({'options':['A','a','B','b']}); assert not valid_options({'options':['A','A','B','b']})"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Build isolated candidate and audit all Mains groups
         run: |
