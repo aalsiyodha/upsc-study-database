@@ -27,7 +27,7 @@ def row_from(q):
     if isinstance(opts,list):opts=[x.get("text") if isinstance(x,dict) else x for x in opts]
     if not isinstance(text,str) or not text.strip() or not isinstance(opts,list) or len(opts)!=4 or not all(isinstance(x,str) and x.strip() for x in opts):return None
     if len(set(map(option_norm,opts)))!=4:return None
-    return {"text":text,"options":opts,"passage":q.get("passage") or q.get("context") or None,"number":q.get("number") or q.get("questionNumber"),"source_id":q.get("id"),"answer":None,"visual_review":bool(q.get("image") or q.get("images") or q.get("imageUrl") or q.get("figure") or q.get("diagram"))}
+    return {"text":text,"options":opts,"passage":q.get("passage") or q.get("context") or None,"number":q.get("number") or q.get("questionNumber") or q.get("qno"),"source_id":q.get("id"),"answer":None,"visual_review":bool(q.get("image") or q.get("images") or q.get("imageUrl") or q.get("figure") or q.get("diagram"))}
 def signature(q):
     return (normalize(q.get("text")),normalize(q.get("passage")),tuple(sorted(map(option_norm,q.get("options") or []))))
 def compare(existing,refs):
