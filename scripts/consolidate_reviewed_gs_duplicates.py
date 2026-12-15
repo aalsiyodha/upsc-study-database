@@ -72,6 +72,52 @@ def consolidate(rows,pairs):
         archive.append({"alias_id":old,"canonical_id":keep,"year":a["year"],"canonical_sha256":digest(a),"alias_sha256":digest(b),"archived_record":b,"status":"candidate_only"})
         retired.add(old);retained.add(keep)
     return [q for q in rows if q["id"] not in retired],archive
+def repair_remaining_gs(rows,archive):
+    """Explicit content corrections, based on full-paper reconciliation and independent HTML references."""
+    import copy
+    idx={q["id"]:q for q in rows}
+    def record(id,reason,refs,after=None,canonical=None):
+        before=copy.deepcopy(idx[id])
+        archive.append({"alias_id":id,"canonical_id":canonical,"year":before["year"],"alias_sha256":digest(before),"archived_record":before,"replacement":after,"reason":reason,"references":refs,"status":"candidate_only"})
+    def retire(id,reason,refs,canonical=None):
+        record(id,reason,refs,canonical=canonical)
+        del idx[id]
+    # All 100 reference positions already match in 2015; isolate the unsupported extra, not an alias.
+    retire("cse-09a3f95fff044deb59f296d2","Unsupported El Nino question; absent from the reconciled 2015 paper; quarantine, not permanent deletion",["https://cortexdesk.in/paper/cse-2015-gs1/read","https://www.nextgenpsc.com/prelims-pyq/year/2015","https://www.firstprinciplesias.com/resources/prelims-pyqs/2015"])
+    # Both of these are 2015 questions mislabeled 2016; the 2015 recovered rows are already present.
+    for old,needle,refs in [
+        ("cse-7a29447fd92f012512456c01","H1N1 virus",["https://upscgrade.com/prelims/2015/gs-paper-1/92-h1n1-virus-sometimes-mentioned-news-reference","https://www.pmfias.com/h1n1-associated-disease-swine-flu-pyq-2015/"]),
+        ("cse-a4afec45eb3bd05bba16b46c","Banaras Brocades",["https://www.pmfias.com/geographical-indication-banaras-tirupati-laddu-pyq-2015/","https://www.minimalistias.com/pyqs/prelims/2015/q99"])]:
+        matches=[q for q in idx.values() if q["year"]==2015 and needle in q["text"]]
+        if len(matches)!=1:raise ValueError("Ambiguous correct-year target: "+needle)
+        retire(old,"Incorrect 2016 attribution; verified 2015 question",refs,matches[0]["id"])
+    # Restore statements and combination options rather than treating each statement as an option.
+    id="cse-2a87badc911c826948e7407a"
+    q=dict(idx[id],text="Which of the following is/are the advantage/advantages of practising drip irrigation?\n1. Reduction in weed\n2. Reduction in soil salinity\n3. Reduction in soil erosion\nSelect the correct answer using the code given below.",options=["1 and 2 only","3 only","1 and 3 only","None of the above is an advantage of practising drip irrigation"],answer="C")
+    refs=["https://vajiramandravi.com/upsc-exam/which-of-the-following-is-are-the-advantage-advantages-of-practicing-drip-irrigation/","https://www.turron.in/upsc/prelims/environment/sustainable-agriculture"]
+    record(id,"Restore full original question and options",refs,q,id);idx[id]=q
+    # Move the mislabeled 2018 question to 2019 while preserving its stable ID.
+    id="cse-17afd4e98d26edf21db925e0"
+    q=dict(idx[id],year=2019)
+    record(id,"Correct year to 2019",["https://upscgrade.com/prelims/2019/gs-paper-1/25-context-do-some-scientists-suggest-use","https://www.insightsonindia.com/2019/06/09/final-key-with-detailed-solutions-upsc-civil-services-preliminary-exam-2019/"],q,id);idx[id]=q
+    retire("cse-f33f4a55763ae6d09c0a4e3e","Duplicate PVTG question with erroneous 92 instead of original 95",["https://padhodost.com/exams/upsc/previous-year-papers/upsc-prelims-2019/q-51","https://www.insightsonindia.com/2019/06/09/final-key-with-detailed-solutions-upsc-civil-services-preliminary-exam-2019/"],"cse-983e08bdef8ccdbd6ba5f5fe")
+    # Both preferred references report D, not B; retain the correctly transcribed stem.
+    id="cse-961e1abc1d27320e72f6deec"
+    refs=["https://vajiramandravi.com/upsc-exam/consider-the-following-statements-101/","https://forumias.com/blog/answer-key-upsc-ias-cse-prelims-2022-gs-paper-1-questions/"]
+    q=dict(idx[id],answer="D",answer_status="unverified",verification="unverified")
+    record(id,"Correct conflicting sanitation answer to D",refs,q,id);idx[id]=q
+    retire("cse-15af5338cd6736a0cdac5287","Same-year sanitation duplicate; Minister transcription variant",refs,id)
+    # Recover the genuine missing 2016 question.
+    stem="India’s ranking in the ‘Ease of Doing Business Index’ is sometimes seen in the news. Which of the following has declared that ranking?"
+    q={"year":2016,"paper":"prelims-gs1","text":stem,"options":["Organization for Economic Cooperation and Development (OECD)","World Economic Forum","World Bank","World Trade Organization (WTO)"],"answer":"C","number":None,"answer_status":"unverified","verification":"unverified","topics":["Indian Economy"],"passage":None,"image_reference":None,"requires_review":False}
+    id="cse-"+digest({"year":2016,"paper":"prelims-gs1","text":stem})[:24]
+    refs=["https://upscgrade.com/prelims/2016/gs-paper-1/37-india-s-ranking-ease-doing-business","https://www.pmfias.com/ease-of-doing-business-ranking-upsc-prelims-pyq-2016/"]
+    q.update(id=id,source={"url":refs[0],"revision":digest(q)})
+    if id in idx:raise ValueError("New question ID collision")
+    idx[id]=q
+    archive.append({"canonical_id":id,"reason":"Recover missing 2016 question","references":refs,"replacement":q,"status":"candidate_only"})
+    return list(idx.values())
+
 def main():
     root=pathlib.Path("repair-candidate")
     path=root/"data/prelims/prelims-gs1.json"
@@ -80,6 +126,7 @@ def main():
     blob=subprocess.check_output(["git","rev-parse","HEAD:data/prelims/prelims-gs1.json"],text=True).strip()
     if blob!="fcb8dac7405260efdbebb8b55c8febc0d2ad62ae":raise ValueError("Source changed; review pairs again")
     rows=read(path); result,archive=consolidate(rows,PAIRS)
+    result=repair_remaining_gs(result,archive)
     write(path,result)
     write(root/"duplicate-aliases.json",archive)
     report=read(root/"repair-report.json")
@@ -92,8 +139,9 @@ def main():
             if 2013<=q["year"]<=2026:groups[fingerprint(q)].append({"id":q["id"],"year":q["year"]})
         cross.extend({"paper":paper,"records":v,"status":"cross_year_review_only"} for v in groups.values() if len({q["year"] for q in v})>1)
     report["cross_year_exact_matches"]=cross
-    report["duplicate_consolidations"]=len(archive)
+    report["duplicate_consolidations"]=len(PAIRS)
+    report["additional_gs_repair_events"]=len(archive)-len(PAIRS)
     report["status"]="review_required"
     write(root/"repair-report.json",report)
-    print(json.dumps({"duplicate_consolidations":len(archive),"unresolved_papers":len(report["unresolved_papers"]),"cross_year_exact_matches":len(cross),"candidate_counts":[{"year":r["year"],"paper":r["paper"],"count":r["records"]} for r in report["candidate"]]}))
+    print(json.dumps({"duplicate_consolidations":len(PAIRS),"additional_gs_repair_events":len(archive)-len(PAIRS),"unresolved_papers":len(report["unresolved_papers"]),"cross_year_exact_matches":len(cross),"candidate_counts":[{"year":r["year"],"paper":r["paper"],"count":r["records"]} for r in report["candidate"]]}))
 if __name__=="__main__":main()
