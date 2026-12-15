@@ -1,0 +1,382 @@
+[
+  {
+    "file": "data/prelims/prelims-gs1.json",
+    "operation": "replace",
+    "id": "cse-e1666dbafc52b39ddf835abd",
+    "before_sha256": "9c1873d171e144eb608c4ce73f293945b77b3c65fba8bbaa5cbd7e240b2d28c7",
+    "after": {
+      "id": "cse-e1666dbafc52b39ddf835abd",
+      "year": 2017,
+      "paper": "prelims-gs1",
+      "text": "What is the purpose of ‘Vidyanjali Yojana’?\n1. To enable the famous foreign educational institutions to open their campuses in India.\n2. To increase the quality of education provided in government schools by taking help from the private sector and the community.\n3. To encourage voluntary monetary contributions from private individuals and organizations so as to improve the infrastructure facilities for primary and secondary schools.\nSelect the correct answer using the code given below:",
+      "options": [
+        "2 only",
+        "3 only",
+        "1 and 2 only",
+        "2 and 3 only"
+      ],
+      "number": null,
+      "answer": "A",
+      "answer_status": "unverified",
+      "verification": "unverified",
+      "topics": [
+        "Indian Economy",
+        "HRD: Education and Skill"
+      ],
+      "passage": null,
+      "image_reference": null,
+      "source": {
+        "url": "https://raw.githubusercontent.com/mous9270/upsc/main/public/upscpyqs.csv",
+        "revision": "b706613b6b51fd0102a0cc209faa1b614d03acbb8b4dcea69f6b198780701a38"
+      },
+      "requires_review": false
+    },
+    "approved": true,
+    "reviewer": "AI source comparison; candidate only, not maintainer release approval",
+    "independent_sources_reviewed": true,
+    "references": [
+      {
+        "url": "https://forumias.com/blog/question/what-is-the-purpose-of-vidyanjali-yojana-1-to-enable-the-famous-foreign-educational-institutions-to-open-their-campuses-in-india-2-to-increase-the-quality-of-education-provided/",
+        "sha256": "1c0309b15e9e8598b27cbdf1716b92fe0898c35b362f8505ba51d5a6a541fea8",
+        "hash_scope": "normalized review observation, not full webpage bytes",
+        "observation": {
+          "url": "https://forumias.com/blog/question/what-is-the-purpose-of-vidyanjali-yojana-1-to-enable-the-famous-foreign-educational-institutions-to-open-their-campuses-in-india-2-to-increase-the-quality-of-education-provided/",
+          "question_id": "cse-e1666dbafc52b39ddf835abd",
+          "options": [
+            "2 only",
+            "3 only",
+            "1 and 2 only",
+            "2 and 3 only"
+          ],
+          "answer_text": "2 only"
+        },
+        "reviewed_record_sha256": "89a13246cab78d0d394e71f4b279f09c98ae0b852c09bab31d710fe2954de156",
+        "answer_text": "2 only"
+      },
+      {
+        "url": "https://vajiramandravi.com/upsc-exam/what-is-the-purpose-of-vidyanjali-yojana/",
+        "sha256": "3e985339e4ea62666793c6ab5974d42ee6696d4ee160d4402ce5f9a735f8105f",
+        "hash_scope": "normalized review observation, not full webpage bytes",
+        "observation": {
+          "url": "https://vajiramandravi.com/upsc-exam/what-is-the-purpose-of-vidyanjali-yojana/",
+          "question_id": "cse-e1666dbafc52b39ddf835abd",
+          "options": [
+            "2 only",
+            "3 only",
+            "1 and 2 only",
+            "2 and 3 only"
+          ],
+          "answer_text": "2 only"
+        },
+        "reviewed_record_sha256": "89a13246cab78d0d394e71f4b279f09c98ae0b852c09bab31d710fe2954de156",
+        "answer_text": "2 only"
+      }
+    ],
+    "reason": "Restore statement structure and actual option codes; correct answer letter from B to A.",
+    "notes": ""
+  },
+  {
+    "file": "data/prelims/prelims-csat.json",
+    "operation": "replace",
+    "id": "cse-452abc90ab40e435e6a23fcf",
+    "before_sha256": "e150d5b57863c11db74ada1a8ace8785e5b531f51aded3c0673bbfa7b12946f1",
+    "after": {
+      "id": "cse-452abc90ab40e435e6a23fcf",
+      "year": 2014,
+      "paper": "prelims-csat",
+      "text": "A worker reaches his factory 3 minutes late if his speed from his house to the factory is 5 km/hr. If he walks at a speed of 6 km/hr, then he reaches the factory 7 minutes early. The distance of the factory from his house is:",
+      "options": [
+        "3 km",
+        "4 km",
+        "5 km",
+        "6 km"
+      ],
+      "number": null,
+      "answer": "C",
+      "answer_status": "unverified",
+      "verification": "unverified",
+      "topics": [
+        "Quantitative Ability",
+        "Time and Distance"
+      ],
+      "passage": null,
+      "image_reference": null,
+      "source": {
+        "url": "https://raw.githubusercontent.com/mous9270/upsc/main/public/upscpyqs.csv",
+        "revision": "b706613b6b51fd0102a0cc209faa1b614d03acbb8b4dcea69f6b198780701a38"
+      },
+      "requires_review": false
+    },
+    "approved": true,
+    "reviewer": "AI source comparison; candidate only, not maintainer release approval",
+    "independent_sources_reviewed": true,
+    "references": [
+      {
+        "url": "https://www.dalvoy.com/upsc/prelims/2014/q/UPSCCSAT2014GS02025",
+        "sha256": "23aeb16afc5aa39ed2d1309d9265accde7654662ac54f8317f9c3fe0922f0939",
+        "hash_scope": "normalized review observation, not full webpage bytes",
+        "observation": {
+          "url": "https://www.dalvoy.com/upsc/prelims/2014/q/UPSCCSAT2014GS02025",
+          "question_id": "cse-452abc90ab40e435e6a23fcf",
+          "options": [
+            "3 km",
+            "4 km",
+            "5 km",
+            "6 km"
+          ],
+          "answer_text": "5 km"
+        },
+        "reviewed_record_sha256": "9130ebcbe4335905822d17032c5a5f3a63bbecab4f4dba2f5f338e675c121c10",
+        "answer_text": "5 km"
+      },
+      {
+        "url": "https://easemyprep.in/pyq/csat/quantitative-ability/2014/2014_12_O_13",
+        "sha256": "043df9a4a55811dcd3e05fd695deb5be476b2f201da80da7a8d8307a63506c7d",
+        "hash_scope": "normalized review observation, not full webpage bytes",
+        "observation": {
+          "url": "https://easemyprep.in/pyq/csat/quantitative-ability/2014/2014_12_O_13",
+          "question_id": "cse-452abc90ab40e435e6a23fcf",
+          "options": [
+            "3 km",
+            "4 km",
+            "5 km",
+            "6 km"
+          ],
+          "answer_text": "5 km"
+        },
+        "reviewed_record_sha256": "9130ebcbe4335905822d17032c5a5f3a63bbecab4f4dba2f5f338e675c121c10",
+        "answer_text": "5 km"
+      }
+    ],
+    "reason": "Restore missing 4 km option; answer C retained.",
+    "notes": ""
+  },
+  {
+    "file": "data/prelims/prelims-csat.json",
+    "operation": "replace",
+    "id": "cse-78b9d9524477fa5f44a125ac",
+    "before_sha256": "f968e8191d384e0266d5e8014ed14bcbed9d7fd9bf94c11295e33cb00014d17c",
+    "after": {
+      "id": "cse-78b9d9524477fa5f44a125ac",
+      "year": 2017,
+      "paper": "prelims-csat",
+      "text": "While travelling from C to H, which one of the following stations must be passed through?",
+      "options": [
+        "G",
+        "E",
+        "B",
+        "F"
+      ],
+      "number": null,
+      "answer": "B",
+      "answer_status": "unverified",
+      "verification": "unverified",
+      "topics": [
+        "Quantitative Ability",
+        "Geometry and Diagrams"
+      ],
+      "passage": "consider the given information and answer the three items that follow.\nEight railway stations A, B, C, D, E, F, G and H are connected either by two-way passages or one-way\npassages. One-way passages are from C to A,\nE to G, B to F, D to H, G to C, E to C and H to G. Two-way passages are between A and E, G and B, F\nand D, and E and D.",
+      "image_reference": null,
+      "source": {
+        "url": "https://raw.githubusercontent.com/mous9270/upsc/main/public/upscpyqs.csv",
+        "revision": "b706613b6b51fd0102a0cc209faa1b614d03acbb8b4dcea69f6b198780701a38"
+      },
+      "requires_review": true
+    },
+    "approved": true,
+    "reviewer": "AI source comparison; candidate only, not maintainer release approval",
+    "independent_sources_reviewed": true,
+    "references": [
+      {
+        "url": "https://habitatias.com/upsc/csat/year/2017/",
+        "sha256": "95e8a137ec2732c52374bb9ff24c6145a3bc7c1d59416a7ec87094b584eb036c",
+        "hash_scope": "normalized review observation, not full webpage bytes",
+        "observation": {
+          "url": "https://habitatias.com/upsc/csat/year/2017/",
+          "question_id": "cse-78b9d9524477fa5f44a125ac",
+          "options": [
+            "G",
+            "E",
+            "B",
+            "F"
+          ],
+          "answer_text": "E"
+        },
+        "reviewed_record_sha256": "ce27e2f8dcd4795cdebea258bd16eed5088823c2daec802bde51e67351144e1f",
+        "answer_text": "E"
+      },
+      {
+        "url": "https://superkalam.com/upsc-prelims/previous-year-question-paper/2017/while-travelling-from-c-to-h-which-one-of-the-following-stations-must-be-passed-through-ff188540-3466-4628-8290-2622c43658d1",
+        "sha256": "82bb11875c770b01ff86a839fe4a670842dde1e3b9363fc9136f54091a44ca9b",
+        "hash_scope": "normalized review observation, not full webpage bytes",
+        "observation": {
+          "url": "https://superkalam.com/upsc-prelims/previous-year-question-paper/2017/while-travelling-from-c-to-h-which-one-of-the-following-stations-must-be-passed-through-ff188540-3466-4628-8290-2622c43658d1",
+          "question_id": "cse-78b9d9524477fa5f44a125ac",
+          "options": [
+            "G",
+            "E",
+            "B",
+            "F"
+          ],
+          "answer_text": "E"
+        },
+        "reviewed_record_sha256": "ce27e2f8dcd4795cdebea258bd16eed5088823c2daec802bde51e67351144e1f",
+        "answer_text": "E"
+      }
+    ],
+    "reason": "Restore option A G; corroborated option set and answer E.",
+    "notes": "A third source Minimalist IAS reports option C as D rather than B; retain requires_review until resolved. https://www.minimalistias.com/pyqs/csat/2017/q76"
+  },
+  {
+    "file": "data/prelims/prelims-csat.json",
+    "operation": "replace",
+    "id": "cse-2442d44c4b504dd19c77f116",
+    "before_sha256": "54aeaa24563277432ac68348eaaca4f10ede74def446c1afe215b959e9d79119",
+    "after": {
+      "id": "cse-2442d44c4b504dd19c77f116",
+      "year": 2020,
+      "paper": "prelims-csat",
+      "text": "What is the greatest length x such that 3½ m and 8¾ m are integral multiples of x?",
+      "options": [
+        "1½ m",
+        "1⅓ m",
+        "1¼ m",
+        "1¾ m"
+      ],
+      "number": null,
+      "answer": "D",
+      "answer_status": "unverified",
+      "verification": "unverified",
+      "topics": [
+        "Quantitative Ability",
+        "Numbers"
+      ],
+      "passage": null,
+      "image_reference": null,
+      "source": {
+        "url": "https://raw.githubusercontent.com/mous9270/upsc/main/public/upscpyqs.csv",
+        "revision": "b706613b6b51fd0102a0cc209faa1b614d03acbb8b4dcea69f6b198780701a38"
+      },
+      "requires_review": false
+    },
+    "approved": true,
+    "reviewer": "AI source comparison; candidate only, not maintainer release approval",
+    "independent_sources_reviewed": true,
+    "references": [
+      {
+        "url": "https://battleias.com/prelims-pyq/q/upsc-csat-2020-q51/",
+        "sha256": "a2f4ece110d9bf0caa6f1283d8141525975d7ebaee3c85a9544954aaaee7e521",
+        "hash_scope": "normalized review observation, not full webpage bytes",
+        "observation": {
+          "url": "https://battleias.com/prelims-pyq/q/upsc-csat-2020-q51/",
+          "question_id": "cse-2442d44c4b504dd19c77f116",
+          "options": [
+            "1½ m",
+            "1⅓ m",
+            "1¼ m",
+            "1¾ m"
+          ],
+          "answer_text": "1¾ m"
+        },
+        "reviewed_record_sha256": "9819bd0cc13582dc0edc8ab9fc907358132340a2afc50c25f19c0530f432b116",
+        "answer_text": "1¾ m"
+      },
+      {
+        "url": "https://www.firstprinciplesias.com/resources/prelims-pyqs/csat/2020",
+        "sha256": "83dc374efda38ffdbf5351322cf3406bf0f05158756284159134572e1ad1f4ee",
+        "hash_scope": "normalized review observation, not full webpage bytes",
+        "observation": {
+          "url": "https://www.firstprinciplesias.com/resources/prelims-pyqs/csat/2020",
+          "question_id": "cse-2442d44c4b504dd19c77f116",
+          "options": [
+            "1½ m",
+            "1⅓ m",
+            "1¼ m",
+            "1¾ m"
+          ],
+          "answer_text": "1¾ m"
+        },
+        "reviewed_record_sha256": "9819bd0cc13582dc0edc8ab9fc907358132340a2afc50c25f19c0530f432b116",
+        "answer_text": "1¾ m"
+      }
+    ],
+    "reason": "Restore mixed fractions and exact option order; D remains correct.",
+    "notes": ""
+  },
+  {
+    "file": "data/prelims/prelims-csat.json",
+    "operation": "replace",
+    "id": "cse-bedcb6af243a53fc3ce3e6f1",
+    "before_sha256": "9c92654311b3505f3c22fb510fb1849ce94022179d6fc9399c55f646c56cfbfa",
+    "after": {
+      "id": "cse-bedcb6af243a53fc3ce3e6f1",
+      "year": 2020,
+      "paper": "prelims-csat",
+      "text": "Let x, y be the volumes; m, n be the masses of two metallic cubes P and Q respectively. Each side of Q is two times that of P and mass of Q is two times that of P. Let u = m/x and v = n/y. Which one of the following is correct?",
+      "options": [
+        "u = 4v",
+        "u = 2v",
+        "v = u",
+        "v = 4u"
+      ],
+      "number": null,
+      "answer": "A",
+      "answer_status": "unverified",
+      "verification": "unverified",
+      "topics": [
+        "Quantitative Ability",
+        "Geometry and Diagrams"
+      ],
+      "passage": null,
+      "image_reference": null,
+      "source": {
+        "url": "https://raw.githubusercontent.com/mous9270/upsc/main/public/upscpyqs.csv",
+        "revision": "b706613b6b51fd0102a0cc209faa1b614d03acbb8b4dcea69f6b198780701a38"
+      },
+      "requires_review": false
+    },
+    "approved": true,
+    "reviewer": "AI source comparison; candidate only, not maintainer release approval",
+    "independent_sources_reviewed": true,
+    "references": [
+      {
+        "url": "https://www.dalvoy.com/upsc/prelims/2020/q/UPSCCSAT2020GS02038",
+        "sha256": "d4738efe9b2187e8ffd2657c3b9c6b289cd6b856f9f2cc2c145ba019d0dc2b3a",
+        "hash_scope": "normalized review observation, not full webpage bytes",
+        "observation": {
+          "url": "https://www.dalvoy.com/upsc/prelims/2020/q/UPSCCSAT2020GS02038",
+          "question_id": "cse-bedcb6af243a53fc3ce3e6f1",
+          "options": [
+            "u = 4v",
+            "u = 2v",
+            "v = u",
+            "v = 4u"
+          ],
+          "answer_text": "u = 4v"
+        },
+        "reviewed_record_sha256": "3ae8007d2cd6bbda343ec30cb042c85236dd88e62fd44afc29a68b90070cf0d6",
+        "answer_text": "u = 4v"
+      },
+      {
+        "url": "https://superkalam.com/upsc-prelims/previous-year-question-paper/2020/let-x-y-be-the-volumes-m-n-be-the-masses-of-two-metallic-cubes-p-and-q-respectively-each-side-of-q-is-two-times-that-of-97a1da32-ca4a-4739-8f39-ab0ba6d8b203",
+        "sha256": "df3c67672dc1c1ad1afd4ae79add6b91b4ce8f7b91593309cb85690c55d217ea",
+        "hash_scope": "normalized review observation, not full webpage bytes",
+        "observation": {
+          "url": "https://superkalam.com/upsc-prelims/previous-year-question-paper/2020/let-x-y-be-the-volumes-m-n-be-the-masses-of-two-metallic-cubes-p-and-q-respectively-each-side-of-q-is-two-times-that-of-97a1da32-ca4a-4739-8f39-ab0ba6d8b203",
+          "question_id": "cse-bedcb6af243a53fc3ce3e6f1",
+          "options": [
+            "u = 4v",
+            "u = 2v",
+            "v = u",
+            "v = 4u"
+          ],
+          "answer_text": "u = 4v"
+        },
+        "reviewed_record_sha256": "3ae8007d2cd6bbda343ec30cb042c85236dd88e62fd44afc29a68b90070cf0d6",
+        "answer_text": "u = 4v"
+      }
+    ],
+    "reason": "Restore missing variable x and distinct second option; A retained.",
+    "notes": ""
+  }
+]

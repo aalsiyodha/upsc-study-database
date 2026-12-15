@@ -1,6 +1,6 @@
 """Eligibility is a distribution policy, not answer verification.
 Revalidate existing content conservatively; never invent or edit source material."""
-import argparse, collections, json, pathlib, re
+import argparse, collections, json, pathlib, re, unicodedata
 from rendering_audit import annotate
 from b004_content_layout import valid, display, markdown, tabs
 
@@ -16,7 +16,7 @@ def nonempty(x): return isinstance(x,str) and bool(x.strip())
 def key(q): return isinstance(q.get("answer"),str) and q["answer"] in KEYS
 def valid_options(q):
     o=q.get("options")
-    return isinstance(o,list) and len(o)==4 and all(nonempty(x) for x in o) and len({x.strip().casefold() for x in o})==4
+    return isinstance(o,list) and len(o)==4 and all(nonempty(x) for x in o) and len({re.sub(r"\s+", " ", unicodedata.normalize("NFC", x)).strip() for x in o})==4
 
 def layout_evidence(q):
     t=display(q["text"])

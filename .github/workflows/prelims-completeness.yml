@@ -1,0 +1,23 @@
+name: Prelims completeness inventory
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: [self-hosted, Windows, X64, upsc-db-local]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s scripts -p test_audit_prelims_completeness.py
+      - run: python scripts/audit_prelims_completeness.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prelims-completeness
+          path: prelims-completeness.json
+          retention-days: 7

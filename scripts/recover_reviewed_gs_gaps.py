@@ -1,0 +1,58 @@
+"""Materialize manually corroborated original exam questions; no network/OCR."""
+from pathlib import Path
+from repair_database_candidate import read, write, digest
+FORUM="https://forumias.com/blog/download-upsc-prelim-gs-paper-1-2014-question-paper/"
+VAJ="https://vajiramandravi.com/upsc-exam/"
+ITEMS=[
+(37,"Which of the following are associated with ‘Planning’ in India?\n1. The Finance Commission\n2. The National Development Council\n3. The Union Ministry of Rural Development\n4. The Union Ministry of Urban Development\n5. The Parliament\nSelect the correct answer using the code given below:",["1, 2 and 5 only","1, 3 and 4 only","2 and 5 only","1, 2, 3, 4 and 5"],"C","which-of-the-following-are-associated-with-planning-in-india/",["Indian Economy"]),
+(60,"In India, cluster bean (Guar) is traditionally used as a vegetable or animal feed, but recently the cultivation of this has assumed significance. Which one of the following statements is correct in this context?",["The oil extracted from seeds is used in the manufacture of biodegradable plastics","The gum made from its seeds is used in the extraction of shale gas","The leaf extract of this plant has the properties of anti-histamines","It is a source of high quality biodiesel"],"B","in-india-cluster-bean-guar-is-traditionally-used-as-a-vegetable-or-animal-feed-but-recently-the-cultivation-of-this-has-assumed-significance/",["Indian Economy"]),
+(80,"Which one of the following is the correct sequence of a food chain?",["Diatoms-Crustaceans-Herrings","Crustaceans-Diatoms-Herrings","Diatoms-Herrings-Crustaceans","Crustaceans-Herrings-Diatoms"],"A","which-one-of-the-following-is-the-correct-sequence-of-a-food-chain/",["Environment & Ecology and Disaster Management"]),
+(97,"Consider the following:\n1. Bats\n2. Bears\n3. Rodents\nThe phenomenon of hibernation can be observed in which of the above kinds of animals?",["1 and 2 only","2 only","1, 2 and 3","Hibernation cannot be observed in any of the above"],"C","consider-the-following/",["Environment & Ecology and Disaster Management"])]
+EXTRA=[[2013,69,"Consider the following statements :\n1. National Development Council is an organ of the Planning Commission.\n2. The Economic and Social Planning is kept in the Concurrent List in the Constitution of India.\n3. The Constitution of India prescribes that Panchayats should be assigned the task of preparation of plans for economic development and social justice.\nWhich of the statements given above is/are correct?",["1 only","2 and 3 only","1 and 3 only","1, 2 and 3"],"B","https://forumias.com/blog/download-upsc-prelim-2013-gs-paper-1-question-paper/","https://upscgrade.com/prelims/2013/gs-paper-1/69-national-development-council-organ-planning-commission",["Indian Polity"]],[2013,98,"Who among the following constitute the National Development Council?\n1. The Prime Minister\n2. The Chairman, Finance Commission\n3. Ministers of the Union Cabinet\n4. Chief Ministers of the States\nSelect the correct answer using the codes given below.",["1, 2 and 3 only","1, 3 and 4 only","2 and 4 only","1, 2, 3 and 4"],"B","https://forumias.com/blog/download-upsc-prelim-2013-gs-paper-1-question-paper/","https://upscgrade.com/prelims/2013/gs-paper-1/98-who-among-constitute-national-development-council",["Indian Polity"]],[2015,92,"H1N1 virus is sometimes mentioned in the news with reference to which one of the following diseases?",["AIDS","Bird flu","Dengue","Swine flu"],"D","https://forumias.com/blog/download-upsc-prelim-gs-paper-1-2015-question-paper/","https://vajiramandravi.com/upsc-exam/h1n1-virus-is-sometimes-mentioned-in-the-news-with-reference-to-which-one-of-the-following-diseases/",["Science & Technology"]],[2015,99,"Which of the following has/have been accorded ‘Geographical Indication’ status?\n1. Banaras Brocades and Sarees\n2. Rajasthani Daal-Bati-Churma\n3. Tirupathi Laddu\nSelect the correct answer using the code given below.",["1 only","2 and 3 only","1 and 3 only","1, 2 and 3"],"C","https://forumias.com/blog/download-upsc-prelim-gs-paper-1-2015-question-paper/","https://vajiramandravi.com/upsc-exam/which-of-the-following-has-have-been-accorded-geographical-indication-status/",["Indian Economy"]],[2024,None,"Consider the following materials:\n1. Agricultural residues\n2. Corn grain\n3. Wastewater treatment sludge\n4. Wood mill waste\nWhich of the above can be used as feedstock for producing Sustainable Aviation Fuel?",["1 and 2 only","3 and 4 only","1, 2, 3 and 4","1, 3 and 4 only"],"C","https://forumias.com/blog/question/consider-the-following-materials-1-agricultural-residues-2-corn-grain-3-wastewater-treatment-sludge-4-wood-mill-waste-which-of-the-above-can-be-used-as-feedstock-for-producing-sustainable-aviatio/","https://vajiramandravi.com/upsc-exam/consider-the-following-materials/",["Environment & Ecology and Disaster Management"]]]
+def main():
+    manifest=read(Path("data/repairs/reviewed.json"))
+    for year,number,stem,opts,answer,first,second,topics in [(2014,n,s,o,a,FORUM,VAJ+slug,t) for n,s,o,a,slug,t in ITEMS]+EXTRA:
+        observation={"year":year,"paper":"prelims-gs1","text":stem,"options":opts,"answer":answer}
+        ident="cse-"+digest({"year":year,"paper":"prelims-gs1","text":stem})[:24]
+        row=dict(observation,id=ident,number=None,answer_status="unverified",verification="unverified",topics=topics,passage=None,image_reference=None,source={"url":first,"revision":digest(observation)},requires_review=False)
+        refs=[]
+        for url in (first,second):
+            o=dict(observation,url=url)
+            refs.append({"url":url,"sha256":digest(o),"hash_scope":"normalized manual observation, not page bytes","reviewed_record_sha256":digest(row),"observation":o,"answer_text":opts[ord(answer)-65]})
+        manifest.append({"file":"data/prelims/prelims-gs1.json","operation":"add","id":ident,"after":row,"approved":True,"reviewer":"AI manual reference comparison; candidate only","independent_sources_reviewed":True,"references":refs,"reason":f"Recover missing {year} GS question; reference position {number}"})
+    # Verified historical CSAT questions; reuse original passage already in our database.
+    csat={q["id"]:q for q in read(Path("data/prelims/prelims-csat.json"))}
+    items=[
+        (2019,"The above passage implies that\n1. There is a potential problem of food insecurity in India.\n2. India will have to strengthen its disaster management capabilities.\nWhich of the above assumptions is/are valid?",["1 only","2 only","Both 1 and 2","Neither 1 nor 2"],"C","cse-ba109f7f78c71c6a6cb5a7fd",["Reading Comprehension"],["https://www.upscprep.com/upsc-csat-2019-previous-year-question/","https://www.firstprinciplesias.com/resources/prelims-pyqs/csat/2019"]),
+        (2024,"With reference to the above passage, the following assumptions have been made:\n1. Travel leads to an understanding of humans.\n2. Travel helps those who wish to learn fundamental common values.\n3. A person with long experience in travel can resolve differences amongst people.\nWhich of the assumptions given above are valid?",["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],"A","cse-155141fb5e3da9cc4778d8ca",["Reading Comprehension"],["https://battleias.com/prelims-pyq/q/upsc-csat-2024-q34/","https://www.firstprinciplesias.com/resources/prelims-pyqs/csat/2024"]),
+        (2024,"Let X be a two-digit number and Y be another two-digit number formed by interchanging the digits of X. If (X + Y) is the greatest two-digit number, then what is the number of possible values of X?",["2","4","6","8"],"D",None,[],["https://www.firstprinciplesias.com/resources/prelims-pyqs/csat/2024","https://www.indiadigital.org/prep/upsc/previous-papers/upsc-2024-csat/"]),
+        (2024,"Consider the following:\nWeight of 6 boys = Weight of 7 girls = Weight of 3 men = Weight of 4 women\nIf the average weight of the women is 63 kg, then what is the average weight of the boys?",["40 kg","42 kg","45 kg","63 kg"],"B",None,[],["https://www.firstprinciplesias.com/resources/prelims-pyqs/csat/2024","https://www.indiadigital.org/prep/upsc/previous-papers/upsc-2024-csat/"]),
+        (2024,"How many times the hour hand and the minute hand coincide in a clock between 10:00 a.m. and 2:00 p.m. (same day)?",["3 times","4 times","5 times","6 times"],"A",None,[],["https://www.firstprinciplesias.com/resources/prelims-pyqs/csat/2024","https://www.indiadigital.org/prep/upsc/previous-papers/upsc-2024-csat/"])
+    ]
+    for year,stem,opts,answer,passage_id,topics,urls in items:
+        passage=csat[passage_id]["passage"] if passage_id else None
+        if passage_id and not passage:raise ValueError("Missing companion passage")
+        observation={"year":year,"paper":"prelims-csat","text":stem,"options":opts,"answer":answer,"passage":passage}
+        ident="cse-"+digest({"year":year,"paper":"prelims-csat","text":stem})[:24]
+        row=dict(observation,id=ident,number=None,answer_status="unverified",verification="unverified",topics=topics,image_reference=None,source={"url":urls[0],"revision":digest(observation)},requires_review=False)
+        refs=[]
+        for url in urls:
+            o=dict(observation,url=url)
+            refs.append({"url":url,"sha256":digest(o),"hash_scope":"normalized manual observation, not page bytes","reviewed_record_sha256":digest(row),"observation":o,"answer_text":opts[ord(answer)-65]})
+        manifest.append({"file":"data/prelims/prelims-csat.json","operation":"add","id":ident,"after":row,"approved":True,"reviewer":"AI manual HTML reference comparison; candidate only","independent_sources_reviewed":True,"references":refs,"reason":f"Recover missing {year} CSAT question"})
+    # 2013 CSAT Series A Q45: both reference pages identify the same figure
+    # sequence and key C. A textual accessibility adaptation is not the original image.
+    # Keep excluded from practice/scoring pending faithful visual reconstruction.
+    stem="Problem figures and answer figures (2013 CSAT, Q45): Choose the fifth figure in the sequence. Each figure contains a triangular outline, a circled plus at one vertex, and a vertical arrow. The four given figures have these marked-vertex and arrow positions: top/down; lower right/up; lower left/down; top/up."
+    opts=["Marked lower-right vertex, up arrow","Marked top vertex, down arrow","Marked lower-right vertex, down arrow","Marked upper-right vertex, down arrow"]
+    urls=["https://battleias.com/prelims-pyq/2013/csat/","https://www.firstprinciplesias.com/resources/prelims-pyqs/csat/2013"]
+    observation={"year":2013,"paper":"prelims-csat","text":stem,"options":opts,"answer":"C"}
+    ident="cse-"+digest({"year":2013,"paper":"prelims-csat","number":45,"series":"A"})[:24]
+    row=dict(observation,id=ident,number=45,answer_status="unverified",verification="unverified",topics=[],passage=None,image_reference=None,source={"url":urls[0],"revision":digest(observation)},requires_review=True,practice_eligible=False,scoring_eligible=False)
+    refs=[]
+    for url in urls:
+        o=dict(observation,url=url)
+        refs.append({"url":url,"sha256":digest(o),"hash_scope":"manual normalized observation, not page bytes","reviewed_record_sha256":digest(row),"observation":o,"answer_text":opts[2]})
+    manifest.append({"file":"data/prelims/prelims-csat.json","operation":"add","id":ident,"after":row,"approved":True,"reviewer":"manual comparison of two HTML references; accessibility adaptation only","independent_sources_reviewed":True,"references":refs,"reason":"Recover 2013 Series A Q45 as review-only textual figure adaptation; original visual pending"})
+    write(Path("repair-candidate/combined-manifest.json"),manifest)
+if __name__=="__main__":main()
