@@ -97,6 +97,21 @@ def main():
             # Exact duplicate reference rows do not inflate coverage.
             refs=list({signature(q):q for q in refs}.values())
             entry={"year":year,"paper":name,"reference_count":len(refs),"expected":paper["questionCount"],"existing_count":len(existing)}
+            if year==2026 and name=="prelims-csat" and len(refs)==80:
+                # Persist recovered question records separately, not as released data.
+                # No claim of independent verification or source redistribution rights.
+                numbers=[q.get("number") for q in refs]
+                if sorted(int(n) for n in numbers if n is not None)==list(range(1,81)):
+                    staged=[]
+                    for ref in sorted(refs,key=lambda q:int(q["number"])):
+                        number=int(ref["number"])
+                        ident="cse-"+digest({"year":2026,"paper":name,"reference_number":number,"reference":"cortexdesk"})[:24]
+                        row={"id":ident,"year":2026,"paper":name,"number":None,"reference_number":number,"text":ref["text"],"options":ref["options"],"passage":ref["passage"],"answer":None,"answer_status":"unverified","verification":"unverified","topics":[],"image_reference":None,"requires_review":True,"practice_eligible":False,"scoring_eligible":False,"source":{"url":BASE+"questions","revision":digest(ref)}}
+                        staged.append(row)
+                    write(ROOT/"quarantine"/"prelims-csat-2026.json",staged)
+                    result["quarantine_2026"]={"records":len(staged),"sha256":digest(staged),"reference_numbers_complete":True,"status":"independent_verification_and_rights_pending","scoring_eligible":0,"path":"quarantine/prelims-csat-2026.json"}
+                else:
+                    result["quarantine_2026"]={"status":"reference_numbers_not_complete","records":0}
             if len(refs)==paper["questionCount"]:entry.update(compare(existing,refs))
             else:entry["status"]="incomplete_reference_extraction"
             result["papers"].append(entry)
