@@ -9,6 +9,7 @@ on:
       - 'scripts/preferred_repair_sources.py'
       - 'scripts/consolidate_reviewed_gs_duplicates.py'
       - 'scripts/recover_reviewed_gs_gaps.py'
+      - 'scripts/reconcile_open_reference.py'
       - 'data/repairs/**'
 permissions:
   contents: read
@@ -65,6 +66,10 @@ jobs:
         run: |
           & $env:LOCAL_PYTHON scripts/preferred_repair_sources.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Acquire open reference JSON and reconcile all 28 papers
+        run: |
+          & $env:LOCAL_PYTHON scripts/reconcile_open_reference.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         if: success()
         with:
@@ -74,5 +79,6 @@ jobs:
             repair-candidate/reference-queue.json
             repair-candidate/duplicate-aliases.json
             repair-candidate/combined-manifest.json
+            repair-candidate/open-reference-reconciliation.json
           if-no-files-found: error
           retention-days: 7
