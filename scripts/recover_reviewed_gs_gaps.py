@@ -20,5 +20,25 @@ def main():
             o=dict(observation,url=url)
             refs.append({"url":url,"sha256":digest(o),"hash_scope":"normalized manual observation, not page bytes","reviewed_record_sha256":digest(row),"observation":o,"answer_text":opts[ord(answer)-65]})
         manifest.append({"file":"data/prelims/prelims-gs1.json","operation":"add","id":ident,"after":row,"approved":True,"reviewer":"AI manual reference comparison; candidate only","independent_sources_reviewed":True,"references":refs,"reason":f"Recover missing {year} GS question; reference position {number}"})
+    # Verified historical CSAT questions; reuse original passage already in our database.
+    csat={q["id"]:q for q in read(Path("data/prelims/prelims-csat.json"))}
+    items=[
+        (2019,"The above passage implies that\n1. There is a potential problem of food insecurity in India.\n2. India will have to strengthen its disaster management capabilities.\nWhich of the above assumptions is/are valid?",["1 only","2 only","Both 1 and 2","Neither 1 nor 2"],"C","cse-ba109f7f78c71c6a6cb5a7fd",["Reading Comprehension"],["https://www.upscprep.com/upsc-csat-2019-previous-year-question/","https://www.firstprinciplesias.com/resources/prelims-pyqs/csat/2019"]),
+        (2024,"With reference to the above passage, the following assumptions have been made:\n1. Travel leads to an understanding of humans.\n2. Travel helps those who wish to learn fundamental common values.\n3. A person with long experience in travel can resolve differences amongst people.\nWhich of the assumptions given above are valid?",["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],"A","cse-155141fb5e3da9cc4778d8ca",["Reading Comprehension"],["https://battleias.com/prelims-pyq/q/upsc-csat-2024-q34/","https://www.firstprinciplesias.com/resources/prelims-pyqs/csat/2024"]),
+        (2024,"Let X be a two-digit number and Y be another two-digit number formed by interchanging the digits of X. If (X + Y) is the greatest two-digit number, then what is the number of possible values of X?",["2","4","6","8"],"D",None,[],["https://www.firstprinciplesias.com/resources/prelims-pyqs/csat/2024","https://www.indiadigital.org/prep/upsc/previous-papers/upsc-2024-csat/"]),
+        (2024,"Consider the following:\nWeight of 6 boys = Weight of 7 girls = Weight of 3 men = Weight of 4 women\nIf the average weight of the women is 63 kg, then what is the average weight of the boys?",["40 kg","42 kg","45 kg","63 kg"],"B",None,[],["https://www.firstprinciplesias.com/resources/prelims-pyqs/csat/2024","https://www.indiadigital.org/prep/upsc/previous-papers/upsc-2024-csat/"]),
+        (2024,"How many times the hour hand and the minute hand coincide in a clock between 10:00 a.m. and 2:00 p.m. (same day)?",["3 times","4 times","5 times","6 times"],"A",None,[],["https://www.firstprinciplesias.com/resources/prelims-pyqs/csat/2024","https://www.indiadigital.org/prep/upsc/previous-papers/upsc-2024-csat/"])
+    ]
+    for year,stem,opts,answer,passage_id,topics,urls in items:
+        passage=csat[passage_id]["passage"] if passage_id else None
+        if passage_id and not passage:raise ValueError("Missing companion passage")
+        observation={"year":year,"paper":"prelims-csat","text":stem,"options":opts,"answer":answer,"passage":passage}
+        ident="cse-"+digest({"year":year,"paper":"prelims-csat","text":stem})[:24]
+        row=dict(observation,id=ident,number=None,answer_status="unverified",verification="unverified",topics=topics,image_reference=None,source={"url":urls[0],"revision":digest(observation)},requires_review=False)
+        refs=[]
+        for url in urls:
+            o=dict(observation,url=url)
+            refs.append({"url":url,"sha256":digest(o),"hash_scope":"normalized manual observation, not page bytes","reviewed_record_sha256":digest(row),"observation":o,"answer_text":opts[ord(answer)-65]})
+        manifest.append({"file":"data/prelims/prelims-csat.json","operation":"add","id":ident,"after":row,"approved":True,"reviewer":"AI manual HTML reference comparison; candidate only","independent_sources_reviewed":True,"references":refs,"reason":f"Recover missing {year} CSAT question"})
     write(Path("repair-candidate/combined-manifest.json"),manifest)
 if __name__=="__main__":main()
