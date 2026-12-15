@@ -31,21 +31,36 @@ def row_from(q):
 def signature(q):
     return (normalize(q.get("text")),normalize(q.get("passage")),tuple(sorted(map(option_norm,q.get("options") or []))))
 def compare(existing,refs):
+    # Reserve exact matches first, then assign high-confidence variants one-to-one.
     index=collections.defaultdict(list)
     for q in existing:index[signature(q)].append(q["id"])
-    matches=[];missing=[];used=set()
-    for r in refs:
-        exact=index.get(signature(r),[])
+    matches=[];missing=[];used=set();pending=[];edges=[]
+    for i,r in enumerate(refs):
+        exact=[x for x in index.get(signature(r),[]) if x not in used]
         if exact:
-            used.update(exact);matches.append({"reference":r["source_id"],"ids":exact,"match":"exact"});continue
+            chosen=exact[0];used.add(chosen)
+            matches.append({"reference_index":i,"ids":[chosen],"match":"exact","other_exact_ids":exact[1:]})
+        else:pending.append((i,r))
+    ranked={}
+    for i,r in pending:
         candidates=[]
         for q in existing:
-            s=SequenceMatcher(None,normalize(q["text"]),normalize(r["text"]),autojunk=False).ratio()
-            o=SequenceMatcher(None,"|".join(sorted(map(option_norm,q.get("options") or []))),"|".join(sorted(map(option_norm,r["options"]))),autojunk=False).ratio()
-            candidates.append((round(.7*s+.3*o,4),q["id"]))
-        best=sorted(candidates,reverse=True)[:3]
-        if best and best[0][0]>=.78:matches.append({"reference":r["source_id"],"candidates":best,"match":"review_variant"})
-        else:missing.append({"reference":r,"candidates":best,"status":"independent_corroboration_required"})
+            if q["id"] in used:continue
+            a=normalize(q["text"]);b=normalize(r["text"])
+            st=SequenceMatcher(None,a,b,autojunk=False).ratio()
+            op=SequenceMatcher(None,"|".join(sorted(map(option_norm,q.get("options") or []))),"|".join(sorted(map(option_norm,r["options"]))),autojunk=False).ratio()
+            score=round(.7*st+.3*op,4)
+            candidates.append((score,q["id"]))
+        best=sorted(candidates,reverse=True)[:3];ranked[i]=best
+        if best and best[0][0]>=.78:
+            edges.append((best[0][0],i,best[0][1]))
+    assigned=set()
+    for score,i,qid in sorted(edges,reverse=True):
+        if qid in used:continue
+        used.add(qid);assigned.add(i)
+        matches.append({"reference_index":i,"ids":[qid],"candidates":ranked[i],"match":"review_variant"})
+    for i,r in pending:
+        if i not in assigned:missing.append({"reference_index":i,"reference":r,"candidates":ranked[i],"status":"independent_corroboration_required"})
     return {"matches":matches,"missing_candidates":missing,"unmatched_existing_ids":[q["id"] for q in existing if q["id"] not in used]}
 def main():
     result={"source":"https://cortexdesk.in/open","status":"review_required","papers":[],"errors":[]}
