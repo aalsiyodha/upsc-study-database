@@ -63,3 +63,6 @@ Review rendering-summary.json and rendering-review.jsonl from the next successfu
 
 ## 2026-12-10 priorities (supersede historical release TODOs)
 USDS.md governs. Reconcile PR #4 with the separate CSAT companion lane and current main validators; integrate PR #6 repairs with rendering/eligibility and explanation dependency checks. Audit 328 CSAT review reasons, resolve source/key conflicts before next stable release. Do not release until approved. Add resource schemas, quality report and consumer regression gates progressively.
+
+### 2026-12-29: final PYQ reconciliation
+24 papers / 2,160 verified practice positions; 2,067 stable ID matches, 93 candidate additions, 48 retained exclusions. See [reconciliation checkpoint](docs/PYQ-2020-2026-RECONCILIATION.md#final-20152026-reconciliation-checkpoint-29-december-2026). Metadata-only draft; no stable release or consumer promotion yet.

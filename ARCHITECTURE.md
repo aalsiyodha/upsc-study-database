@@ -49,3 +49,6 @@ Stable release notifications are optional downstream wake-up signals; the distri
 
 ## Prospective public/private boundary
 Maintain this public repository for approved datasets and integration. Future proprietary engine development belongs in a separate private repository; export only approved resources via an allowlisted interface. Migration is pending. See PUBLICATION_POLICY.md.
+
+### 2026-12-29: final PYQ reconciliation
+24 papers / 2,160 verified practice positions; 2,067 stable ID matches, 93 candidate additions, 48 retained exclusions. See [reconciliation checkpoint](docs/PYQ-2020-2026-RECONCILIATION.md#final-20152026-reconciliation-checkpoint-29-december-2026). Metadata-only draft; no stable release or consumer promotion yet.
