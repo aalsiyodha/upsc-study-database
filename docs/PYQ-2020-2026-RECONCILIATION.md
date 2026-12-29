@@ -53,3 +53,19 @@ checkout (merge 4eb9ceb227a819061082cbd0c4950ca2ec1237ca). Omit --verify to
 generate a new local ledger. Add --index and use the committed index path
 to verify the public review index deterministically. A draft is not a
 release or a change to the active corpus.
+
+## Final 2015–2026 reconciliation checkpoint (29 December 2026)
+
+The final 24-paper practice snapshot at commit `807330832dca12b778cb72cf9b1fdecc9ea0f741` supersedes the earlier 14-paper review. The locally verified v1.2.0 corpus SHA-256 is `fd0ba1f8885e3fad76b49821159ac5028969de8e07727e7ba3a3a9669d82b53d`. The existing private ID crosswalk maps 2,067 positions directly to stable Study Database IDs; 93 missing positions have candidate source IDs. Retain 48 excluded older rows for history (20 explicit alias decisions), correct three misdated existing IDs without renaming them, and review 83 answer changes and 38 figure/layout dependencies. 1,871 explanation candidates are bound to exact content and practice keys; 289 lack explanations in this export. Retain existing editorial assets and verify coverage before release. The official 2015 CSAT cancellation is null in the official answer field; its practice answer is separate. The 2026 key remains provisional.
+
+The full ledger is reproducible from the authorized private checkout and immutable stable corpus, not a new public dataset. The metadata-only index omits question text, diagrams, explanations, and practice-platform IDs. Neither release assets nor live student records are modified. The canonical stable-release and Study Lab synchronization gates remain mandatory.
+
+```sh
+python scripts/reconcile_final_pyqs.py --corpus /path/to/v1.2.0/questions.jsonl \
+  --practice-repo /path/to/private/checkout --ledger /private/final-ledger.json
+python scripts/reconcile_final_pyqs.py --corpus /path/to/v1.2.0/questions.jsonl \
+  --practice-repo /path/to/private/checkout \
+  --ledger data/corrections/pyq-2015-2026-review-index.json --index --verify
+```
+
+All 24 file hashes, position sequences, practice key strings, ordered four-choice options, canonical ID uniqueness, previous 2020–2026 positions and official historical key evidence validate in the local deterministic run. Release eligibility, figure representation, hierarchy, mapping joins and exact explanation/rights gates must still be integrated and verified before stable publication.

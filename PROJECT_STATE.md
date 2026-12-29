@@ -65,3 +65,6 @@ Public basic dataset remains accessible; future proprietary engine development i
 2026-12-08: added rendering audit and consumer contract following Statistics PDF feedback. Audit is heuristic and does not recover missing reference assets. Main build and rights clearance pending; no stable publication yet.
 
 2026-12-10: USDS v1.0 adopted on main. Latest base v1.2.0; PR #5 merged and CSAT companion v1.0.0 published separately (1,189 notes, 328 review-required). PR #4 canonical publisher and PR #6 24 CSAT source repairs require USDS reconciliation. Next base release held for targeted CSAT review and maintainer approval.
+
+### 2026-12-29: final PYQ reconciliation
+24 papers / 2,160 verified practice positions; 2,067 stable ID matches, 93 candidate additions, 48 retained exclusions. See [reconciliation checkpoint](docs/PYQ-2020-2026-RECONCILIATION.md#final-20152026-reconciliation-checkpoint-29-december-2026). Metadata-only draft; no stable release or consumer promotion yet.
